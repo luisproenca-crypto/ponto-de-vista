@@ -57,6 +57,7 @@ export default function HomePage() {
             <span className="text-base">Investigue um crânio com o Paco e desbloqueie Domo, o paquicefalossauro.</span>
             <span className="mt-4 block font-bold text-[#ffbe60]">Jogar agora</span>
           </Link>
+          <Link href="/perfil" className="block text-center text-base font-bold text-roxo">Meu álbum e aplicativo</Link>
           <Link href="/comece-aqui" className="block text-center text-base font-semibold text-roxo">Conheça o Método do Ponto</Link>
         </aside>
       </div>

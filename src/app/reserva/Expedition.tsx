@@ -2,7 +2,8 @@
 import { Water, Discovery, useMotion } from "./LivingMap";
 import styles from "./living.module.css";
 import type { CSSProperties } from "react";
-import { useState, useEffect, useRef } from "react";
+import {useExplorer} from "@/components/ExplorerProvider";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import { paleoPlaces, paleoAnimals, paleoMissions } from "./paleo";
 import Image from "next/image";
@@ -55,7 +56,7 @@ const island = [
   { name: "Cachoeira", x: 74, y: 20 },
 ];
 
-const original = [
+export const original = [
   {
     name: "Paco",
     species: "Tiranossauro",
@@ -86,7 +87,7 @@ const original = [
   },
 ];
 
-function Animal({ id, paleo }: { id: number; paleo: boolean }) {
+export function Animal({ id, paleo }: { id: number; paleo: boolean }) {
   if (paleo)
     return (
       <span
@@ -121,25 +122,16 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
   const missions = paleo ? paleoMissions : cartography;
   const places = paleo ? paleoPlaces : island;
   const animals = paleo ? paleoAnimals : original;
-  const key = paleo ? "pdv-paleo-v1" : "pdv-cartografia-v1";
-
-  const [done, setDone] = useState<number[]>([]);
+  const {profile, save, ready, status} = useExplorer();
+  const offset = paleo ? 3 : 0;
+  const done = missions.map((_,i)=>i).filter(i=>profile.wins[i+offset] !== undefined);
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [animal, setAnimal] = useState(0);
   const [fresh, setFresh] = useState(false);
-  const [local, setLocal] = useState(true);
+
   const quiz = useRef<HTMLDialogElement>(null);
   const entry = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(localStorage.getItem(key) || "[]");
-      if (Array.isArray(saved))
-        setDone(missions.map((_, i) => i).filter((i) => saved.includes(i)));
-    } catch {
-      setLocal(false);
-    }
-  }, [key, missions]);
   const m = missions[index];
   const ok = answer === m.correct;
   const next = missions.findIndex((_, i) => !done.includes(i));
@@ -148,14 +140,8 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
   function choose(i: number) {
     setAnswer(i);
     if (i === m.correct && !done.includes(index)) {
-      const updated = [...done, index];
       setFresh(true);
-      setDone(updated);
-      try {
-        localStorage.setItem(key, JSON.stringify(updated));
-      } catch {
-        setLocal(false);
-      }
+      save({...profile,wins:{...profile.wins,[index+offset]:Date.now()}});
     }
   }
   function openMission(i: number) {
@@ -357,9 +343,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
           </section>
         </div>
         <p className="mt-5 text-sm text-cinza-texto">
-          {local
-            ? "Cada expedição tem sua própria pontuação, salva neste navegador."
-            : "O navegador bloqueou o armazenamento. O progresso vale apenas nesta sessão."}
+          {status} · <Link className="font-bold text-roxo" href="/perfil">Ver perfil e álbum</Link>
         </p>
         <dialog
           ref={quiz}
@@ -394,7 +378,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
           {m.choices.map((c, i) => (
             <button
               key={i}
-              disabled={answer !== null}
+              disabled={!ready || answer !== null}
               className={
                 "mb-2 block w-full rounded-xl border px-4 py-2 text-left enabled:hover:border-roxo " +
                 (answer === i

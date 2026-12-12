@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, CircleUserRound } from "lucide-react";
 import { Wordmark } from "@/components/brand/Logo";
 import { ContinuarEstudando } from "@/components/layout/ContinuarEstudando";
 import { navigation, site } from "@/data/site";
@@ -78,7 +78,9 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ContinuarEstudando className="hidden sm:inline-flex" />
+          <Link href="/perfil" aria-label="Perfil do explorador" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-roxo-suave px-3 font-bold text-roxo">
+            <CircleUserRound size={22} aria-hidden/><span className="hidden sm:inline">Perfil</span>
+          </Link>
 
           {/* Botão hambúrguer — celular e tablet */}
           <button

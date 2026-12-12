@@ -1,3 +1,5 @@
+import { ExplorerProvider } from "@/components/ExplorerProvider";
+import { AppRegistration } from "@/components/AppInstall";
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
@@ -20,6 +22,8 @@ export const metadata: Metadata = {
   },
   description:
     "Geografia para o Ensino Médio e os vestibulares com o Prof. Luis e o Paco.",
+  icons: {apple: [{url:"/assets/app/icon-180.png",sizes:"180x180",type:"image/png"}]},
+  appleWebApp: {capable:true,title:"PontoGeo",statusBarStyle:"default"},
   applicationName: site.name,
   authors: [{ name: site.teacher }],
   keywords: [
@@ -74,11 +78,14 @@ export default function RootLayout({
         <a href="#conteudo" className="skip-link">
           Pular para o conteúdo
         </a>
+        <ExplorerProvider>
         <Header />
         <main id="conteudo" tabIndex={-1}>
           {children}
         </main>
+        <AppRegistration />
         <Footer />
+        </ExplorerProvider>
       </body>
     </html>
   );

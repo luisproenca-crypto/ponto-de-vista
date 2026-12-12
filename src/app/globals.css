@@ -168,3 +168,8 @@
     background: linear-gradient(transparent 22%,#05282d 55%),url('/assets/paco/vale.webp') 79% top/auto 270px no-repeat #05282d;
   }
 }
+
+@media (display-mode: standalone) and (max-width: 767px) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+}

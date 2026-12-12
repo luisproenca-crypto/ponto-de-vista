@@ -58,6 +58,6 @@ export const config = {
      * públicas) permite renovar a sessão Supabase a cada requisição; a
      * decisão de bloquear só se aplica às rotas protegidas acima.
      */
-    "/((?!_next/static|_next/image|assets|favicon.ico|icon.svg|robots.txt|sitemap.xml).*)",
+    "/((?!sw.js|manifest.webmanifest|_next/static|_next/image|assets|favicon.ico|icon.svg|robots.txt|sitemap.xml).*)",
   ],
 };
