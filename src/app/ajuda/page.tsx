@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { Accordion, AccordionItem } from "@/components/ui/Accordion";
 import { RedefinirProgresso } from "@/components/progress/RedefinirProgresso";
 import { faq } from "@/data/faq";
-import { supportEmail } from "@/data/site";
+import { supportEmail, questionLink } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Ajuda",
@@ -23,6 +23,12 @@ export default function AjudaPage() {
       />
 
       <Container width="normal" className="space-y-14 py-14 sm:py-16">
+
+        <section className="pdv-card p-6" id="contato">
+          <h2 className="flex items-center gap-3 text-xl font-bold"><Mail aria-hidden /> Dúvidas por e-mail</h2>
+          <p className="my-3">O Prof. Luis responde exclusivamente por e-mail. Informe a aula, a questão e em qual etapa você teve dificuldade.</p>
+          <a className="break-all font-semibold text-roxo underline" href={questionLink("Dúvida de Geografia")}>{supportEmail}</a>
+        </section>
         <section aria-labelledby="perguntas-frequentes">
           <h2
             id="perguntas-frequentes"
@@ -48,39 +54,6 @@ export default function AjudaPage() {
 
         <RedefinirProgresso />
 
-        <section
-          aria-labelledby="contato"
-          className="rounded-card border border-cinza bg-creme p-6 sm:p-8"
-        >
-          <h2
-            id="contato"
-            className="pdv-eyebrow flex items-center gap-2 text-roxo"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Contato
-          </h2>
-
-          {supportEmail ? (
-            <p className="mt-4 text-[17px] text-grafite">
-              Não encontrou a resposta? Escreva para{" "}
-              <a
-                href={`mailto:${supportEmail}`}
-                className="font-semibold text-roxo underline underline-offset-2"
-              >
-                {supportEmail}
-              </a>
-              .
-            </p>
-          ) : (
-            <p className="mt-4 max-w-leitura text-[15px] text-cinza-texto">
-              O e-mail de suporte ainda não foi configurado. Defina a variável{" "}
-              <code className="font-mono text-[13px]">
-                NEXT_PUBLIC_SUPPORT_EMAIL
-              </code>{" "}
-              para exibi-lo aqui.
-            </p>
-          )}
-        </section>
       </Container>
     </>
   );

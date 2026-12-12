@@ -24,12 +24,12 @@ export default function ComunidadePage() {
         <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-start">
           <div>
             <p className="max-w-leitura text-[17px] leading-relaxed text-grafite">
-              A comunidade é o lugar para tirar dúvidas, comentar as atualidades
+              A comunidade é o lugar para comentar as atualidades
               da semana, compartilhar leituras e acompanhar o ritmo da trilha com
               outros vestibulandos. Ninguém precisa entender o mundo sozinho.
             </p>
             <p className="mt-4 max-w-leitura text-[17px] leading-relaxed text-grafite">
-              As conversas seguem o mesmo princípio das aulas: perguntar antes de
+              Para tirar dúvidas, escreva exclusivamente para {supportEmail}. As conversas seguem o mesmo princípio das aulas: perguntar antes de
               concluir, e discutir ideias sem orientação político-partidária.
             </p>
 

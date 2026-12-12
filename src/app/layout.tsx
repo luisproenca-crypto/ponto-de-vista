@@ -1,17 +1,10 @@
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter, Lora } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { site, siteUrl } from "@/data/site";
-
-/* Tipografia: serifada editorial para títulos, sem serifa para leitura. */
-const display = Lora({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 const corpo = Inter({
   subsets: ["latin", "latin-ext"],
@@ -76,7 +69,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${corpo.variable}`}>
+    <html lang="pt-BR" className={`${corpo.variable}`}>
       <body className="min-h-dvh bg-white font-sans antialiased">
         <a href="#conteudo" className="skip-link">
           Pular para o conteúdo

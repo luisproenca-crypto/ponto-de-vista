@@ -155,3 +155,16 @@
     display: none !important;
   }
 }
+
+.vale {
+  padding: 3rem;
+  border-radius: 28px;
+  color: white;
+  background: linear-gradient(90deg,#031f25db,#06272d93 41%,transparent 66%), url('/assets/paco/vale.webp') center 34%/cover;
+}
+@media(max-width: 800px) {
+  .vale {
+    padding: 12rem 1.4rem 1.6rem;
+    background: linear-gradient(transparent 22%,#05282d 55%),url('/assets/paco/vale.webp') 79% top/auto 270px no-repeat #05282d;
+  }
+}
