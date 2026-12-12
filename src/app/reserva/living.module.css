@@ -1,0 +1,76 @@
+.actor { display:block; position:relative; pointer-events:none; }
+.actor::before {
+  content:""; position:absolute; left:20%; bottom:1%; width:60%; height:9%;
+  background:radial-gradient(ellipse,#11231173,transparent 72%);
+}
+.water {
+  position:absolute; width:10%; aspect-ratio:1.6; transform:translate(-50%,-50%);
+  pointer-events:auto;
+}
+.water::before, .water::after, .splash {
+  content:""; position:absolute; inset:18% 0; border:1.5px solid white;
+  border-radius:50%; opacity:0;
+}
+.water::before, .water::after {
+  animation:ripple 6s ease-out infinite;
+  animation-delay:inherit;
+}
+.water::after {animation-duration:7.3s;}
+.splash {animation:ripple 1.1s ease-out;}
+@keyframes ripple {
+  0% {opacity:0;transform:scale(.08)}
+  9% {opacity:.94}
+  52%,100% {opacity:0;transform:scale(1.15)}
+}
+
+/* Os saltos são curtos e a área clicável permanece ancorada. */
+@media (prefers-reduced-motion:no-preference) {
+  .live .actor > span {
+    animation:explore var(--tempo) linear var(--phase) infinite;
+  }
+  .live .actor::before {
+    animation:shadow var(--tempo) linear var(--phase) infinite;
+  }
+  .live .actor::after {
+    content:"";position:absolute;left:47%;bottom:4%;width:4%;aspect-ratio:1;
+    background:#ffde98;border-radius:100%;box-shadow:-7px -2px #ffecbe,7px 2px #fff7ce;
+    opacity:0;animation:dust var(--tempo) ease-out var(--phase) infinite;
+  }
+  .live button:is(:hover,:focus-visible) .actor > span,
+  .live button:is(:hover,:focus-visible) .actor::before,
+  .live button:is(:hover,:focus-visible) .actor::after,
+  .live:has(dialog[open]) .scene * ,
+  .live:has(dialog[open]) .scene *::before,
+  .live:has(dialog[open]) .scene *::after {animation-play-state:paused}
+  .live .burst i {
+    animation:reveal 1.25s ease-out both;
+  }
+}
+@keyframes explore {
+  0%,30%,75%,100% {transform:translate(0,0)}
+  30%,70% {animation-timing-function:ease-out}
+  32.5%,72.5% {transform:translate(calc(var(--step) / 2),var(--height));animation-timing-function:ease-in}
+  35%,70% {transform:translate(var(--step),0)}
+}
+@keyframes shadow {
+  0%,30%,75%,100% {translate:0;opacity:1}
+  32.5%,72.5% {opacity:.48}
+  35%,70% {translate:calc(var(--step) * 1.66);opacity:1}
+}
+@keyframes dust {
+  0%,34.9%,43%,74.9%,83%,100% {opacity:0;transform:translateY(0)}
+  35%,75% {opacity:.9;transform:translateY(0)}
+  42%,82% {opacity:0;transform:translateY(-10px)}
+}
+.burst { position:absolute; inset:0; pointer-events:none; }
+.burst i {
+  position:absolute; left:50%;top:50%;width:9px;height:9px;
+  background:#ffaf29;opacity:0; border-radius:2px;
+}
+.burst i:nth-child(3n) {background:#7350d6}
+.burst i:nth-child(3n+1) {background:#29aa80;border-radius:50%}
+@keyframes reveal {
+  from {opacity:0;transform:rotate(var(--angle)) translateY(45px)}
+  22%,58% {opacity:1}
+  to {opacity:0;transform:rotate(var(--angle)) translateY(var(--radius)) scale(.4)}
+}

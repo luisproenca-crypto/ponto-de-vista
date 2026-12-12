@@ -1,4 +1,7 @@
 "use client";
+import { Water, Discovery, useMotion } from "./LivingMap";
+import styles from "./living.module.css";
+import type { CSSProperties } from "react";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { paleoPlaces, paleoAnimals, paleoMissions } from "./paleo";
@@ -113,6 +116,8 @@ function Animal({ id, paleo }: { id: number; paleo: boolean }) {
 }
 
 export default function Expedition({ paleo }: { paleo: boolean }) {
+  const {moving,control} = useMotion();
+  const [celebrate,setCelebrate] = useState(false);
   const missions = paleo ? paleoMissions : cartography;
   const places = paleo ? paleoPlaces : island;
   const animals = paleo ? paleoAnimals : original;
@@ -161,6 +166,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
     quiz.current?.scrollTo(0, 0);
   }
   function inspect(id: number) {
+    setCelebrate(fresh && !!quiz.current?.open && id === index + 1);
     quiz.current?.close();
     setAnimal(id);
     entry.current?.showModal();
@@ -178,7 +184,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
   const dialogClass =
     "m-auto max-h-[90dvh] w-[94%] max-w-xl overflow-y-auto overscroll-contain rounded-3xl bg-white p-5 text-grafite shadow-xl backdrop:bg-[#102139]/70 sm:p-7";
   return (
-    <div className="min-h-[80vh] bg-creme px-4 py-7 sm:py-10">
+    <div className={`min-h-[80vh] bg-creme px-4 py-7 sm:py-10 ${moving ? styles.live : ""}`}>
       <div className="mx-auto max-w-[1120px]">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -212,11 +218,12 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
               {name}
             </Link>
           ))}
+          {control}
         </nav>
         <div className="grid items-start gap-5 lg:grid-cols-[1.85fr_1fr]">
           <section
             aria-label="Mapa interativo da reserva"
-            className="relative isolate aspect-[3/2] overflow-hidden rounded-3xl bg-verde-suave shadow-suave"
+            className={`relative isolate aspect-[3/2] overflow-hidden rounded-3xl bg-verde-suave shadow-suave ${styles.scene}`}
           >
             <Image
               src={
@@ -233,6 +240,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
               priority
               unoptimized
             />
+            {moving && <Water paleo={paleo} />}
             {places.map((p, i) => (
               <button
                 key={p.name}
@@ -262,10 +270,17 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
                   key={a.name}
                   aria-label={"Conhecer " + a.name}
                   style={{ left: a.x + "%", top: a.y + "%" }}
-                  className="absolute w-[15%] min-w-11 -translate-x-1/2 -translate-y-1/2 rounded-full drop-shadow-[0_4px_3px_rgba(0,0,0,0.35)] hover:scale-110"
+                  className="absolute w-[15%] min-w-11 -translate-x-1/2 -translate-y-1/2 rounded-full drop-shadow-[0_4px_3px_rgba(0,0,0,0.35)]"
                   onClick={() => inspect(i)}
                 >
-                  <Animal paleo={paleo} id={i} />
+                  <span className={styles.actor} style={{
+                    "--tempo": (9 + i * 1.3) + "s",
+                    "--phase": (-1.8 - i * 3.17) + "s",
+                    "--step": (paleo ? [8,-7,8,7,-6,-8] : [7,6,-7,-6])[i] + "%",
+                    "--height": (paleo ? [-8,-9,-8,-6,-3,-9] : [-8,-4,-3,-4])[i] + "%",
+                  } as CSSProperties}>
+                    <Animal paleo={paleo} id={i} />
+                  </span>
                 </button>
               ) : null,
             )}
@@ -431,6 +446,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
         </dialog>
         <dialog
           ref={entry}
+          onClose={() => setCelebrate(false)}
           aria-labelledby="animal-title"
           className={dialogClass}
         >
@@ -438,7 +454,9 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
             <b className="text-verde-escuro">Caderno de campo</b>
             {closeButton(entry)}
           </div>
-          <div className="mx-auto w-40">
+          {celebrate && <p role="status" className="mt-3 text-center font-bold text-verde-escuro">Nova descoberta · +30 XP</p>}
+          <div className="relative mx-auto my-4 w-40">
+            {celebrate && moving && <Discovery />}
             <Animal paleo={paleo} id={animal} />
           </div>
           <h2 id="animal-title" className="my-3 text-center text-2xl font-bold">
