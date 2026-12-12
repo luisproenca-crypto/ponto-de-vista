@@ -51,10 +51,10 @@ export default function HomePage() {
             <div className="h-2.5 overflow-hidden rounded-full bg-roxo-suave"><div className="h-full bg-roxo" style={{width:current.percent+'%'}}/></div>
             <p className="mt-3 text-sm text-cinza-texto">{total.done} de {total.total} atividades do curso</p>
           </section>
-          <Link href="/reserva" className="block rounded-card bg-[#103e39] p-6 text-white hover:bg-[#155149]">
+          <Link href="/reserva/paleogeografia" className="block rounded-card bg-[#103e39] p-6 text-white hover:bg-[#155149]">
             <span className="flex items-center gap-2 text-sm font-semibold text-[#aeefd6]"><Trees size={20}/> Reserva Geográfica</span>
-            <strong className="mb-1 mt-2 block text-2xl">Desafio de Cartografia</strong>
-            <span className="text-base">Complete três missões e descubra quem chegou à reserva.</span>
+            <strong className="mb-1 mt-2 block text-2xl">Vale dos Fósseis</strong>
+            <span className="text-base">Investigue um crânio com o Paco e desbloqueie Domo, o paquicefalossauro.</span>
             <span className="mt-4 block font-bold text-[#ffbe60]">Jogar agora</span>
           </Link>
           <Link href="/comece-aqui" className="block text-center text-base font-semibold text-roxo">Conheça o Método do Ponto</Link>
