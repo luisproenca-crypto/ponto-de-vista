@@ -23,11 +23,10 @@ export interface NavItem {
 
 export const navigation: NavItem[] = [
   { label: "Início", href: "/" },
-  { label: "Comece Aqui", href: "/comece-aqui" },
-  { label: "Trilha de Estudos", href: "/trilha" },
-  { label: "Central de Estudos", href: "/central" },
-  { label: "Comunidade", href: "/comunidade" },
-  { label: "Ajuda", href: "/ajuda" },
+  { label: "Trilha", href: "/trilha" },
+  { label: "Materiais", href: "/central" },
+  { label: "Reserva", href: "/reserva" },
+  { label: "Dúvidas", href: "/ajuda" },
 ];
 
 /**
@@ -40,8 +39,9 @@ export const siteUrl =
 /** Link da comunidade (definido em NEXT_PUBLIC_COMMUNITY_URL). */
 export const communityUrl = process.env.NEXT_PUBLIC_COMMUNITY_URL || "";
 
-/** E-mail de suporte (definido em NEXT_PUBLIC_SUPPORT_EMAIL). */
-export const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "";
+export const supportEmail = "profluis.pontodevista@gmail.com";
+export const questionLink = (topic: string) =>
+  `mailto:${supportEmail}?subject=${encodeURIComponent("Método do Ponto | " + topic)}&body=${encodeURIComponent("Olá, Prof. Luis! Minha dúvida é sobre " + topic + ".\n\nO que já tentei: \nMinha dúvida: ")}`;
 
 /**
  * Imagens institucionais. Os arquivos podem ainda não existir em /public —

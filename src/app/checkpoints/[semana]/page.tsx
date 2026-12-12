@@ -1,3 +1,4 @@
+import { questionLink } from "@/data/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HelpCircle } from "lucide-react";
@@ -160,6 +161,7 @@ export default async function CheckpointPage({ params }: { params: Params }) {
           question={conteudo.conclusion}
           celebrationMessage={conteudo.celebrationMessage}
         />
+      <a className="block rounded-card bg-roxo-suave p-5 font-semibold text-roxo" href={questionLink(checkpoint.title)}>Tirar dúvida por e-mail com o Prof. Luis</a>
       </Container>
     </>
   );

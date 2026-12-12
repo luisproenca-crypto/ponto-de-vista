@@ -1,3 +1,4 @@
+import { questionLink } from "@/data/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Play } from "lucide-react";
@@ -213,6 +214,7 @@ export default async function AulaPage({ params }: { params: Params }) {
 
         {/* Navegação entre aulas */}
         <PreviousNextLesson previous={previous} next={next} />
+      <a className="block rounded-card bg-roxo-suave p-5 font-semibold text-roxo" href={questionLink(`Aula ${lesson.number} — ${lesson.title ?? "Geografia"}`)}>Tirar dúvida por e-mail com o Prof. Luis</a>
       </Container>
     </>
   );

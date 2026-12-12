@@ -18,10 +18,10 @@ const config: Config = {
     extend: {
       colors: {
         roxo: {
-          DEFAULT: "#5B2A86",
+          DEFAULT: "#6036C7",
           escuro: "#3F1C5E",
           claro: "#7C4AA8",
-          suave: "#F2ECF8",
+          suave: "#EFEAFE",
         },
         verde: {
           DEFAULT: "#2BB673",
@@ -33,17 +33,17 @@ const config: Config = {
           escuro: "#9A5210",
           suave: "#FDF1E3",
         },
-        grafite: "#121212",
+        grafite: "#20243C",
         cinza: {
-          DEFAULT: "#EAEAEA",
+          DEFAULT: "#E4E6F0",
           medio: "#9A9A9A",
           texto: "#5A5A5A",
         },
-        creme: "#FBF8F3",
+        creme: "#F6F7FC",
       },
       fontFamily: {
         sans: ["var(--font-corpo)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-corpo)", "system-ui", "sans-serif"],
         mono: [
           "ui-monospace",
           "SFMono-Regular",
@@ -56,7 +56,7 @@ const config: Config = {
         leitura: "68ch",
       },
       borderRadius: {
-        card: "14px",
+        card: "20px",
       },
       boxShadow: {
         suave: "0 1px 2px rgba(18,18,18,0.04), 0 8px 24px -12px rgba(18,18,18,0.12)",

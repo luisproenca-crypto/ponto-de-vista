@@ -30,7 +30,7 @@ export function Footer() {
           <nav aria-label="Navegação do rodapé">
             <p className="pdv-eyebrow text-white/55">Navegar</p>
             <ul className="mt-4 space-y-2">
-              {navigation.map((item) => (
+              {[...navigation, { label: "Comece aqui", href: "/comece-aqui" }, { label: "Comunidade", href: "/comunidade" }].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
