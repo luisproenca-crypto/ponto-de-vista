@@ -174,7 +174,7 @@ export default async function AulaPage({ params }: { params: Params }) {
               <VideoLesson
                 url={lesson.videoUrl}
                 title={
-                  lesson.videoTitle ?? `Videoaula — ${lesson.title ?? "Ponto de Vista"}`
+                  lesson.videoTitle ?? `Videoaula — ${lesson.title ?? "PontoGeo"}`
                 }
               />
             </div>

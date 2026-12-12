@@ -11,14 +11,14 @@ import { site } from "@/data/site";
 export const comeceAqui = {
   title: "COMECE AQUI",
   subtitle:
-    "Antes de começar sua jornada, entenda como o Ponto de Vista funciona.",
+    "Antes de começar sua jornada, entenda como o PontoGeo funciona.",
 
   filosofia: {
     numero: "01",
-    titulo: "ENTENDA O SEU PONTO DE VISTA",
+    titulo: "Conheça o PontoGeo",
     frases: [site.tagline, site.motto],
     paragrafos: [
-      "O Ponto de Vista é um curso preparatório para o ENEM, a FUVEST, a UNICAMP e a UNESP — mas a proposta não é apenas preparar para provas.",
+      "O PontoGeo é uma plataforma de Geografia para o Ensino Médio e os vestibulares. Na Reserva Geográfica, você pratica com o Paco e desbloqueia novos habitantes.",
       "Aqui, Geografia, Geopolítica, Atualidades e Formação Política se combinam para que você entenda o mundo, conquiste a prova e participe da realidade.",
       "Nenhuma aula começa pela resposta. Começamos sempre por uma pergunta e por aquilo que você é capaz de observar.",
     ],
@@ -36,7 +36,7 @@ export const comeceAqui = {
 
   semana: {
     numero: "04",
-    titulo: "SUA SEMANA NO PONTO DE VISTA",
+    titulo: "SUA SEMANA NO PontoGeo",
   },
 
   missao: {

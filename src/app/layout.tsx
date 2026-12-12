@@ -15,11 +15,11 @@ const corpo = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} | ${site.teacher}`,
+    default: `${site.name} | ${site.tagline}`,
     template: `%s | ${site.name}`,
   },
   description:
-    "Geografia, Geopolítica, Atualidades e Formação Política para vestibulares.",
+    "Geografia para o Ensino Médio e os vestibulares com o Prof. Luis e o Paco.",
   applicationName: site.name,
   authors: [{ name: site.teacher }],
   keywords: [
@@ -37,30 +37,30 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: site.name,
-    title: `${site.name} | ${site.teacher}`,
+    title: `${site.name} | ${site.tagline}`,
     description:
-      "Geografia, Geopolítica, Atualidades e Formação Política para vestibulares.",
-    // PLACEHOLDER: envie a arte para /public/assets/og/og-ponto-de-vista.png
+      "Geografia para o Ensino Médio e os vestibulares com o Prof. Luis e o Paco.",
     images: [
       {
-        url: "/assets/og/og-ponto-de-vista.png",
+        url: "/assets/og/pontogeo.jpg",
         width: 1200,
-        height: 630,
+        height: 628,
         alt: `${site.name} — ${site.edition}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.teacher}`,
+    images: ["/assets/og/pontogeo.jpg"],
+    title: `${site.name} | ${site.tagline}`,
     description:
-      "Geografia, Geopolítica, Atualidades e Formação Política para vestibulares.",
+      "Geografia para o Ensino Médio e os vestibulares com o Prof. Luis e o Paco.",
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#5B2A86",
+  themeColor: "#5936B4",
   width: "device-width",
   initialScale: 1,
 };

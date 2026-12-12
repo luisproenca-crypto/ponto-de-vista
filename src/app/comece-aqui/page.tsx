@@ -11,7 +11,7 @@ import { comeceAqui, ritmoSemanal } from "@/data/comece-aqui";
 export const metadata: Metadata = {
   title: "Comece Aqui",
   description:
-    "Entenda a filosofia, os três pilares e o método P.O.N.T.O. do Ponto de Vista antes de iniciar a trilha.",
+    "Entenda a filosofia, os três pilares e o método P.O.N.T.O. do PontoGeo antes de iniciar a trilha.",
 };
 
 /** Cabeçalho numerado das seções desta página. */

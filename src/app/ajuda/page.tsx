@@ -10,7 +10,7 @@ import { supportEmail, questionLink } from "@/data/site";
 export const metadata: Metadata = {
   title: "Ajuda",
   description:
-    "Perguntas frequentes sobre a trilha, os checkpoints, os materiais e o progresso no Ponto de Vista.",
+    "Perguntas frequentes sobre a trilha, os checkpoints, os materiais e o progresso no PontoGeo.",
 };
 
 export default function AjudaPage() {

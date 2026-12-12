@@ -25,7 +25,7 @@ export default function HomePage() {
     <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
       <section className="vale">
         <p className="flex items-center gap-2 text-sm font-semibold"><Compass size={19}/> {site.edition}</p>
-        <h1 className="my-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Reserva Geográfica</h1>
+        <h1 className="my-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Geografia que<br />faz sentido.</h1>
         <p className="max-w-md">Estude Geografia com o Prof. Luis e explore os desafios de cada semana com o Paco.</p>
         <Link href={getContinueHref(progress)} className="mt-6 inline-flex items-center gap-3 rounded-2xl bg-[#ffb343] px-6 py-3 font-bold text-grafite hover:bg-[#ffc969]"><Play size={18} fill="currentColor"/>{total.done===total.total?"Revisar trilha":total.done?"Continuar estudando":"Começar a estudar"}</Link>
       </section>
@@ -52,8 +52,8 @@ export default function HomePage() {
             <p className="mt-3 text-sm text-cinza-texto">{total.done} de {total.total} atividades do curso</p>
           </section>
           <Link href="/reserva" className="block rounded-card bg-[#103e39] p-6 text-white hover:bg-[#155149]">
-            <span className="flex items-center gap-2 text-sm font-semibold text-[#aeefd6]"><Trees size={20}/> Desafio do Paco</span>
-            <strong className="mb-1 mt-2 block text-2xl">Cartografia</strong>
+            <span className="flex items-center gap-2 text-sm font-semibold text-[#aeefd6]"><Trees size={20}/> Reserva Geográfica</span>
+            <strong className="mb-1 mt-2 block text-2xl">Desafio de Cartografia</strong>
             <span className="text-base">Complete três missões e descubra quem chegou à reserva.</span>
             <span className="mt-4 block font-bold text-[#ffbe60]">Jogar agora</span>
           </Link>

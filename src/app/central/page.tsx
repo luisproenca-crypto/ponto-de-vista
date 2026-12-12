@@ -9,7 +9,7 @@ import { exams } from "@/data/raio-x";
 export const metadata: Metadata = {
   title: "Central de Estudos",
   description:
-    "Mapas da semana, checkpoints, raio-x das provas e materiais de apoio do Ponto de Vista.",
+    "Mapas da semana, checkpoints, raio-x das provas e materiais de apoio do PontoGeo.",
 };
 
 export default function CentralPage() {

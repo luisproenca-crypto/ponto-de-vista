@@ -4,16 +4,16 @@
  */
 
 export const site = {
-  name: "PONTO DE VISTA",
+  name: "PontoGeo",
   edition: "Intensivo Vestibulares 2026",
   teacher: "Prof. Luis",
   mascot: "Professor Paco",
   tagline:
-    "Entender o mundo para conquistar a prova e participar da realidade.",
-  motto: "CONSTRUA SEU PONTO DE VISTA.",
+    "Geografia que faz sentido.",
+  motto: "Observe, relacione e explique o mundo.",
   disciplines: "Geografia • Geopolítica • Atualidades • Formação Política",
   accessUntil: "15 de janeiro de 2027",
-  copyright: "© 2026 Ponto de Vista. Todos os direitos reservados.",
+  copyright: "© 2026 PontoGeo. Todos os direitos reservados.",
 } as const;
 
 export interface NavItem {
@@ -31,10 +31,10 @@ export const navigation: NavItem[] = [
 
 /**
  * Endereço público do site, usado nos metadados (Open Graph).
- * Defina NEXT_PUBLIC_SITE_URL na Vercel; em desenvolvimento usa localhost.
+ * Defina NEXT_PUBLIC_SITE_URL na Vercel; o endereço público é usado como padrão.
  */
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://ponto-de-vista-xi.vercel.app";
 
 /** Link da comunidade (definido em NEXT_PUBLIC_COMMUNITY_URL). */
 export const communityUrl = process.env.NEXT_PUBLIC_COMMUNITY_URL || "";
@@ -50,7 +50,7 @@ export const questionLink = (topic: string) =>
 export const brandImages = {
   profLuis: {
     src: "/assets/equipe/prof-luis.jpg",
-    alt: "Prof. Luis, professor responsável pelo Ponto de Vista",
+    alt: "Prof. Luis, professor responsável pelo PontoGeo",
   },
   pacoExplorador: {
     src: "/assets/paco/paco-explorador.png",

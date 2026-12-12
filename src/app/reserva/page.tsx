@@ -79,7 +79,7 @@ export default function Reserva() {
   function open(i:number){setIndex(i);setAnswer(null)}
   return <div className="bg-creme px-4 py-10">
     <div className="mx-auto max-w-3xl">
-      <div className="flex items-center justify-between text-sm font-bold text-roxo"><span>Reserva do Paco</span><span>{done.length} de 3 · {done.length*30} XP</span></div>
+      <div className="flex items-center justify-between text-sm font-bold text-roxo"><span>Reserva Geográfica</span><span>{done.length} de 3 · {done.length*30} XP</span></div>
       <h1 className="my-3 text-3xl font-bold">Cartografia</h1>
       <div className="mb-5 flex flex-wrap gap-2">{missions.map((item,i)=><button key={i} aria-pressed={i===index} onClick={()=>open(i)} className={'rounded-xl px-4 py-3 text-sm font-semibold '+(i===index?'bg-roxo text-white':'bg-white text-roxo')}>{item.title}{done.includes(i)?' ✓':''}</button>)}</div>
       {done.length===3 && <div role="status" className="mb-5 rounded-card bg-verde-suave p-5"><strong>🦜 Luma chegou à reserva!</strong><p>A arara-canindé tem asas azuis e peito amarelo. Na natureza, ela procura cavidades nas árvores para fazer o ninho.</p></div>}

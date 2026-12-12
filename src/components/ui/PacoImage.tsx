@@ -25,7 +25,7 @@ export function PacoImage({
   return (
     <AssetImage
       src={`/assets/paco/paco-${variant}.png`}
-      alt={alt ?? "Professor Paco, mascote pedagógico do Ponto de Vista"}
+      alt={alt ?? "Professor Paco, mascote pedagógico do PontoGeo"}
       ratio={ratio}
       objectFit="contain"
       placeholderLabel="Imagem do Professor Paco"

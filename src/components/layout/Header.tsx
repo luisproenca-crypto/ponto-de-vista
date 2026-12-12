@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Logo } from "@/components/brand/Logo";
+import { Wordmark } from "@/components/brand/Logo";
 import { ContinuarEstudando } from "@/components/layout/ContinuarEstudando";
 import { navigation, site } from "@/data/site";
 
@@ -44,15 +44,7 @@ export function Header() {
           className="flex shrink-0 items-center gap-2.5"
           aria-label={`${site.name} — início`}
         >
-          <Logo className="h-8 w-8" />
-          <span className="leading-none">
-            <span className="block font-display text-[15px] font-semibold tracking-tight text-grafite sm:text-base">
-              {site.name}
-            </span>
-            <span className="mt-0.5 hidden font-mono text-[10px] uppercase tracking-[0.16em] text-roxo sm:block">
-              Método do Ponto
-            </span>
-          </span>
+          <Wordmark />
         </Link>
 
         {/* Navegação — desktop */}

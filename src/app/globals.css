@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 /* ==================================================================
-   PONTO DE VISTA — estilos base
+   PontoGeo — estilos base
    ================================================================== */
 
 @layer base {
   :root {
-    --pdv-roxo: #5b2a86;
+    --pdv-roxo: #5936b4;
     --pdv-verde: #2bb673;
     --pdv-laranja: #f28c28;
-    --pdv-grafite: #121212;
+    --pdv-grafite: #192337;
     --pdv-cinza: #eaeaea;
     --pdv-creme: #fbf8f3;
   }

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { Logo } from "@/components/brand/Logo";
+import { Wordmark } from "@/components/brand/Logo";
 import { LoginForm } from "@/app/login/LoginForm";
 import { site, supportEmail } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Login",
-  description: "Acesso individual dos alunos do Ponto de Vista.",
+  description: "Acesso individual dos alunos do PontoGeo.",
   robots: { index: false, follow: false },
 };
 
@@ -25,7 +25,7 @@ export default async function LoginPage({
     <div className="bg-creme bg-topografia">
       <Container width="estreito" className="py-20 sm:py-28">
         <div className="pdv-card p-7 sm:p-10">
-          <Logo className="h-11 w-11" />
+          <Wordmark />
           <p className="pdv-eyebrow mt-6 text-roxo">{site.edition}</p>
           <h1 className="mt-3 font-display text-3xl font-semibold leading-tight tracking-tight text-grafite sm:text-4xl">
             Entrar

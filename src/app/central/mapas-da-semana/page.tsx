@@ -9,7 +9,7 @@ import { course } from "@/data/course";
 export const metadata: Metadata = {
   title: "Mapas da Semana",
   description:
-    "A síntese visual de cada semana do Ponto de Vista, para visualizar ou baixar em PDF.",
+    "A síntese visual de cada semana do PontoGeo, para visualizar ou baixar em PDF.",
 };
 
 function pad(n: number) {

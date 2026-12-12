@@ -8,7 +8,7 @@ import { TOTAL_WEEKS } from "@/data/course";
 export const metadata: Metadata = {
   title: "Trilha de Estudos",
   description:
-    "Seu caminho pelo Ponto de Vista, uma semana de cada vez: aulas, checkpoints e progresso.",
+    "Seu caminho pelo PontoGeo, uma semana de cada vez: aulas, checkpoints e progresso.",
 };
 
 export default function TrilhaPage() {
@@ -25,7 +25,7 @@ export default function TrilhaPage() {
                 TRILHA DE ESTUDOS
               </h1>
               <p className="mt-5 max-w-leitura font-display text-lg text-cinza-texto sm:text-xl">
-                “Seu caminho pelo Ponto de Vista, uma semana de cada vez.”
+                “Seu caminho pelo PontoGeo, uma semana de cada vez.”
               </p>
               <p className="mt-5 max-w-leitura text-[17px] leading-relaxed text-grafite">
                 “Você não precisa decidir o que estudar. Eu organizei o caminho.

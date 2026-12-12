@@ -10,7 +10,7 @@ import { allLessons, lessonHref } from "@/data/course";
 export const metadata: Metadata = {
   title: "Materiais",
   description:
-    "PDFs, listas e materiais complementares ligados às aulas do Ponto de Vista.",
+    "PDFs, listas e materiais complementares ligados às aulas do PontoGeo.",
 };
 
 function pad(n: number) {

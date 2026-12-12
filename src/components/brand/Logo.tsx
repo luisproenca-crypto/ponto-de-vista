@@ -1,33 +1,32 @@
-/**
- * Marca gráfica do curso: um ponto de observação sobre linhas de latitude.
- * Desenhada em SVG para funcionar em qualquer tamanho e contraste.
- */
 export function Logo({
-  className = "h-8 w-8",
+  className = "h-10 w-8",
   tone = "roxo",
 }: {
   className?: string;
   tone?: "roxo" | "branco";
 }) {
-  const stroke = tone === "branco" ? "#FFFFFF" : "#5B2A86";
-  const dot = tone === "branco" ? "#2BB673" : "#2BB673";
-
   return (
-    <svg
-      viewBox="0 0 40 40"
-      className={className}
-      role="img"
-      aria-label="Ponto de Vista"
-      fill="none"
-    >
-      <circle cx="20" cy="20" r="17.5" stroke={stroke} strokeWidth="1.6" />
-      <ellipse cx="20" cy="20" rx="8" ry="17.5" stroke={stroke} strokeWidth="1.1" opacity="0.5" />
-      <path d="M3 14.5h34M3 25.5h34" stroke={stroke} strokeWidth="1.1" opacity="0.5" />
+    <svg viewBox="0 0 25 34" className={className} aria-hidden="true">
       <path
-        d="M20 11.5c-3.1 0-5.6 2.5-5.6 5.6 0 4.2 5.6 10.4 5.6 10.4s5.6-6.2 5.6-10.4c0-3.1-2.5-5.6-5.6-5.6Z"
-        fill={dot}
+        fill={tone === "branco" ? "white" : "#5936B4"}
+        fillRule="evenodd"
+        d="M0 0h14a11 11 0 0 1 0 22H9v5l-9 7Z M12 4.7a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 1 0 0-12.6"
       />
-      <circle cx="20" cy="17.1" r="2.1" fill="#FFFFFF" />
+      <circle cx="12" cy="11" r="3" fill="#FF910B" />
     </svg>
+  );
+}
+
+export function Wordmark({ dark = false }: { dark?: boolean }) {
+  return (
+    <span className="inline-flex items-center gap-2">
+      <Logo tone={dark ? "branco" : "roxo"} />
+      <span className="text-[24px] font-extrabold leading-none tracking-[-0.055em]">
+        Ponto<span className={dark ? "text-[#c9b7ff]" : "text-roxo"}>Geo</span>
+        <span className={`mt-1 block text-[10px] font-bold uppercase tracking-[0.13em] ${dark ? "text-white" : "text-verde-escuro"}`}>
+          Método do Ponto
+        </span>
+      </span>
+    </span>
   );
 }

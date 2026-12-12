@@ -7,7 +7,7 @@ import { PacoImage } from "@/components/ui/PacoImage";
 export const metadata: Metadata = {
   title: "Checkpoints",
   description:
-    "Os testes de fim de semana do Ponto de Vista: veja o que já foi concluído e o que ainda falta.",
+    "Os testes de fim de semana do PontoGeo: veja o que já foi concluído e o que ainda falta.",
 };
 
 export default function CheckpointsPage() {

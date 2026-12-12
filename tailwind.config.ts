@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Identidade visual PONTO DE VISTA
+ * Identidade visual PontoGeo
  * ---------------------------------
  * Roxo   = identidade / conhecimento
  * Verde  = progresso / conexão / descoberta
@@ -18,14 +18,14 @@ const config: Config = {
     extend: {
       colors: {
         roxo: {
-          DEFAULT: "#6036C7",
+          DEFAULT: "#5936B4",
           escuro: "#3F1C5E",
           claro: "#7C4AA8",
           suave: "#EFEAFE",
         },
         verde: {
           DEFAULT: "#2BB673",
-          escuro: "#1B7A4D",
+          escuro: "#126B50",
           suave: "#E8F7F0",
         },
         laranja: {
@@ -33,7 +33,7 @@ const config: Config = {
           escuro: "#9A5210",
           suave: "#FDF1E3",
         },
-        grafite: "#20243C",
+        grafite: "#192337",
         cinza: {
           DEFAULT: "#E4E6F0",
           medio: "#9A9A9A",

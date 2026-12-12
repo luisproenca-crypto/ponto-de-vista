@@ -8,7 +8,7 @@ import { communityUrl, supportEmail } from "@/data/site";
 export const metadata: Metadata = {
   title: "Comunidade",
   description:
-    "O espaço de apoio e troca entre os estudantes do Ponto de Vista.",
+    "O espaço de apoio e troca entre os estudantes do PontoGeo.",
 };
 
 export default function ComunidadePage() {
@@ -16,7 +16,7 @@ export default function ComunidadePage() {
     <>
       <PageHeader
         eyebrow="Juntos"
-        title="COMUNIDADE PONTO DE VISTA"
+        title="Comunidade PontoGeo"
         description="Estudar sozinho funciona por um tempo. Estudar acompanhado sustenta o percurso inteiro."
       />
 
