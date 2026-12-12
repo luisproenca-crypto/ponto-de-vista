@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {questionLink} from "@/data/site";
 const missions = [
@@ -53,49 +53,136 @@ const missions = [
   }
 ];
 const key = "pdv-cartografia-v1";
+
+const places = [
+  {name:"Acampamento", x:21, y:31},
+  {name:"Ponte do rio", x:50, y:65},
+  {name:"Cachoeira", x:74, y:20}
+];
+
+const animals = [
+  {name:"Paco", species:"Guia da expedição", x:29, y:55, info:"Escolha um ponto numerado na ilha. Resolva a missão para trazer um novo amigo à reserva."},
+  {name:"Jaci", species:"Onça-pintada", x:12, y:56, info:"A onça-pintada precisa de áreas extensas para circular. Corredores de vegetação conectam trechos de floresta separados por estradas e lavouras."},
+  {name:"Nilo", species:"Capivara", x:64, y:62, info:"A capivara descansa e procura alimento perto de rios e lagoas. Na ilha, procure o trecho de margem mais próximo da ponte."},
+  {name:"Luma", species:"Arara-canindé", x:87, y:34, info:"A arara-canindé usa cavidades de árvores e palmeiras para fazer o ninho. Por isso, conservar árvores antigas também ajuda a proteger a espécie."}
+];
+
+function Animal({id}:{id:number}){
+  return <span aria-hidden className="block aspect-square w-full" style={{
+    backgroundImage:"url(/assets/paco/fauna.webp)",backgroundSize:"200% 200%",
+    backgroundPosition:(id%2?"right":"left")+" "+(id>1?"bottom":"top"),
+  }}/>;
+}
+
 export default function Reserva() {
   const [done,setDone] = useState<number[]>([]);
   const [index,setIndex] = useState(0);
   const [answer,setAnswer] = useState<number|null>(null);
+  const [animal,setAnimal] = useState(0);
+  const [fresh,setFresh] = useState(false);
+  const [local,setLocal] = useState(true);
+  const quiz=useRef<HTMLDialogElement>(null);
+  const entry=useRef<HTMLDialogElement>(null);
   useEffect(()=>{
     try {
       const saved=JSON.parse(localStorage.getItem(key) || "[]");
-      if(Array.isArray(saved)) {
-        setDone(missions.map((_,i)=>i).filter(i=>saved.includes(i)));
-        setIndex(Math.max(0,missions.findIndex((_,i)=>!saved.includes(i))));
-      }
-    } catch { /* O jogo continua mesmo sem armazenamento. */ }
+      if(Array.isArray(saved)) setDone(missions.map((_,i)=>i).filter(i=>saved.includes(i)));
+    } catch {setLocal(false)}
   },[]);
   const m=missions[index];
   const ok=answer===m.correct;
+  const next=missions.findIndex((_,i)=>!done.includes(i));
+  const animalData=animals[animal];
+
   function choose(i:number){
     setAnswer(i);
     if(i===m.correct && !done.includes(index)){
       const updated=[...done,index];
+      setFresh(true);
       setDone(updated);
-      try {localStorage.setItem(key,JSON.stringify(updated));} catch {}
+      try {localStorage.setItem(key,JSON.stringify(updated));} catch {setLocal(false)}
     }
   }
-  function open(i:number){setIndex(i);setAnswer(null)}
-  return <div className="bg-creme px-4 py-10">
-    <div className="mx-auto max-w-3xl">
-      <div className="flex items-center justify-between text-sm font-bold text-roxo"><span>Reserva Geográfica</span><span>{done.length} de 3 · {done.length*30} XP</span></div>
-      <h1 className="my-3 text-3xl font-bold">Cartografia</h1>
-      <div className="mb-5 flex flex-wrap gap-2">{missions.map((item,i)=><button key={i} aria-pressed={i===index} onClick={()=>open(i)} className={'rounded-xl px-4 py-3 text-sm font-semibold '+(i===index?'bg-roxo text-white':'bg-white text-roxo')}>{item.title}{done.includes(i)?' ✓':''}</button>)}</div>
-      {done.length===3 && <div role="status" className="mb-5 rounded-card bg-verde-suave p-5"><strong>🦜 Luma chegou à reserva!</strong><p>A arara-canindé tem asas azuis e peito amarelo. Na natureza, ela procura cavidades nas árvores para fazer o ninho.</p></div>}
-      <section className="pdv-card p-5 sm:p-8">
-        <h2 className="mb-2 text-xl font-bold">{m.title}</h2>
-        <p>{m.note}</p>
-        <Image src={'/assets/paco/mapa'+index+'.svg'} unoptimized alt={['Norte para cima. A torre fica acima e à direita da base.','Barra com quatro intervalos iguais de meio quilômetro.','As curvas estão mais próximas em B.'][index]} width={360} height={165} className="mx-auto my-5 w-full max-w-md rounded-2xl bg-verde-suave"/>
+  function openMission(i:number){
+    setIndex(i);setAnswer(null);setFresh(false);
+    quiz.current?.showModal();
+    quiz.current?.scrollTo(0,0);
+  }
+  function inspect(id:number){
+    quiz.current?.close();
+    setAnimal(id);
+    entry.current?.showModal();
+  }
+  function closeButton(target:typeof quiz){
+    return <button className="rounded-full bg-creme px-4 py-2 text-sm font-bold" onClick={()=>target.current?.close()}>Fechar</button>
+  }
+  const dialogClass="m-auto max-h-[90dvh] w-[94%] max-w-xl overflow-y-auto overscroll-contain rounded-3xl bg-white p-5 text-grafite shadow-xl backdrop:bg-[#102139]/70 sm:p-7";
+  return <div className="min-h-[80vh] bg-creme px-4 py-7 sm:py-10">
+    <div className="mx-auto max-w-[1120px]">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-sm font-bold uppercase tracking-widest text-roxo">Cartografia</p>
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">Reserva Geográfica</h1>
+        </div>
+        <div aria-live="polite" className="flex items-center gap-4 rounded-full border border-cinza bg-white px-5 py-2 text-base font-bold">
+          <span>{done.length} de 3 missões</span>
+          <span className="border-l border-cinza pl-4 text-roxo">{done.length*30} XP</span>
+        </div>
+      </div>
+      <div className="grid items-start gap-5 lg:grid-cols-[1.85fr_1fr]">
+        <section aria-label="Mapa interativo da reserva" className="relative isolate aspect-[3/2] overflow-hidden rounded-3xl bg-verde-suave shadow-suave">
+          <Image src="/assets/paco/ilha.webp" alt="Ilha com acampamento a oeste, ponte ao sul e cachoeira a nordeste." fill priority unoptimized/>
+          {places.map((p,i)=><button key={p.name} onClick={()=>openMission(i)}
+            aria-label={p.name+" — "+missions[i].title+(done.includes(i)?", concluída":"")}
+            style={{left:p.x+"%",top:p.y+"%"}}
+            className={'absolute z-10 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-white text-xl font-extrabold shadow-lg hover:scale-110 focus-visible:z-30 '+(done.includes(i)?'bg-verde-escuro text-white':i===next?'bg-[#ffb341] text-grafite':'bg-roxo text-white')}>
+              {done.includes(i)?'✓':i+1}
+          </button>)}
+          {animals.map((a,i)=>i===0||done.includes(i-1)?<button key={a.name} aria-label={'Conhecer '+a.name}
+            style={{left:a.x+"%",top:a.y+"%"}}
+            className="absolute w-[15%] min-w-11 -translate-x-1/2 -translate-y-1/2 rounded-full drop-shadow-[0_4px_3px_rgba(0,0,0,0.35)] hover:scale-110"
+            onClick={()=>inspect(i)}><Animal id={i}/></button>:null)}
+        </section>
+        <section className="pdv-card p-5 sm:p-6">
+          <h2 className="text-xl font-bold">{next===-1?"Expedição concluída!":"Missões da ilha"}</h2>
+          <p className="mb-4 mt-1 text-base text-cinza-texto">{next===-1?"Os três amigos chegaram! Toque em cada um para abrir sua ficha.":"Escolha um lugar no mapa ou na lista. Cada acerto traz um amigo para o Paco."}</p>
+          {places.map((p,i)=><button key={p.name} onClick={()=>openMission(i)} className={'mb-2 flex w-full items-center gap-3 rounded-2xl border px-3 py-3 text-left hover:border-roxo '+(i===next?'border-roxo/40 bg-roxo-suave':'border-cinza')}>
+            <span className={'grid h-8 w-8 shrink-0 place-items-center rounded-full font-bold '+(done.includes(i)?'bg-verde-escuro text-white':i===next?'bg-[#ffb341]':'bg-roxo text-white')}>{done.includes(i)?'✓':i+1}</span>
+            <span><strong className="block text-base">{p.name}</strong><span className="block text-sm text-cinza-texto">{missions[i].title}</span></span>
+          </button>)}
+          <h3 className="mb-2 mt-5 text-base font-semibold">Habitantes · {done.length+1}/4</h3>
+          <div className="grid grid-cols-4 gap-2">
+            {animals.map((a,i)=>{
+              const found=i===0||done.includes(i-1);
+              return <button key={i} onClick={()=>found?inspect(i):openMission(i-1)} aria-label={found?a.name:'Desbloquear na missão '+i} className="text-sm font-semibold">
+                <span className="mb-1 block rounded-2xl bg-creme p-1 hover:bg-roxo-suave">{found?<Animal id={i}/>:<span className="grid aspect-square place-items-center text-2xl text-cinza-texto">?</span>}</span>
+                {found?a.name:'Nº '+i}
+              </button>
+            })}
+          </div>
+        </section>
+      </div>
+      <p className="mt-5 text-sm text-cinza-texto">{local?"O progresso da reserva fica neste navegador, separado da trilha de aulas.":"O navegador bloqueou o armazenamento. O progresso vale apenas nesta sessão."}</p>
+      <dialog ref={quiz} aria-labelledby="mission-title" className={dialogClass}>
+        <div className="flex items-center justify-between gap-2"><b className="text-base text-roxo">{places[index].name}</b>{closeButton(quiz)}</div>
+        <h2 id="mission-title" className="my-2 text-2xl font-bold">{m.title}</h2>
+        <p className="text-base">{m.note}</p>
+        <Image src={'/assets/paco/mapa'+index+'.svg'} unoptimized alt={['Norte para cima. A torre fica acima e à direita da base.','Barra com quatro intervalos iguais de meio quilômetro.','As curvas estão mais próximas em B.'][index]} width={360} height={165} className="mx-auto my-4 w-full max-w-xs rounded-2xl bg-verde-suave"/>
         <p className="mb-3 font-semibold">{m.question}</p>
-        {m.choices.map((c,i)=><button key={i} disabled={answer!==null} className={'mb-2 block w-full rounded-xl border p-3 text-left enabled:hover:border-roxo '+(answer===i?ok?'bg-verde-suave':'bg-laranja-suave':'bg-white')} onClick={()=>choose(i)}>{c}</button>)}
-        <div aria-live="polite">{answer!==null && <div className="mt-4">
-          <strong>{ok?'Resposta correta!':'Vamos rever?'}</strong> {m.feedback[answer]}
-          <button className="mt-4 block rounded-xl bg-roxo px-5 py-3 font-semibold text-white" onClick={()=>open(ok?Math.max(0,missions.findIndex((_,i)=>!done.includes(i))):index)}>{ok?done.length===3?'Revisar missões':'Próxima missão':'Tentar novamente'}</button>
+        {m.choices.map((c,i)=><button key={i} disabled={answer!==null} className={'mb-2 block w-full rounded-xl border px-4 py-2 text-left enabled:hover:border-roxo '+(answer===i?ok?'bg-verde-suave':'bg-laranja-suave':'bg-white')} onClick={()=>choose(i)}>{c}</button>)}
+        <div aria-live="polite">{answer!==null && <div ref={el=>{if(el)el.scrollIntoView({block:'nearest'})}} className="my-3 rounded-xl bg-creme p-4">
+          <strong>{ok?fresh?'+30 XP! '+animals[index+1].name+' chegou à reserva.':'Resposta correta!':'Vamos rever?'}</strong> {m.feedback[answer]}
+          <button className="mt-3 block rounded-xl bg-roxo px-5 py-3 font-bold text-white" onClick={()=>ok?inspect(index+1):openMission(index)}>{ok?'Conhecer '+animals[index+1].name:'Tentar novamente'}</button>
         </div>}</div>
-      </section>
-      <p className="my-4 text-sm">O progresso do jogo fica neste navegador, separado da trilha do curso.</p>
-      <a className="font-semibold text-roxo" href={questionLink(m.title)}>Tirar dúvida por e-mail</a>
+        <a className="text-sm font-semibold text-roxo" href={questionLink(m.title)}>Tirar dúvida por e-mail</a>
+      </dialog>
+      <dialog ref={entry} aria-labelledby="animal-title" className={dialogClass}>
+        <div className="flex items-center justify-between"><b className="text-verde-escuro">Caderno de campo</b>{closeButton(entry)}</div>
+        <div className="mx-auto w-40"><Animal id={animal}/></div>
+        <h2 id="animal-title" className="my-3 text-center text-2xl font-bold">{animalData.name} · {animalData.species}</h2>
+        <p>{animalData.info}</p>
+        <button className="mt-5 rounded-xl bg-roxo px-5 py-3 font-bold text-white" onClick={()=>entry.current?.close()}>Voltar à ilha</button>
+      </dialog>
     </div>
   </div>
 }
