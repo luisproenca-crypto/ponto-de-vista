@@ -61,15 +61,15 @@ const places = [
 ];
 
 const animals = [
-  {name:"Paco", species:"Guia da expedição", x:29, y:55, info:"Escolha um ponto numerado na ilha. Resolva a missão para trazer um novo amigo à reserva."},
-  {name:"Jaci", species:"Onça-pintada", x:12, y:56, info:"A onça-pintada precisa de áreas extensas para circular. Corredores de vegetação conectam trechos de floresta separados por estradas e lavouras."},
-  {name:"Nilo", species:"Capivara", x:64, y:62, info:"A capivara descansa e procura alimento perto de rios e lagoas. Na ilha, procure o trecho de margem mais próximo da ponte."},
-  {name:"Luma", species:"Arara-canindé", x:87, y:34, info:"A arara-canindé usa cavidades de árvores e palmeiras para fazer o ninho. Por isso, conservar árvores antigas também ajuda a proteger a espécie."}
+  {name:"Paco", species:"Tiranossauro", x:29, y:55, info:"Sou o guia da ilha! Escolha um ponto numerado no mapa para encontrar outro dinossauro. No fim do Cretáceo, o Tyrannosaurus rex habitava o oeste da América do Norte."},
+  {name:"Jaci", species:"Tricerátops", x:12, y:56, info:"Conte os chifres de Jaci. Dois ficam acima dos olhos e um sobre o nariz. Esse herbívoro viveu no oeste da América do Norte no fim do Cretáceo, na mesma época do tiranossauro."},
+  {name:"Nilo", species:"Braquiossauro", x:64, y:62, info:"Observe o pescoço de Nilo. Ele permitia alcançar folhas no alto das árvores. Fósseis de braquiossauro foram encontrados em rochas do Jurássico Superior no oeste dos atuais Estados Unidos."},
+  {name:"Luma", species:"Estegossauro", x:87, y:34, info:"Veja as placas ósseas nas costas de Luma e os espinhos na ponta da cauda. O estegossauro viveu no Jurássico Superior, milhões de anos antes do tiranossauro."}
 ];
 
 function Animal({id}:{id:number}){
   return <span aria-hidden className="block aspect-square w-full" style={{
-    backgroundImage:"url(/assets/paco/fauna.webp)",backgroundSize:"200% 200%",
+    backgroundImage:"url(/assets/paco/dinos.webp)",backgroundSize:"200% 200%",
     backgroundPosition:(id%2?"right":"left")+" "+(id>1?"bottom":"top"),
   }}/>;
 }
@@ -145,12 +145,12 @@ export default function Reserva() {
         </section>
         <section className="pdv-card p-5 sm:p-6">
           <h2 className="text-xl font-bold">{next===-1?"Expedição concluída!":"Missões da ilha"}</h2>
-          <p className="mb-4 mt-1 text-base text-cinza-texto">{next===-1?"Os três amigos chegaram! Toque em cada um para abrir sua ficha.":"Escolha um lugar no mapa ou na lista. Cada acerto traz um amigo para o Paco."}</p>
+          <p className="mb-4 mt-1 text-base text-cinza-texto">{next===-1?"Os três dinossauros chegaram! Toque em cada um para abrir sua ficha.":"Escolha um lugar no mapa ou na lista. Cada missão concluída traz um dinossauro para a ilha."}</p>
           {places.map((p,i)=><button key={p.name} onClick={()=>openMission(i)} className={'mb-2 flex w-full items-center gap-3 rounded-2xl border px-3 py-3 text-left hover:border-roxo '+(i===next?'border-roxo/40 bg-roxo-suave':'border-cinza')}>
             <span className={'grid h-8 w-8 shrink-0 place-items-center rounded-full font-bold '+(done.includes(i)?'bg-verde-escuro text-white':i===next?'bg-[#ffb341]':'bg-roxo text-white')}>{done.includes(i)?'✓':i+1}</span>
             <span><strong className="block text-base">{p.name}</strong><span className="block text-sm text-cinza-texto">{missions[i].title}</span></span>
           </button>)}
-          <h3 className="mb-2 mt-5 text-base font-semibold">Habitantes · {done.length+1}/4</h3>
+          <h3 className="mb-2 mt-5 text-base font-semibold">Dinossauros · {done.length+1}/4</h3>
           <div className="grid grid-cols-4 gap-2">
             {animals.map((a,i)=>{
               const found=i===0||done.includes(i-1);
@@ -181,6 +181,7 @@ export default function Reserva() {
         <div className="mx-auto w-40"><Animal id={animal}/></div>
         <h2 id="animal-title" className="my-3 text-center text-2xl font-bold">{animalData.name} · {animalData.species}</h2>
         <p>{animalData.info}</p>
+        <p className="mt-3 text-sm text-cinza-texto">A ilha é fictícia e reúne dinossauros de épocas diferentes.</p>
         <button className="mt-5 rounded-xl bg-roxo px-5 py-3 font-bold text-white" onClick={()=>entry.current?.close()}>Voltar à ilha</button>
       </dialog>
     </div>
