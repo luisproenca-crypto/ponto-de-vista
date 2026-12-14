@@ -1,3 +1,4 @@
+import { Units } from "../professor/Units";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { WeeklyTrail } from "@/components/trilha/WeeklyTrail";
@@ -41,6 +42,7 @@ export default function TrilhaPage() {
       </header>
 
       <Container width="largo" className="py-12 sm:py-16">
+        <Units />
         <CourseProgress compacto />
 
         <div className="mt-12">
@@ -50,8 +52,8 @@ export default function TrilhaPage() {
 
         <p className="mt-10 text-center text-sm text-cinza-texto">
           As semanas ainda não cadastradas aparecem como{" "}
-          <span className="font-semibold">“Conteúdo em preparação”</span> e serão
-          liberadas ao longo do curso.
+          <span className="font-semibold">“Conteúdo em preparação”</span> e
+          serão liberadas ao longo do curso.
         </p>
       </Container>
     </>

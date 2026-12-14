@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { Reader } from "@/app/professor/Reader";
-import { labels, type Item } from "@/app/professor/model";
+import { visible, labels, type Item } from "@/app/professor/model";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Publicações do professor" };
 export default async function Publications() {
@@ -18,16 +18,16 @@ export default async function Publications() {
       <h1 className="text-3xl font-bold">Publicações do professor</h1>
       {error ? (
         <p>As publicações complementares estão indisponíveis no momento.</p>
-      ) : !data.length ? (
+      ) : !data.filter(visible).length ? (
         <p>Nenhum material publicado ainda.</p>
       ) : (
-        data.map((item: Item) => (
+        data.filter(visible).map((item: Item) => (
           <details key={item.id} className="pdv-card p-5">
             <summary className="cursor-pointer font-bold text-roxo">
               {labels[item.kind]} · {item.title}
             </summary>
             <div className="mt-5">
-              <Reader item={item} />
+              <Reader record item={item} />
             </div>
           </details>
         ))

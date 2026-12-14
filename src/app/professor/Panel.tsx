@@ -9,6 +9,9 @@ import {
   Footprints,
 } from "lucide-react";
 import {
+  defaults,
+  tracks,
+  type Lesson,
   empty,
   question,
   labels,
@@ -49,6 +52,45 @@ export default function Panel({
   const [archive, toggle] = useState(false);
   const student = kind === "aluno";
   const body = draft?.body;
+  const l = body?.lesson || defaults;
+  function update(patch: Partial<Lesson>) {
+    modify((d) => {
+      d.body.lesson = { ...l, ...patch };
+    });
+  }
+  const lesson = kind === "aula";
+  const fields = (
+    keys: ("unit" | "order" | "minutes" | "pdf" | "goal" | "bncc" | "xp")[],
+  ) =>
+    keys.map((k) => (
+      <label key={k}>
+        {
+          {
+            unit: "Núcleo temático",
+            order: "Ordem no núcleo",
+            minutes: "Duração em minutos (0 se desconhecida)",
+            pdf: "Link do PDF ou material de apoio",
+            goal: "Objetivo de aprendizagem",
+            bncc: "Habilidades da BNCC",
+            xp: "XP por aula concluída",
+          }[k]
+        }
+        <input
+          type={typeof l[k] === "number" ? "number" : "text"}
+          value={l[k] || ""}
+          onChange={(e) =>
+            update({
+              [k]:
+                typeof l[k] === "number"
+                  ? Number(e.target.value)
+                  : e.target.value,
+            })
+          }
+        />
+      </label>
+    ));
+  const date = new Date(l.release);
+
   const available = rows.filter(
     (r) =>
       r.kind === kind &&
@@ -133,7 +175,9 @@ export default function Panel({
             : student
               ? "Cadastro privado salvo."
               : saved.state === "live"
-                ? "Material publicado."
+                ? (saved.body.lesson?.release || 0) > Date.now()
+                  ? "Publicação agendada."
+                  : "Material publicado."
                 : "Rascunho salvo."),
       );
     } catch (e) {
@@ -155,6 +199,166 @@ export default function Panel({
     tell("");
     window.scrollTo(0, 0);
   }
+  const titleField = draft && body && (
+    <>
+      {" "}
+      <label>
+        {student
+          ? "Nome do aluno"
+          : kind === "dino"
+            ? "Nome e espécie"
+            : "Título"}
+        <input
+          maxLength={140}
+          value={draft.title}
+          onChange={(e) => modify((d) => (d.title = e.target.value))}
+        />
+      </label>
+    </>
+  );
+  const contentFields = draft && body && (
+    <>
+      {" "}
+      {student ? (
+        <label>
+          E-mail
+          <input
+            type="email"
+            maxLength={254}
+            value={body.email}
+            onChange={(e) => modify((d) => (d.body.email = e.target.value))}
+          />
+        </label>
+      ) : (
+        <label>
+          {kind === "dino"
+            ? "Ficha científica"
+            : kind === "aula"
+              ? "Conteúdo da aula"
+              : "Instruções"}
+          <textarea
+            rows={5}
+            maxLength={12000}
+            value={body.text}
+            onChange={(e) => modify((d) => (d.body.text = e.target.value))}
+          />
+        </label>
+      )}
+      {(student || kind === "aula" || kind === "dino") && (
+        <label>
+          {student
+            ? "Turma"
+            : kind === "dino"
+              ? "Fonte científica (HTTPS)"
+              : "Link do YouTube (opcional)"}
+          <input
+            maxLength={500}
+            value={body.extra}
+            onChange={(e) => modify((d) => (d.body.extra = e.target.value))}
+          />
+        </label>
+      )}
+    </>
+  );
+  const questionFields = draft && body && (
+    <>
+      {" "}
+      {body.questions.map((q, i) => (
+        <fieldset key={i}>
+          <legend>Questão {i + 1}</legend>
+          <label>
+            Enunciado
+            <textarea
+              maxLength={3000}
+              value={q.prompt}
+              onChange={(e) =>
+                modify((d) => (d.body.questions[i].prompt = e.target.value))
+              }
+            />
+          </label>
+          {q.options.map((o, j) => (
+            <label key={j}>
+              Alternativa {"ABCDE"[j]}
+              <input
+                maxLength={600}
+                value={o}
+                onChange={(e) =>
+                  modify(
+                    (d) => (d.body.questions[i].options[j] = e.target.value),
+                  )
+                }
+              />
+            </label>
+          ))}
+          <div className={s.row}>
+            {q.options.length < 5 && (
+              <button
+                onClick={() =>
+                  modify((d) => d.body.questions[i].options.push(""))
+                }
+              >
+                Adicionar alternativa
+              </button>
+            )}
+            {q.options.length > 3 && (
+              <button
+                onClick={() =>
+                  modify((d) => {
+                    const a = d.body.questions[i];
+                    a.options.pop();
+                    if (a.correct === a.options.length) a.correct = 0;
+                  })
+                }
+              >
+                Remover última alternativa
+              </button>
+            )}
+          </div>
+          <label>
+            Resposta correta
+            <select
+              value={q.correct}
+              onChange={(e) =>
+                modify(
+                  (d) => (d.body.questions[i].correct = Number(e.target.value)),
+                )
+              }
+            >
+              {q.options.map((_, j) => (
+                <option key={j} value={j}>
+                  {"ABCDE"[j]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Gabarito comentado
+            <textarea
+              maxLength={2000}
+              value={q.feedback}
+              onChange={(e) =>
+                modify((d) => (d.body.questions[i].feedback = e.target.value))
+              }
+            />
+          </label>
+          {(lesson || body.questions.length > 2) && (
+            <button
+              onClick={() => modify((d) => d.body.questions.splice(i, 1))}
+            >
+              Remover questão
+            </button>
+          )}
+        </fieldset>
+      ))}
+      {(lesson || kind === "simulado") && body.questions.length < 40 && (
+        <button
+          onClick={() => modify((d) => d.body.questions.push(question()))}
+        >
+          Adicionar questão
+        </button>
+      )}
+    </>
+  );
   return (
     <div className="bg-creme">
       <div className={s.panel}>
@@ -253,7 +457,9 @@ export default function Panel({
                       : student
                         ? "Privado"
                         : r.state === "live"
-                          ? "Publicado"
+                          ? (r.body.lesson?.release || 0) > Date.now()
+                            ? "Agendado"
+                            : "Publicado"
                           : "Rascunho"}
                     {r.changed
                       ? " · " + new Date(r.changed).toLocaleDateString("pt-BR")
@@ -314,176 +520,84 @@ export default function Panel({
                 </div>
               ) : (
                 <>
-                  <label>
-                    {student
-                      ? "Nome do aluno"
-                      : kind === "dino"
-                        ? "Nome e espécie"
-                        : "Título"}
-                    <input
-                      maxLength={140}
-                      value={draft.title}
-                      onChange={(e) =>
-                        modify((d) => (d.title = e.target.value))
-                      }
-                    />
-                  </label>
-                  {student ? (
-                    <label>
-                      E-mail
-                      <input
-                        type="email"
-                        maxLength={254}
-                        value={body.email}
-                        onChange={(e) =>
-                          modify((d) => (d.body.email = e.target.value))
-                        }
-                      />
-                    </label>
-                  ) : (
-                    <label>
-                      {kind === "dino"
-                        ? "Ficha científica"
-                        : kind === "aula"
-                          ? "Conteúdo da aula"
-                          : "Instruções"}
-                      <textarea
-                        rows={5}
-                        maxLength={12000}
-                        value={body.text}
-                        onChange={(e) =>
-                          modify((d) => (d.body.text = e.target.value))
-                        }
-                      />
-                    </label>
-                  )}
-                  {(student || kind === "aula" || kind === "dino") && (
-                    <label>
-                      {student
-                        ? "Turma"
-                        : kind === "dino"
-                          ? "Fonte científica (HTTPS)"
-                          : "Link do YouTube (opcional)"}
-                      <input
-                        maxLength={500}
-                        value={body.extra}
-                        onChange={(e) =>
-                          modify((d) => (d.body.extra = e.target.value))
-                        }
-                      />
-                    </label>
-                  )}
-                  {body.questions.map((q, i) => (
-                    <fieldset key={i}>
-                      <legend>Questão {i + 1}</legend>
-                      <label>
-                        Enunciado
-                        <textarea
-                          maxLength={3000}
-                          value={q.prompt}
-                          onChange={(e) =>
-                            modify(
-                              (d) =>
-                                (d.body.questions[i].prompt = e.target.value),
-                            )
-                          }
-                        />
-                      </label>
-                      {q.options.map((o, j) => (
-                        <label key={j}>
-                          Alternativa {"ABCDE"[j]}
+                  {lesson ? (
+                    <>
+                      <details open>
+                        <summary>1. Identificação</summary>
+                        {titleField}
+                        <label>
+                          Trilha
+                          <select
+                            value={l.track}
+                            onChange={(e) => update({ track: e.target.value })}
+                          >
+                            {tracks.map((t) => (
+                              <option key={t}>{t}</option>
+                            ))}
+                          </select>
+                        </label>
+                        <div className="grid gap-x-5 sm:grid-cols-2">
+                          {fields(["unit", "order"])}
+                        </div>
+                        <label>
+                          Liberar a partir de (horário local, opcional)
                           <input
-                            maxLength={600}
-                            value={o}
+                            type="datetime-local"
+                            value={
+                              l.release
+                                ? new Date(
+                                    l.release -
+                                      date.getTimezoneOffset() * 60000,
+                                  )
+                                    .toISOString()
+                                    .slice(0, 16)
+                                : ""
+                            }
                             onChange={(e) =>
-                              modify(
-                                (d) =>
-                                  (d.body.questions[i].options[j] =
-                                    e.target.value),
-                              )
+                              update({
+                                release: Date.parse(e.target.value) || 0,
+                              })
                             }
                           />
                         </label>
-                      ))}
-                      <div className={s.row}>
-                        {q.options.length < 5 && (
-                          <button
-                            onClick={() =>
-                              modify((d) =>
-                                d.body.questions[i].options.push(""),
-                              )
-                            }
+                      </details>
+                      <details open>
+                        <summary>2. Conteúdo</summary>
+                        {contentFields}
+                        {fields(["minutes", "pdf"])}
+                      </details>
+                      <details>
+                        <summary>
+                          3. Aprendizagem · {body.questions.length} questões
+                        </summary>
+                        {fields(["goal", "bncc"])}
+                        {questionFields}
+                      </details>
+                      <details>
+                        <summary>4. Gamificação</summary>
+                        {fields(["xp"])}
+                        <label>
+                          Conquista do núcleo
+                          <select
+                            value={l.reward}
+                            onChange={(e) => update({ reward: e.target.value })}
                           >
-                            Adicionar alternativa
-                          </button>
-                        )}
-                        {q.options.length > 3 && (
-                          <button
-                            onClick={() =>
-                              modify((d) => {
-                                const a = d.body.questions[i];
-                                a.options.pop();
-                                if (a.correct === a.options.length)
-                                  a.correct = 0;
-                              })
-                            }
-                          >
-                            Remover última alternativa
-                          </button>
-                        )}
-                      </div>
-                      <label>
-                        Resposta correta
-                        <select
-                          value={q.correct}
-                          onChange={(e) =>
-                            modify(
-                              (d) =>
-                                (d.body.questions[i].correct = Number(
-                                  e.target.value,
-                                )),
-                            )
-                          }
-                        >
-                          {q.options.map((_, j) => (
-                            <option key={j} value={j}>
-                              {"ABCDE"[j]}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                      <label>
-                        Gabarito comentado
-                        <textarea
-                          maxLength={2000}
-                          value={q.feedback}
-                          onChange={(e) =>
-                            modify(
-                              (d) =>
-                                (d.body.questions[i].feedback = e.target.value),
-                            )
-                          }
-                        />
-                      </label>
-                      {body.questions.length > 2 && (
-                        <button
-                          onClick={() =>
-                            modify((d) => d.body.questions.splice(i, 1))
-                          }
-                        >
-                          Remover questão
-                        </button>
-                      )}
-                    </fieldset>
-                  ))}
-                  {kind === "simulado" && body.questions.length < 40 && (
-                    <button
-                      onClick={() =>
-                        modify((d) => d.body.questions.push(question()))
-                      }
-                    >
-                      Adicionar questão
-                    </button>
+                            <option value="">Sem conquista especial</option>
+                            <option>Domo</option>
+                          </select>
+                        </label>
+                        <p>
+                          Com 80% de acertos, a aula soma XP uma vez. Conclua
+                          todas as aulas disponíveis do núcleo para ganhar o
+                          selo.
+                        </p>
+                      </details>
+                    </>
+                  ) : (
+                    <>
+                      {titleField}
+                      {contentFields} {questionFields}
+                    </>
                   )}
                 </>
               )}
@@ -516,7 +630,9 @@ export default function Panel({
                     {preview
                       ? demo
                         ? "Simular publicação"
-                        : "Publicar na Central"
+                        : lesson && l.release > Date.now()
+                          ? "Agendar publicação"
+                          : "Publicar na Central"
                       : "Visualizar como aluno"}
                   </button>
                 )}

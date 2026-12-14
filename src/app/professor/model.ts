@@ -19,7 +19,13 @@ export type Item = {
   kind: Kind;
   title: string;
   state: "draft" | "live" | "archive";
-  body: { text: string; extra: string; email: string; questions: Question[] };
+  body: {
+    lesson?: Lesson;
+    text: string;
+    extra: string;
+    email: string;
+    questions: Question[];
+  };
 };
 export const question = (): Question => ({
   prompt: "",
@@ -77,6 +83,42 @@ export function validate(d: Item) {
   if (d.kind === "dino" && extra && !/^https:\/\/[^\s]+$/i.test(extra))
     return "Use uma fonte com endereço HTTPS.";
   const live = d.state === "live";
+  const l = d.body.lesson;
+  if (l !== undefined) {
+    if (
+      d.kind !== "aula" ||
+      !l ||
+      !tracks.includes(l.track) ||
+      !str(l.unit, 100) ||
+      !str(l.goal, 500) ||
+      !str(l.bncc, 200) ||
+      !str(l.pdf, 700) ||
+      !["", "Domo"].includes(l.reward) ||
+      !Number.isInteger(l.order) ||
+      l.order < 1 ||
+      l.order > 999 ||
+      !Number.isInteger(l.minutes) ||
+      l.minutes < 0 ||
+      l.minutes > 30 ||
+      !Number.isSafeInteger(l.release) ||
+      l.release < 0 ||
+      l.release > 8640000000000000 ||
+      !Number.isInteger(l.xp) ||
+      l.xp < 0 ||
+      l.xp > 500
+    )
+      return "Revise a ordem (1 a 999), a duração (até 30 minutos) e os pontos (0 a 500).";
+    if (
+      l.pdf &&
+      l.pdf !== "/aulas/escala.pdf" &&
+      (!l.pdf.startsWith("https://") || !URL.canParse(l.pdf))
+    )
+      return "Use um endereço HTTPS para o material.";
+    if (live && l.unit.trim() && !questions.length)
+      return "Inclua uma questão para acompanhar a conclusão do núcleo.";
+    if (live && l.reward && !l.unit.trim())
+      return "Informe o núcleo para liberar a conquista.";
+  }
   if (live && (d.kind === "aula" || d.kind === "dino") && !text.trim())
     return "Inclua o texto antes de publicar.";
   if (live && d.kind === "dino" && !extra.trim())
@@ -111,4 +153,27 @@ export function validate(d: Item) {
       return "Complete enunciado, alternativas distintas e comentário de cada questão.";
   }
   return "";
+}
+export const tracks = [
+  "1ª série",
+  "2ª série",
+  "3ª série",
+  "Vestibulares",
+  "Todas as turmas",
+];
+export const defaults = {
+  track: tracks[4],
+  unit: "",
+  order: 1,
+  goal: "",
+  bncc: "",
+  minutes: 0,
+  pdf: "",
+  xp: 100,
+  release: 0,
+  reward: "",
+};
+export type Lesson = typeof defaults;
+export function visible(i: Item) {
+  return i.state === "live" && (i.body.lesson?.release || 0) <= Date.now();
 }
