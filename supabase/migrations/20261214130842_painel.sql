@@ -1,16 +1,26 @@
--- Aplique apenas no projeto escolhido. A concessão ao professor exige e-mail confirmado.
-begin;
-create schema if not exists pontogeo_private;
+-- A autorização acompanha o endereço confirmado pelo Supabase Auth.
+create schema pontogeo_private;
 revoke all on schema pontogeo_private from public, anon, authenticated;
-create table pontogeo_private.professores (
-  id uuid primary key references auth.users(id) on delete cascade
-);
-revoke all on pontogeo_private.professores from public, anon, authenticated;
-create function public.pggeo_professor() returns boolean
+grant usage on schema pontogeo_private to authenticated;
+
+create function pontogeo_private.is_teacher() returns boolean
 language sql stable security definer set search_path = ''
 as $$
-  select exists (select 1 from pontogeo_private.professores where id = auth.uid());
+  select exists (
+    select 1 from auth.users
+    where id = (select auth.uid())
+      and lower(email) = 'profluis.pontodevista@gmail.com'
+      and email_confirmed_at is not null and deleted_at is null
+      and is_anonymous is not true
+      and (banned_until is null or banned_until <= now())
+  );
 $$;
+revoke all on function pontogeo_private.is_teacher() from public, anon;
+grant execute on function pontogeo_private.is_teacher() to authenticated;
+
+create function public.pggeo_professor() returns boolean
+language sql stable security invoker set search_path = ''
+as $$ select pontogeo_private.is_teacher() $$;
 revoke all on function public.pggeo_professor() from public, anon;
 grant execute on function public.pggeo_professor() to authenticated;
 
@@ -27,14 +37,9 @@ create unique index pggeo_student_email on public.pggeo_items(lower(trim(body->>
 alter table public.pggeo_items enable row level security;
 revoke all on public.pggeo_items from public,anon,authenticated;
 grant select, insert, update on public.pggeo_items to authenticated;
-create policy teacher_read on public.pggeo_items for select to authenticated using ((select public.pggeo_professor()));
-create policy learner_read on public.pggeo_items for select to authenticated using (state='live' and kind <> 'aluno');
+create policy visible_items on public.pggeo_items for select to authenticated using (
+  (select public.pggeo_professor()) or
+  (state='live' and kind <> 'aluno' and (select auth.uid()) is not null and coalesce((select auth.jwt()->>'is_anonymous'),'false')='false')
+);
 create policy teacher_create on public.pggeo_items for insert to authenticated with check ((select public.pggeo_professor()));
 create policy teacher_edit on public.pggeo_items for update to authenticated using ((select public.pggeo_professor())) with check ((select public.pggeo_professor()));
-
--- Execute a concessão abaixo apenas para a conta verificada do professor.
-insert into pontogeo_private.professores(id)
-select id from auth.users
-where lower(email)='profluis.pontodevista@gmail.com' and email_confirmed_at is not null
-on conflict do nothing;
-commit;
