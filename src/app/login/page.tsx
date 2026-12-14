@@ -6,7 +6,7 @@ import { site, supportEmail } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Login",
-  description: "Acesso individual dos alunos do PontoGeo.",
+  description: "Acesso individual ao PontoGeo.",
   robots: { index: false, follow: false },
 };
 
@@ -31,9 +31,8 @@ export default async function LoginPage({
             Entrar
           </h1>
           <p className="mt-4 max-w-leitura text-[16px] leading-relaxed text-cinza-texto">
-            O acesso individual é exclusivo para alunos previamente
-            autorizados pelo professor. Informe seu e-mail para receber um
-            link de acesso — sem senha, sem cadastro.
+            Use o e-mail autorizado de aluno ou professor. Enviaremos um
+            link de acesso para você entrar sem senha.
           </p>
 
           {erro ? (
