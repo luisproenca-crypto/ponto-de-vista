@@ -3,11 +3,25 @@ import { Water, Discovery, useMotion } from "./LivingMap";
 import styles from "./living.module.css";
 import type { CSSProperties } from "react";
 import {useExplorer} from "@/components/ExplorerProvider";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { paleoPlaces, paleoAnimals, paleoMissions } from "./paleo";
 import Image from "next/image";
 import { questionLink } from "@/data/site";
+const observations = {
+  island: [
+    "Localize a barraca e a cachoeira. Com o norte no alto do mapa, a cachoeira fica a nordeste do acampamento.",
+    "Trace uma linha reta da barraca até a margem oposta. Quanto o trajeto muda se a travessia só puder ser feita pela ponte?",
+    "Siga a água da queda até o mar. O que a direção do escoamento revela sobre a diferença de altitude entre esses pontos?",
+  ],
+  valley: [
+    "Imagine dois fósseis encontrados na mesma escavação. Por que registrar a camada de cada um ajuda a reconstruir a história do lugar?",
+    "Observe a abertura sob a rocha. Que evidências você procuraria para investigar a ação da água e do vento na formação do arco?",
+    "Acompanhe as curvas do rio. Em qual margem de uma curva você procuraria sinais de desgaste causado pela correnteza?",
+    "Compare as faixas de cor no paredão. O que você precisaria investigar para saber se elas registram mudanças no ambiente?",
+    "Compare o contorno da lagoa com o curso do rio. Onde você procuraria marcas de uma antiga margem durante uma seca?",
+  ],
+};
 const cartography = [
   {
     title: "Orientação no mapa",
@@ -133,6 +147,19 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
 
   const quiz = useRef<HTMLDialogElement>(null);
   const entry = useRef<HTMLDialogElement>(null);
+  const [spot, observe] = useState<number | null>(null);
+  const album = animals.map((_,i)=>i).filter(visibleAnimal);
+  const opened = useRef(false);
+  const domoAvailable = paleo && visibleAnimal(1);
+  useEffect(() => {
+    if (!ready || !domoAvailable || opened.current || location.hash !== "#domo") return;
+    opened.current = true;
+    const frame = requestAnimationFrame(() => {
+      setAnimal(1);
+      entry.current?.showModal();
+    });
+    return () => { cancelAnimationFrame(frame); opened.current = false; };
+  }, [ready, domoAvailable]);
   const m = missions[index];
   const ok = answer === m.correct;
   const next = missions.findIndex((_, i) => !done.includes(i));
@@ -157,6 +184,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
     quiz.current?.close();
     setAnimal(id);
     entry.current?.showModal();
+    entry.current?.scrollTo(0,0);
   }
   function closeButton(target: typeof quiz) {
     return (
@@ -205,9 +233,14 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
               {name}
             </Link>
           ))}
+          <button className="rounded-full bg-white px-4 py-2 text-sm font-bold text-verde-escuro aria-pressed:bg-verde-escuro aria-pressed:text-white"
+            aria-pressed={spot !== null} onClick={()=>observe(spot === null ? 0 : null)}>
+            Explorar paisagem
+          </button>
           {control}
         </nav>
         <div className="grid items-start gap-5 lg:grid-cols-[1.85fr_1fr]">
+          <div>
           <section
             aria-label="Mapa interativo da reserva"
             className={`relative isolate aspect-[3/2] overflow-hidden rounded-3xl bg-verde-suave shadow-suave ${styles.scene}`}
@@ -227,12 +260,14 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
               priority
               unoptimized
             />
+            {moving && <span aria-hidden className={styles.light} />}
             {moving && <Water paleo={paleo} />}
             {places.map((p, i) => (
               <button
                 key={p.name}
-                onClick={() => openMission(i)}
-                aria-label={
+                onClick={() => spot === null ? openMission(i) : observe(i)}
+                aria-pressed={spot === null ? undefined : spot === i}
+                aria-label={spot !== null ? "Observar " + p.name :
                   p.name +
                   " — " +
                   missions[i].title +
@@ -241,14 +276,14 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
                 style={{ left: p.x + "%", top: p.y + "%" }}
                 className={
                   "absolute z-10 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-[3px] border-white text-xl font-extrabold shadow-lg hover:scale-110 focus-visible:z-30 " +
-                  (done.includes(i)
+                  (spot !== null ? spot === i ? "bg-[#ffb341] text-grafite" : "bg-[#123b34] text-white" : done.includes(i)
                     ? "bg-verde-escuro text-white"
                     : i === next
                       ? "bg-[#ffb341] text-grafite"
                       : "bg-roxo text-white")
                 }
               >
-                {done.includes(i) ? "✓" : i + 1}
+                {spot !== null ? i+1 : done.includes(i) ? "✓" : i + 1}
               </button>
             ))}
             {animals.map((a, i) =>
@@ -272,6 +307,14 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
               ) : null,
             )}
           </section>
+          {spot !== null && (
+            <aside className="mt-3 rounded-2xl bg-white p-5" aria-live="polite">
+              <h2 className="font-bold text-verde-escuro">{spot+1} · {places[spot].name}</h2>
+              <p className="my-2">{(paleo ? observations.valley : observations.island)[spot]}</p>
+              <button className="py-2 font-bold text-roxo underline" onClick={()=>observe(null)}>Voltar às missões no mapa</button>
+            </aside>
+          )}
+          </div>
           <section className="pdv-card p-5 sm:p-6">
             <h2 className="text-xl font-bold">
               {next === -1 ? "Expedição concluída!" : "Missões da expedição"}
@@ -436,15 +479,17 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
           className={dialogClass}
         >
           <div className="flex items-center justify-between">
-            <b className="text-verde-escuro">Caderno de campo</b>
+            <b className="text-verde-escuro">Caderno de campo · {album.indexOf(animal)+1}/{album.length}</b>
             {closeButton(entry)}
           </div>
           {celebrate && <p role="status" className="mt-3 text-center font-bold text-verde-escuro">Missão concluída · +30 XP</p>}
-          <div className="relative mx-auto my-4 w-40">
+          <div className={styles.habitat} data-valley={paleo}>
+          <div className="relative mx-auto w-40">
             {celebrate && moving && <Discovery />}
             <Animal paleo={paleo} id={animal} />
           </div>
-          <h2 id="animal-title" className="my-3 text-center text-2xl font-bold">
+          </div>
+          <h2 aria-live="polite" id="animal-title" className="my-3 text-center text-2xl font-bold">
             {animalData.name} · {animalData.species}
           </h2>
           <p>{animalData.info}</p>
@@ -462,6 +507,16 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
             A reserva reúne dinossauros de épocas e lugares diferentes. As cores
             são ilustrativas.
           </p>
+          {album.length > 1 && (
+            <nav aria-label="Fichas desbloqueadas" className="mt-4 flex justify-between gap-2">
+              {[-1,1].map(direction => {
+                const id = album[(album.indexOf(animal)+direction+album.length)%album.length];
+                return <button key={direction} onClick={()=>inspect(id)} className="rounded-xl bg-roxo-suave px-3 py-3 text-sm font-bold text-roxo">
+                  {direction < 0 ? "← Anterior" : "Próxima →"}
+                </button>;
+              })}
+            </nav>
+          )}
           <button
             className="mt-5 rounded-xl bg-roxo px-5 py-3 font-bold text-white"
             onClick={() => entry.current?.close()}

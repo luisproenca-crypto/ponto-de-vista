@@ -15,8 +15,8 @@
 }
 .review header img {
   object-fit: contain;
-  width: clamp(52px, 14vw, 78px);
-  height: 78px;
+  width: clamp(66px, 19vw, 96px);
+  height: 96px;
 }
 .review h3,
 .review h4 {
@@ -187,7 +187,68 @@
 }
 .domo {
   flex: none;
-  width: clamp(60px, 17vw, 105px);
+  position: relative;
+  width: 34%;
+  max-width: 170px;
+  filter: drop-shadow(0 5px 6px #052c26aa);
   aspect-ratio: 1;
   background: url(/assets/paco/paleo.webp) center top/300% 200%;
+}
+.arrival {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(12px, 3vw, 24px);
+  border-radius: 18px;
+  margin: 14px 0;
+  background:
+    linear-gradient(95deg, #082f2c 8%, #08342ff5 43%, #13372620 82%),
+    url(/assets/paco/vale-fossil.webp) center/cover;
+  color: white;
+}
+.arrival > div:first-child {
+  max-width: 60%;
+  text-shadow: 0 1px 4px #032c21;
+}
+.arrival small {
+  display: block;
+  color: #ffdd92;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 0.09em;
+  font-size: 0.74rem;
+}
+.arrival b {
+  display: block;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.1;
+  margin: 6px 0;
+}
+.arrival span,
+.arrival p,
+.arrival a {
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+}
+.arrival a {
+  display: block;
+  text-decoration: underline;
+  font-weight: bold;
+  margin-top: 12px;
+}
+@media (max-width: 520px) {
+  .arrival {
+    flex-direction: column-reverse;
+    text-align: center;
+    background:
+      linear-gradient(0deg, #082f2c 23%, #08342fee 47%, transparent 82%),
+      url(/assets/paco/vale-fossil.webp) center/cover;
+  }
+  .arrival > div:first-child {
+    max-width: 100%;
+  }
+  .domo {
+    width: 120px;
+  }
 }

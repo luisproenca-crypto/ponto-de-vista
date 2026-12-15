@@ -74,3 +74,21 @@
   22%,58% {opacity:1}
   to {opacity:0;transform:rotate(var(--angle)) translateY(var(--radius)) scale(.4)}
 }
+.habitat {
+ margin-top: 1rem;
+ padding: 14px;
+ border-radius: 18px;
+ overflow:hidden;
+ background:radial-gradient(circle,#ffffefef 12%,#fff7d167 46%,#0a3c3733),url(/assets/paco/ilha.webp) center/cover;
+}
+.habitat[data-valley="true"] {
+ background-image:radial-gradient(circle,#ffffefef 12%,#fff7d167 46%,#0a3c3733),url(/assets/paco/vale-fossil.webp);
+}
+@media (prefers-reduced-motion:no-preference){
+ .light {
+   position:absolute;inset:0;pointer-events:none;
+   background:linear-gradient(115deg,transparent 32%,#fff9bc38 50%,transparent 68%) 0 0/300% 100%;
+   animation:sunlight 19s ease-in-out infinite alternate;
+ }
+}
+@keyframes sunlight { to { background-position:100% 0 } }

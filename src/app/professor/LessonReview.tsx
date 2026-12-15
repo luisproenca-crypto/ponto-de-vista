@@ -6,6 +6,8 @@ import { useId, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Item } from "./model";
 import { useExplorer } from "@/components/ExplorerProvider";
+import { useMotion, Discovery } from "../reserva/LivingMap";
+import living from "../reserva/living.module.css";
 import s from "./review.module.css";
 
 export function LessonReview({
@@ -32,6 +34,19 @@ export function LessonReview({
   const q = questions[step];
   const chosen = answers[step];
   const right = chosen === q.correct;
+  const { moving } = useMotion();
+  const pose =
+    score !== null
+      ? score >= target
+        ? "checkpoint"
+        : "estudando"
+      : checked
+        ? right
+          ? "explorador"
+          : "lupa"
+        : "trilha";
+  const found = study.domo || profile.wins[3] !== undefined;
+  const showDomo = lesson?.reward === "Domo" && (record ? found : true);
   function focus(el: typeof top.current) {
     requestAnimationFrame(() => {
       el?.focus({ preventScroll: true });
@@ -82,15 +97,20 @@ export function LessonReview({
     }
   }
   return (
-    <section className={s.review} aria-label="Revisão da aula">
+    <section
+      className={moving ? s.review + " " + living.live : s.review}
+      aria-label="Revisão da aula"
+    >
       <header>
         <div>
           <h3 ref={top} tabIndex={-1}>
             {score === null
               ? "Revisão com o Paco"
               : score >= target
-                ? "Meta alcançada!"
-                : "Vamos revisar?"}
+                ? score === total
+                  ? "Expedição perfeita!"
+                  : "Missão cumprida!"
+                : "A expedição continua!"}
           </h3>
           <p>
             {score === null
@@ -110,7 +130,8 @@ export function LessonReview({
           </p>
         </div>
         <Image
-          src="/assets/paco/paco-checkpoint.png"
+          key={pose}
+          src={"/assets/paco/paco-" + pose + ".png"}
           alt=""
           width={78}
           height={78}
@@ -165,8 +186,8 @@ export function LessonReview({
             <div className={s.note} ref={feedback} tabIndex={-1}>
               <strong>
                 {right
-                  ? "Acertou!"
-                  : "Resposta correta · " + q.options[q.correct]}
+                  ? "Acertou! Vamos em frente."
+                  : "Vamos conferir? A resposta é " + q.options[q.correct]}
               </strong>
               <p>{q.feedback}</p>
             </div>
@@ -195,16 +216,39 @@ export function LessonReview({
         </>
       ) : (
         <>
+          {score >= target && showDomo && (
+            <div className={s.arrival}>
+              <div>
+                <small>
+                  {record ? "Vale dos Fósseis" : "Prévia da conquista"}
+                </small>
+                <b>Domo</b>
+                <span>Paquicefalossauro</span>
+                {record ? (
+                  <Link href="/reserva/paleogeografia#domo">
+                    Abrir ficha de campo →
+                  </Link>
+                ) : (
+                  <p>O aluno pode encontrar Domo ao concluir o núcleo.</p>
+                )}
+              </div>
+              <div className={s.domo} aria-hidden>
+                {moving && <Discovery />}
+              </div>
+            </div>
+          )}
           <div className={s.outcome} role="status" data-pass={score >= target}>
             <div>
               <strong>
                 {score >= target
-                  ? "Você atingiu a meta de " + target + " de " + total + "."
+                  ? score === total
+                    ? "Você acertou todas as questões!"
+                    : "Você alcançou a meta de " + target + " acertos."
                   : target - score === 1
                     ? "Faltou um acerto para a meta."
                     : "Faltaram " + (target - score) + " acertos para a meta."}
               </strong>
-              {score < target && (
+              {score < total && (
                 <p>
                   Revise{" "}
                   {questions.length - score === 1 ? "a questão" : "as questões"}{" "}
@@ -212,8 +256,8 @@ export function LessonReview({
                     .flatMap((v, i) =>
                       answers[i] === v.correct ? [] : [i + 1],
                     )
-                    .join(", ")}{" "}
-                  e tente outra vez.
+                    .join(", ")}
+                  {score < target ? " e tente outra vez." : "."}
                 </p>
               )}
               {record ? (
@@ -223,14 +267,6 @@ export function LessonReview({
                     <p>
                       <b>{lesson.xp} XP desta aula</b> · {xp} XP no total
                     </p>
-                  )}
-                  {lesson?.reward === "Domo" && study.domo && (
-                    <Link
-                      className="font-bold underline"
-                      href="/reserva/paleogeografia"
-                    >
-                      Encontrar Domo no Vale dos Fósseis
-                    </Link>
                   )}
                   {lesson?.reward === "Domo" &&
                     !study.domo &&
@@ -247,15 +283,6 @@ export function LessonReview({
                 </p>
               )}
             </div>
-            {lesson?.reward === "Domo" &&
-              score >= target &&
-              (!record || study.domo) && (
-                <div
-                  className={s.domo}
-                  role="img"
-                  aria-label="Domo, o Paquicefalossauro"
-                />
-              )}
           </div>
           {questions.map((v, i) => (
             <details key={i} open={answers[i] !== v.correct}>
