@@ -166,7 +166,7 @@ export default function ComeceAquiPage() {
                 </p>
                 <div className="mt-7">
                   <ActionLink
-                    href="/trilha"
+                    href="/intensivo"
                     icon={<ArrowRight className="h-4 w-4" aria-hidden="true" />}
                   >
                     {comeceAqui.missao.botao}

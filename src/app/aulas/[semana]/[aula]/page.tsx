@@ -81,7 +81,7 @@ export default async function AulaPage({ params }: { params: Params }) {
             titulo="Conteúdo em preparação"
             descricao="Esta aula ainda está sendo produzida. Assim que for publicada, ela aparecerá aqui e na sua trilha — o seu progresso nas demais aulas continua salvo."
           />
-          <ActionLink href="/trilha" variant="secundario">
+          <ActionLink href="/intensivo" variant="secundario">
             Voltar para a trilha
           </ActionLink>
           <PreviousNextLesson previous={previous} next={next} />

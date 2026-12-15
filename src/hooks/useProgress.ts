@@ -1,75 +1,46 @@
 "use client";
+import { useCallback } from "react";
+import { useExplorer } from "@/components/ExplorerProvider";
+import { allActivityIds, allLessons, allCheckpoints } from "@/data/course";
+import { emptyProgress } from "@/lib/progress";
 
-import { useCallback, useEffect, useState } from "react";
-import type { ProgressState } from "@/lib/types";
-import {
-  PROGRESS_EVENT,
-  PROGRESS_STORAGE_KEY,
-  emptyProgress,
-  readProgress,
-  resetProgress as resetProgressStorage,
-  setCheckpointCompleted,
-  setLastLesson,
-  setLessonCompleted,
-} from "@/lib/progress";
-
-/**
- * Hook central de progresso.
- *
- * `hydrated` começa em `false` e vira `true` depois do primeiro efeito no
- * navegador. Use-o para não renderizar números diferentes no servidor e no
- * cliente (evita erro de hidratação do React).
- */
+// O histórico antigo sem identificação só entra na conta por importação explícita.
 export function useProgress() {
-  const [progress, setProgress] = useState<ProgressState>(emptyProgress);
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    setProgress(readProgress());
-    setHydrated(true);
-
-    const handleLocal = (event: Event) => {
-      const detail = (event as CustomEvent<ProgressState>).detail;
-      setProgress(detail ?? readProgress());
-    };
-
-    // Sincroniza entre abas abertas do mesmo navegador.
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key === PROGRESS_STORAGE_KEY || event.key === null) {
-        setProgress(readProgress());
-      }
-    };
-
-    window.addEventListener(PROGRESS_EVENT, handleLocal);
-    window.addEventListener("storage", handleStorage);
-    return () => {
-      window.removeEventListener(PROGRESS_EVENT, handleLocal);
-      window.removeEventListener("storage", handleStorage);
-    };
-  }, []);
-
-  const completeLesson = useCallback((id: string, done: boolean) => {
-    setProgress(setLessonCompleted(id, done));
-  }, []);
-
-  const completeCheckpoint = useCallback((id: string, done: boolean) => {
-    setProgress(setCheckpointCompleted(id, done));
-  }, []);
-
-  const registerVisit = useCallback((id: string) => {
-    setProgress(setLastLesson(id));
-  }, []);
-
-  const reset = useCallback(() => {
-    setProgress(resetProgressStorage());
-  }, []);
-
+  const { id, profile, save, ready } = useExplorer();
+  const hydrated = ready && !!id;
+  const marks = profile.marks || {};
+  const completed = ({ id }: { id: string }) => marks[id] > 0;
+  const progress = {
+    ...emptyProgress,
+    completedLessons: allLessons.filter(completed).map((l) => l.id),
+    completedCheckpoints: allCheckpoints.filter(completed).map((c) => c.id),
+  };
+  function mark(ids: string[], done: boolean) {
+    if (!hydrated) return;
+    const next = { ...marks };
+    for (const key of ids)
+      if (allActivityIds.includes(key))
+        next[key] =
+          (done ? 1 : -1) * Math.max(Date.now(), Math.abs(next[key] || 0) + 1);
+    save({ ...profile, marks: next });
+  }
+  const complete = (key: string, done: boolean) => mark([key], done);
+  const registerVisit = useCallback(
+    (key: string) => {
+      if (id)
+        try {
+          localStorage.setItem("pg:ultima:" + id, key);
+        } catch {}
+    },
+    [id],
+  );
   return {
     progress,
     hydrated,
-    completeLesson,
-    completeCheckpoint,
     registerVisit,
-    reset,
+    completeLesson: complete,
+    completeCheckpoint: complete,
+    reset: () => mark(allActivityIds, false),
+    importMarks: (keys: string[]) => mark(keys, true),
   };
 }

@@ -62,7 +62,7 @@ export default async function CheckpointPage({ params }: { params: Params }) {
             titulo="Conteúdo em preparação"
             descricao="Este checkpoint ainda está sendo produzido. Assim que for publicado, ele aparecerá aqui e na sua trilha."
           />
-          <ActionLink href="/trilha" variant="secundario">
+          <ActionLink href="/intensivo" variant="secundario">
             Voltar para a trilha
           </ActionLink>
         </Container>

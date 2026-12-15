@@ -6,7 +6,7 @@ import { useProgress } from "@/hooks/useProgress";
 import { getOverallProgress } from "@/lib/progress";
 
 /**
- * "Redefinir meu progresso neste dispositivo".
+ * "Redefinir meu progresso no Intensivo 2026".
  *
  * Usa confirmação em dois passos dentro da própria página — sem window.confirm,
  * que é bloqueado em alguns navegadores e não é acessível por leitores de tela.
@@ -17,6 +17,7 @@ export function RedefinirProgresso() {
   const [confirmando, setConfirmando] = useState(false);
   const [feito, setFeito] = useState(false);
 
+  if (!hydrated) return null;
   function apagar() {
     reset();
     setConfirmando(false);
@@ -34,12 +35,12 @@ export function RedefinirProgresso() {
         className="pdv-eyebrow flex items-center gap-2 text-laranja-escuro"
       >
         <RotateCcw className="h-4 w-4" aria-hidden="true" />
-        Redefinir progresso
+        Redefinir progresso do Intensivo 2026
       </h2>
 
       <p className="mt-4 max-w-leitura text-[15px] leading-relaxed text-grafite">
         Isto apaga as marcações de aulas e checkpoints concluídos guardadas
-        <strong className="font-semibold"> neste navegador</strong>. O conteúdo
+        <strong className="font-semibold"> na conta do Intensivo 2026</strong>. O conteúdo
         do curso continua disponível — apenas o seu histórico de progresso é
         zerado. A ação não pode ser desfeita.
       </p>
@@ -56,7 +57,7 @@ export function RedefinirProgresso() {
           onClick={() => setConfirmando(true)}
           className="mt-6 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-laranja bg-white px-6 py-3 font-mono text-[12px] font-semibold uppercase tracking-[0.14em] text-laranja-escuro transition-colors hover:bg-laranja hover:text-white motion-reduce:transition-none"
         >
-          Redefinir meu progresso neste dispositivo
+          Redefinir meu progresso no Intensivo 2026
         </button>
       ) : (
         <div className="mt-6 rounded-card border border-laranja bg-white p-5">
@@ -65,7 +66,7 @@ export function RedefinirProgresso() {
               className="mt-1 h-5 w-5 shrink-0 text-laranja-escuro"
               aria-hidden="true"
             />
-            Tem certeza? Todo o seu progresso salvo neste navegador será apagado.
+            Tem certeza? As marcações do Intensivo 2026 serão apagadas em todos os dispositivos.
           </p>
           <div className="mt-5 flex flex-col gap-3 sm:flex-row">
             <button

@@ -9,6 +9,7 @@ import { updateSession } from "@/lib/supabase/middleware";
 const PROTECTED_PREFIXES = [
   "/comece-aqui",
   "/trilha",
+  "/intensivo",
   "/central",
   "/aulas",
   "/checkpoints",

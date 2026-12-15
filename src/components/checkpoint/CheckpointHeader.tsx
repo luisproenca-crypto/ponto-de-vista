@@ -25,7 +25,7 @@ export function CheckpointHeader({
     <header className="border-b border-cinza bg-creme bg-topografia">
       <Container width="normal" className="py-10 sm:py-14">
         <Link
-          href="/trilha"
+          href="/intensivo"
           className="pdv-eyebrow inline-flex items-center gap-1.5 text-roxo transition-colors hover:text-roxo-escuro"
         >
           <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />

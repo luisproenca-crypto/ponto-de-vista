@@ -5,7 +5,7 @@
 
 export const site = {
   name: "PontoGeo",
-  edition: "Intensivo Vestibulares 2026",
+  edition: "Geografia 2027",
   teacher: "Prof. Luis",
   mascot: "Professor Paco",
   tagline:
@@ -23,7 +23,7 @@ export interface NavItem {
 
 export const navigation: NavItem[] = [
   { label: "Início", href: "/" },
-  { label: "Trilha", href: "/trilha" },
+  { label: "Trilhas", href: "/trilha" },
   { label: "Materiais", href: "/central" },
   { label: "Reserva", href: "/reserva" },
   { label: "Dúvidas", href: "/ajuda" },

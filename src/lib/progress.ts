@@ -211,7 +211,7 @@ export function getNextActivity(progress: ProgressState): Activity | null {
 /** Link para onde o botão "Continuar estudando" deve levar. */
 export function getContinueHref(progress: ProgressState): string {
   const activity = getNextActivity(progress);
-  if (!activity) return "/trilha";
+  if (!activity) return "/intensivo";
   return activity.type === "lesson"
     ? lessonHref(activity.lesson)
     : (activity.checkpoint.href ?? "/central/checkpoints");

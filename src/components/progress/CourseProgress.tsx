@@ -156,7 +156,7 @@ export function CourseProgress({ compacto = false }: { compacto?: boolean }) {
 
           {!compacto ? (
             <p className="mt-6 border-t border-cinza pt-4 text-xs text-cinza-texto">
-              Seu progresso fica guardado neste navegador.
+              As marcações são sincronizadas com sua conta.
             </p>
           ) : null}
         </div>

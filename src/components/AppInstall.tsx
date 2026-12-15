@@ -49,7 +49,7 @@ export function AppRegistration() {
   }, []);
   const tabs = [
     ["/", "Início", House],
-    ["/trilha", "Trilha", Map],
+    ["/trilha", "Trilhas", Map],
     ["/central", "Materiais", BookOpen],
     ["/reserva", "Reserva", Trees],
     ["/perfil", "Perfil", CircleUserRound],

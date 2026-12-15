@@ -143,7 +143,7 @@ export function ExplorerProvider({ children }: { children: ReactNode }) {
         if (!pending.current)
           update({
             status: cloud.study
-              ? "Reserva sincronizada com a conta"
+              ? "Perfil e progresso sincronizados"
               : "XP de estudo indisponível. Atualize o perfil.",
           });
       } while (pending.current);

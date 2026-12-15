@@ -42,6 +42,7 @@ export default function Profile() {
   const history = Object.entries(profile.wins).sort((a, b) => b[1] - a[1]);
   const count = history.length;
   const { level, next } = levelFor(xp);
+  const floor = [0,60,150,240][level-1];
   const unlocked = (i: number) =>
     i === 0 || (i === 4 && study.domo) || profile.wins[i - 1] !== undefined;
   const avatar = unlocked(profile.avatar) ? profile.avatar : 0;
@@ -95,12 +96,9 @@ export default function Profile() {
               {editing ? "Cancelar" : "Editar perfil"}
             </button>
           </div>
-          <progress
-            className="mt-6 block h-3 w-full accent-[#ffb341]"
-            value={count}
-            max={8}
-            aria-label="Missões concluídas"
-          />
+          <div className="mt-6 h-3 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-label="Progresso no nível" aria-valuemin={floor} aria-valuemax={next || xp} aria-valuenow={xp}>
+            <div className="h-full rounded-full bg-[#ffbd53]" style={{width: next ? (xp-floor)*100/(next-floor)+"%" : "100%"}}/>
+          </div>
           <p className="mt-2 text-sm">
             {count} de 8 missões · {count * 30} XP de expedições · {study.xp} XP
             de estudo.{" "}
@@ -173,8 +171,7 @@ export default function Profile() {
             </div>
           </div>
           <p className="mt-2 text-sm text-cinza-texto">
-            A conta sincroniza apelido, avatar e conquistas da reserva. As
-            marcações de aulas e checkpoints ficam neste navegador.
+            Entre com a mesma conta para recuperar sua trilha, revisões de aulas, conquistas e marcações do Intensivo 2026.
           </p>
           {canImport && (
             <details className="mt-3 text-base">

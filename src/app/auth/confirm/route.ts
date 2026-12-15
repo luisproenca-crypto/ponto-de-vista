@@ -35,6 +35,7 @@ export async function GET(request: NextRequest) {
       if (!searchParams.has("next")) {
         const { data: teacher } = await supabase.rpc("pggeo_professor");
         if (teacher === true) redirect("/professor");
+        return redirect("/");
       }
       redirect(next);
     }
