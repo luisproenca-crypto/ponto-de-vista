@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Item } from "./model";
+import { useExplorer } from "@/components/ExplorerProvider";
 import s from "./review.module.css";
 
 export function LessonReview({
@@ -15,6 +16,7 @@ export function LessonReview({
   record: boolean;
 }) {
   const { questions, lesson } = item.body;
+  const { study, xp, refresh, profile } = useExplorer();
   const total = questions.length;
   const target = Math.ceil(total * 0.8);
   const [answers, setAnswers] = useState<number[]>([]);
@@ -68,6 +70,7 @@ export function LessonReview({
         });
         if (error || typeof data !== "number") throw Error();
         points = data;
+        refresh();
         router.refresh();
       }
       result(points);
@@ -114,11 +117,21 @@ export function LessonReview({
           unoptimized
         />
       </header>
-      <progress
-        max={total}
-        value={score === null ? step + Number(checked) : total}
-        aria-label="Questões conferidas"
-      />
+      {score === null ? (
+        <progress
+          max={total}
+          value={step + Number(checked)}
+          aria-label="Questões conferidas"
+        />
+      ) : (
+        <div className={s.marks} aria-hidden>
+          {questions.map((v, i) => (
+            <span key={i} data-right={answers[i] === v.correct}>
+              {answers[i] === v.correct ? "✓" : "×"}
+            </span>
+          ))}
+        </div>
+      )}
       {score === null ? (
         <>
           <div role="radiogroup" aria-labelledby={name}>
@@ -182,19 +195,68 @@ export function LessonReview({
         </>
       ) : (
         <>
-          <p role="status">
-            {!record
-              ? "Simulação do professor. Nenhum resultado ou XP foi registrado."
-              : score >= target
-                ? "Aula concluída. Sua melhor nota fica salva."
-                : "Tentativa salva. Revise os comentários e tente outra vez."}
-          </p>
-          {lesson?.reward && (
-            <p>
-              Conclua todas as aulas do núcleo para ganhar o selo do{" "}
-              {lesson.reward}.
-            </p>
-          )}
+          <div className={s.outcome} role="status" data-pass={score >= target}>
+            <div>
+              <strong>
+                {score >= target
+                  ? "Você atingiu a meta de " + target + " de " + total + "."
+                  : target - score === 1
+                    ? "Faltou um acerto para a meta."
+                    : "Faltaram " + (target - score) + " acertos para a meta."}
+              </strong>
+              {score < target && (
+                <p>
+                  Revise{" "}
+                  {questions.length - score === 1 ? "a questão" : "as questões"}{" "}
+                  {questions
+                    .flatMap((v, i) =>
+                      answers[i] === v.correct ? [] : [i + 1],
+                    )
+                    .join(", ")}{" "}
+                  e tente outra vez.
+                </p>
+              )}
+              {record ? (
+                <>
+                  <p>Tentativa salva. A melhor nota vale para o progresso.</p>
+                  {study.completed.includes(item.id) && lesson && (
+                    <p>
+                      <b>{lesson.xp} XP desta aula</b> · {xp} XP no total
+                    </p>
+                  )}
+                  {lesson?.reward === "Domo" && study.domo && (
+                    <Link
+                      className="font-bold underline"
+                      href="/reserva/paleogeografia"
+                    >
+                      Encontrar Domo no Vale dos Fósseis
+                    </Link>
+                  )}
+                  {lesson?.reward === "Domo" &&
+                    !study.domo &&
+                    profile.wins[3] === undefined && (
+                      <p>Conclua o núcleo para liberar Domo na Reserva.</p>
+                    )}
+                </>
+              ) : (
+                <p>
+                  Prévia do professor · Nenhum XP registrado.
+                  {score >= target && lesson
+                    ? " A aula vale " + lesson.xp + " XP uma única vez."
+                    : ""}
+                </p>
+              )}
+            </div>
+            {lesson?.reward === "Domo" &&
+              score >= target &&
+              (!record || study.domo) && (
+                <div
+                  className={s.domo}
+                  role="img"
+                  aria-label="Domo, o Paquicefalossauro"
+                />
+              )}
+          </div>
           {questions.map((v, i) => (
             <details key={i} open={answers[i] !== v.correct}>
               <summary>

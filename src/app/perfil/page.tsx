@@ -5,6 +5,7 @@ import { Award, Check, Cloud, Download } from "lucide-react";
 import { Animal, original } from "../reserva/Expedition";
 import { paleoAnimals, paleoMissions } from "../reserva/paleo";
 import { useExplorer } from "@/components/ExplorerProvider";
+import { levelFor } from "@/lib/rewards";
 const dinos = [...original, ...paleoAnimals.slice(1)];
 const skills = [
   "Orientação",
@@ -23,16 +24,27 @@ function Portrait({ id }: { id: number }) {
 }
 
 export default function Profile() {
-  const { profile, id, save, ready, status, refresh, canImport, importGuest } =
-    useExplorer();
+  const {
+    profile,
+    xp,
+    study,
+    id,
+    save,
+    ready,
+    status,
+    refresh,
+    canImport,
+    importGuest,
+  } = useExplorer();
   const [editing, edit] = useState(false);
   const [draft, setDraft] = useState({ name: "", avatar: 0 });
   const [chosen, select] = useState(0);
   const history = Object.entries(profile.wins).sort((a, b) => b[1] - a[1]);
   const count = history.length;
-  const level = [0, 2, 5, 8].filter((n) => count >= n).length;
-  const next = [0, 2, 5, 8][level];
-  const unlocked = (i: number) => i === 0 || profile.wins[i - 1] !== undefined;
+  const { level, next } = levelFor(xp);
+  const unlocked = (i: number) =>
+    i === 0 || (i === 4 && study.domo) || profile.wins[i - 1] !== undefined;
+  const avatar = unlocked(profile.avatar) ? profile.avatar : 0;
   const selected = unlocked(chosen) ? chosen : 0;
   const person = dinos[selected];
   if (!ready)
@@ -64,11 +76,11 @@ export default function Profile() {
         <section className="rounded-3xl bg-[#382470] p-5 text-white sm:p-8">
           <div className="flex flex-wrap items-center gap-4">
             <div className="w-24 rounded-full bg-[#efebff] p-2">
-              <Portrait id={profile.avatar} />
+              <Portrait id={avatar} />
             </div>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-[#fbd175]">
-                Nível {level} · {count * 30} XP
+                Nível {level} · {xp} XP
               </p>
               <h2 className="break-words text-2xl font-bold">{profile.name}</h2>
               <p>{ranks[level - 1]}</p>
@@ -76,7 +88,7 @@ export default function Profile() {
             <button
               className="rounded-full bg-white px-4 py-2 text-sm font-bold text-roxo"
               onClick={() => {
-                setDraft({ name: profile.name, avatar: profile.avatar });
+                setDraft({ name: profile.name, avatar });
                 edit(!editing);
               }}
             >
@@ -90,10 +102,11 @@ export default function Profile() {
             aria-label="Missões concluídas"
           />
           <p className="mt-2 text-sm">
-            {count} de 8 missões ·{" "}
+            {count} de 8 missões · {count * 30} XP de expedições · {study.xp} XP
+            de estudo.{" "}
             {next
-              ? "Faltam " + (next - count) * 30 + " XP para o próximo nível."
-              : "Todas as expedições concluídas!"}
+              ? "Faltam " + (next - xp) + " XP para o próximo nível."
+              : "Nível máximo alcançado!"}
           </p>
           {editing && (
             <form
@@ -184,7 +197,8 @@ export default function Profile() {
         </section>
         <section className="pdv-card p-5">
           <h2 className="text-xl font-bold">
-            Álbum de dinossauros · {count + 1}/9
+            Álbum de dinossauros · {dinos.filter((_, i) => unlocked(i)).length}
+            /9
           </h2>
           <div className="my-4 grid grid-cols-3 gap-3 md:grid-cols-9">
             {dinos.map((a, i) =>

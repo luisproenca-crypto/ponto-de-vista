@@ -61,7 +61,7 @@ export async function Units({ reserve = false }: { reserve?: boolean }) {
                 {domo && (
                   <p className="mt-2 text-sm">
                     {won
-                      ? "Selo conquistado · Domo, o Paquicefalossauro"
+                      ? "Domo, o Paquicefalossauro, está no Vale dos Fósseis!"
                       : "Conclua o núcleo para ganhar o selo do Domo."}
                   </p>
                 )}
@@ -79,10 +79,10 @@ export async function Units({ reserve = false }: { reserve?: boolean }) {
             </div>
             {reserve ? (
               <Link
-                href="/trilha"
+                href={won&&domo?"/reserva/paleogeografia":"/trilha"}
                 className="mt-4 inline-block font-bold text-roxo underline"
               >
-                Ver aulas na trilha
+                {won&&domo?"Encontrar Domo no Vale":"Ver aulas na trilha"}
               </Link>
             ) : (
               list

@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { normalize, merge } from "@/lib/explorer";
+import { studyRewards } from "@/lib/rewards";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -9,7 +10,8 @@ const reply = (body: unknown, status = 200) =>
     headers: { "Cache-Control": "private, no-store" },
   });
 async function handle(req: Request) {
-  const auth = (await createClient()).auth;
+  const db = await createClient();
+  const { auth } = db;
   const {
     data: { user },
     error,
@@ -20,7 +22,24 @@ async function handle(req: Request) {
     return reply({ id: null }, req.method === "GET" ? 200 : 401);
   }
   const current = normalize(user.user_metadata?.pontogeo_v1);
-  if (req.method === "GET") return reply({ id: user.id, profile: current });
+  if (req.method === "GET") {
+    const [rows, results] = await Promise.all([
+      db
+        .from("pggeo_items")
+        .select("id,lesson:body->lesson")
+        .eq("kind", "aula")
+        .eq("state", "live"),
+      db.rpc("pggeo_results"),
+    ]);
+    const study =
+      rows.error || results.error
+        ? null
+        : studyRewards(
+            rows.data as Parameters<typeof studyRewards>[0],
+            results.data,
+          );
+    return reply({ id: user.id, profile: current, study });
+  }
   if (
     req.headers.get("x-pontogeo") !== "perfil" ||
     req.headers.get("content-type") !== "application/json"

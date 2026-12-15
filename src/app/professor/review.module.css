@@ -136,3 +136,58 @@
     width: 100%;
   }
 }
+.review progress {
+  appearance: none;
+  border: none;
+  background: #e4e0f4;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.review progress::-webkit-progress-bar {
+  background: #e4e0f4;
+}
+.review progress::-webkit-progress-value {
+  background: #5635ad;
+  border-radius: 10px;
+}
+.review progress::-moz-progress-bar {
+  background: #5635ad;
+}
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 12px 0;
+}
+.marks span {
+  flex: 1 0 22px;
+  border-radius: 7px;
+  text-align: center;
+  background: #ffead9;
+  color: #97390c;
+  font-weight: 800;
+}
+.marks span[data-right="true"] {
+  background: #dbf7ea;
+  color: #12553a;
+}
+.outcome {
+  background: #fff5e9;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.outcome[data-pass="true"] {
+  background: #e6f7ee;
+  color: #154c3e;
+}
+.domo {
+  flex: none;
+  width: clamp(60px, 17vw, 105px);
+  aspect-ratio: 1;
+  background: url(/assets/paco/paleo.webp) center top/300% 200%;
+}

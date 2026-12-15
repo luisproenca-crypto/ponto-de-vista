@@ -10,6 +10,7 @@ import {
 } from "react";
 import { blank, merge, normalize, type Explorer } from "@/lib/explorer";
 
+import { initialStudy, type Study } from "@/lib/rewards";
 const guestKey = "pg:visitante";
 function read(k: string) {
   try {
@@ -33,6 +34,8 @@ function guest() {
   return data;
 }
 type Model = {
+  study: Study;
+  xp: number;
   profile: Explorer;
   id: string | null;
   ready: boolean;
@@ -51,6 +54,7 @@ export function useExplorer() {
 export function ExplorerProvider({ children }: { children: ReactNode }) {
   const [view, setView] = useState({
     profile: blank,
+    study: initialStudy,
     id: null as string | null,
     status: "Carregando perfil…",
     ready: false,
@@ -83,6 +87,7 @@ export function ExplorerProvider({ children }: { children: ReactNode }) {
         if (!id) {
           update({
             id: null,
+            study: initialStudy,
             profile:
               active.current.ready && !active.current.id
                 ? merge(visitor, active.current.profile)
@@ -108,6 +113,9 @@ export function ExplorerProvider({ children }: { children: ReactNode }) {
         update({
           id,
           profile,
+          study:
+            cloud.study ??
+            (active.current.id === id ? active.current.study : initialStudy),
           ready: true,
           canImport,
           status: "Sincronizando…",
@@ -133,7 +141,11 @@ export function ExplorerProvider({ children }: { children: ReactNode }) {
           localStorage.setItem(key, JSON.stringify(active.current.profile));
         } catch {}
         if (!pending.current)
-          update({ status: "Reserva sincronizada com a conta" });
+          update({
+            status: cloud.study
+              ? "Reserva sincronizada com a conta"
+              : "XP de estudo indisponível. Atualize o perfil.",
+          });
       } while (pending.current);
     } catch {
       if (!active.current.ready) update({ profile: guest(), ready: true });
@@ -175,6 +187,7 @@ export function ExplorerProvider({ children }: { children: ReactNode }) {
     <Context.Provider
       value={{
         ...view,
+        xp: view.study.xp + 30 * Object.keys(view.profile.wins).length,
         refresh: sync,
         save,
         importGuest: () => {

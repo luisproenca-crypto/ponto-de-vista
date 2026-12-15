@@ -29,7 +29,7 @@ export function normalize(input: unknown): Explorer {
       typeof obj.avatar === "number" &&
       Number.isInteger(obj.avatar) &&
       obj.avatar > 0 &&
-      wins[obj.avatar - 1] !== undefined
+      (obj.avatar === 4 || wins[obj.avatar - 1] !== undefined)
         ? obj.avatar
         : 0,
     edited:

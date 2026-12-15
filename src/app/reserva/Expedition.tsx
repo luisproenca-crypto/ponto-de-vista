@@ -122,9 +122,10 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
   const missions = paleo ? paleoMissions : cartography;
   const places = paleo ? paleoPlaces : island;
   const animals = paleo ? paleoAnimals : original;
-  const {profile, save, ready, status} = useExplorer();
+  const {profile, study,xp, save, ready, status} = useExplorer();
   const offset = paleo ? 3 : 0;
   const done = missions.map((_,i)=>i).filter(i=>profile.wins[i+offset] !== undefined);
+  const visibleAnimal=(i:number)=>i===0||done.includes(i-1)||(paleo&&i===1&&study.domo)
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [animal, setAnimal] = useState(0);
@@ -183,13 +184,13 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
           </div>
           <div
             aria-live="polite"
-            className="flex items-center gap-4 rounded-full border border-cinza bg-white px-5 py-2 text-base font-bold"
+            className="flex flex-wrap items-center gap-2 rounded-2xl border border-cinza bg-white px-5 py-2 text-base font-bold"
           >
             <span>
               {done.length} de {missions.length} missões
             </span>
             <span className="border-l border-cinza pl-4 text-roxo">
-              {done.length * 30} XP
+              {xp} XP no total
             </span>
           </div>
         </div>
@@ -251,7 +252,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
               </button>
             ))}
             {animals.map((a, i) =>
-              i === 0 || done.includes(i - 1) ? (
+              visibleAnimal(i) ? (
                 <button
                   key={a.name}
                   aria-label={"Conhecer " + a.name}
@@ -310,7 +311,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
               </button>
             ))}
             <h3 className="mb-2 mt-5 text-base font-semibold">
-              Dinossauros · {done.length + 1}/{animals.length}
+              Dinossauros · {animals.filter((_,i)=>visibleAnimal(i)).length}/{animals.length}
             </h3>
             <div
               className={
@@ -318,7 +319,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
               }
             >
               {animals.map((a, i) => {
-                const found = i === 0 || done.includes(i - 1);
+                const found = visibleAnimal(i);
                 return (
                   <button
                     key={i}
@@ -403,7 +404,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
                 <strong>
                   {ok
                     ? fresh
-                      ? "+30 XP! " +
+                      ? paleo && index===0 && study.domo ? "+30 XP pela missão do Domo!" : "+30 XP! " +
                         animals[index + 1].name +
                         " chegou à reserva."
                       : "Resposta correta!"
@@ -438,7 +439,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
             <b className="text-verde-escuro">Caderno de campo</b>
             {closeButton(entry)}
           </div>
-          {celebrate && <p role="status" className="mt-3 text-center font-bold text-verde-escuro">Nova descoberta · +30 XP</p>}
+          {celebrate && <p role="status" className="mt-3 text-center font-bold text-verde-escuro">Missão concluída · +30 XP</p>}
           <div className="relative mx-auto my-4 w-40">
             {celebrate && moving && <Discovery />}
             <Animal paleo={paleo} id={animal} />
