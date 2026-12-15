@@ -516,6 +516,10 @@ export default function Panel({
               </div>
               {preview ? (
                 <div className="my-5">
+                  <p className="mb-5 text-sm text-cinza-texto">
+                    Prévia do professor · As respostas aqui não alteram o
+                    progresso de alunos.
+                  </p>
                   <Reader item={draft} />
                 </div>
               ) : (
@@ -610,7 +614,33 @@ export default function Panel({
               <p role="alert" className="my-3 font-bold text-red-800">
                 {msg}
               </p>
+              {preview && (
+                <div className="mt-10 border-t pt-6 mb-3">
+                  <h3 className="font-bold">Área do professor</h3>
+                  <p className="text-sm">
+                    Fim da prévia.{" "}
+                    {demo
+                      ? "A publicação será apenas simulada."
+                      : lesson && l.release > Date.now()
+                        ? "A aula será liberada em " +
+                          new Date(l.release).toLocaleString("pt-BR") +
+                          "."
+                        : "Ao publicar, o material ficará disponível aos alunos com acesso à Central."}
+                  </p>
+                </div>
+              )}
               <div className={s.row}>
+                {preview && (
+                  <button
+                    disabled={busy}
+                    onClick={() => {
+                      show(false);
+                      window.scrollTo(0, 0);
+                    }}
+                  >
+                    Revisar edição
+                  </button>
+                )}
                 {!preview && (
                   <button
                     disabled={busy}
@@ -624,7 +654,15 @@ export default function Panel({
                     className={s.primary}
                     disabled={busy}
                     onClick={() =>
-                      preview ? save({ ...draft, state: "live" }) : review()
+                      preview
+                        ? (demo ||
+                            confirm(
+                              lesson && l.release > Date.now()
+                                ? "Confirmar o agendamento desta aula?"
+                                : "Publicar este material para os alunos agora?",
+                            )) &&
+                          save({ ...draft, state: "live" })
+                        : review()
                     }
                   >
                     {preview
