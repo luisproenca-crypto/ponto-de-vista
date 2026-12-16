@@ -1,0 +1,27 @@
+const byTask: Record<string,string[]> = {
+  "Desenhe a rota e compare a distância percorrida com a reta. Justifique a diferença.": ["Usei a escala para calcular o lado da quadrícula.","Somei os dois trechos pela ponte.","Comparei o percurso com a distância em linha reta.","Expliquei como a travessia do rio altera o caminho."],
+  "Desenhe os pontos na grade e transmita por rádio a localização da torre e a direção de retorno.": ["Marquei a base e a torre na grade.","Informei latitude e longitude da torre com os hemisférios.","Indiquei a direção da volta.","Conferi a direção pela mudança das coordenadas."],
+  "Faça um croqui com norte, legenda e escala gráfica. Recomende a subida menos íngreme e indique um dado que falta.": ["Incluí norte, legenda e escala gráfica.","Comparei desnível e distância horizontal.","Justifiquei a escolha da subida menos íngreme.","Identifiquei uma informação que ainda falta."],
+  "Desenhe a coluna, delimite a idade da pegada e explique o que ela revela sobre o animal.": ["Ordenei as camadas no desenho.","Localizei a pegada entre as cinzas.","Delimitei a idade da pegada.","Expliquei o que a marca permite inferir sobre o animal."],
+  "Esboce dois mapas, um atual e outro com as margens aproximadas. Defenda uma hipótese com duas evidências.": ["Desenhei as margens atuais e aproximadas.","Formulei uma hipótese sobre a posição dos continentes.","Usei a distribuição dos fósseis.","Relacionei as formações rochosas à hipótese."],
+  "Calcule as taxas, proponha uma hipótese para o contraste e identifique um dado para testá-la.": ["Calculei as taxas de danos dos dois bairros.","Comparei as proporções de danos.","Propus uma hipótese para a diferença.","Indiquei um dado para testar a hipótese."],
+  "Represente totais com círculos proporcionais e densidades com cores. Explique por que a liderança muda.": ["Usei círculos proporcionais à população.","Calculei as densidades em hab./km².","Criei uma legenda de cores para a densidade.","Expliquei como a área altera a comparação."],
+  "Monte o balanço anual e explique como a migração alterou a variação total.": ["Calculei o crescimento natural.","Calculei o saldo migratório.","Determinei a população ao fim do ano.","Expliquei o efeito das migrações no crescimento."],
+  "Compare os dois perfis e proponha onde ampliar um serviço para idosos. Indique a limitação da escolha.": ["Comparei os percentuais de idosos.","Calculei os totais de idosos.","Justifiquei onde ampliar o serviço.","Apontei uma limitação dos dados."],
+  "Desenhe setas proporcionais, calcule o saldo de Porto e represente os deslocamentos diários com outra legenda.": ["Representei entradas e saídas com setas proporcionais.","Calculei o saldo migratório de Porto.","Diferenciei os fluxos diários na legenda.","Expliquei por que os deslocamentos diários ficam fora do saldo."],
+  "Faça uma linha do tempo e marque em que etapa há mudança de país. Separe o fato narrado do que ainda falta saber.": ["Organizei o trajeto em ordem cronológica.","Marquei a travessia da fronteira.","Identifiquei quando ocorreu o pedido de proteção.","Separei o pedido do resultado ainda desconhecido."],
+  "Mapeie o fluxo do interior à capital. Relacione duas razões de saída a um desafio de chegada e proponha uma ação.": ["Mapeei a origem e o destino.","Relacionei duas razões para a saída.","Identifiquei um desafio na chegada.","Propus uma ação ligada a esse desafio."],
+  "Trace o fluxo material e identifique uma decisão que pode mudar o emprego em B.": ["Tracei o caminho do algodão até a costura.","Distingui o fluxo material da localização da sede.","Identifiquei uma decisão da marca.","Expliquei seu efeito sobre os empregos em B."],
+  "Faça um gráfico de barras com o valor adicionado por etapa e explique o limite da comparação.": ["Calculei o valor adicionado em cada etapa.","Desenhei barras com a mesma escala.","Conferi a soma dos valores.","Expliquei por que valor adicionado e lucro são diferentes."],
+  "Calcule os custos finais e explique como a retirada da tarifa mudaria a escolha.": ["Incluí o frete nas duas opções.","Calculei a tarifa sobre a base correta.","Comparei os custos finais.","Expliquei a mudança de escolha sem a tarifa."],
+  "Esboce a comunidade e os dois Estados com símbolos diferentes. Explique o que muda após a eleição.": ["Representei os limites dos Estados.","Usei outro símbolo para a comunidade.","Mostrei onde a comunidade atravessa a fronteira.","Expliquei o que a eleição muda no governo."],
+  "Desenhe os dois leitos e a faixa em disputa. Indique os atores e uma fonte para verificar os limites.": ["Diferenciei os dois leitos por data.","Destaquei a faixa em disputa.","Identifiquei os atores envolvidos.","Indiquei uma fonte para verificar o limite."],
+  "Compare dois mapas de fluxos e explique como a mesma fronteira pode facilitar e restringir a circulação.": ["Representei os fluxos nos dois momentos.","Calculei a variação dos caminhões.","Comparei a variação dos pedestres.","Expliquei como a fronteira afeta cada fluxo."],
+};
+export function criteria(task:string) {
+  if (task.startsWith("Abra a ficha de campo e trace o caminho pela ponte")) return Object.values(byTask)[0];
+  return Object.hasOwn(byTask,task) ? byTask[task] : [
+    "Respondi a todas as partes do enunciado.","Usei um conceito geográfico da aula.",
+    "Citei um dado ou exemplo relevante.","Expliquei como essa evidência sustenta minha conclusão."
+  ];
+}

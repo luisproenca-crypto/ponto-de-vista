@@ -70,6 +70,7 @@ mocks["./Media"] = load("app/professor/Media.tsx");
 mocks["./LessonReview"] = { LessonReview: () => null };
 mocks["@/components/aula/VideoLesson"] = { VideoLesson: () => null };
 mocks["@/lib/supabase/client"] = {createClient:()=>{throw Error("unexpected database call")}};
+mocks["./criteria"] = load("app/professor/criteria.ts");
 mocks["./Notebook"] = load("app/professor/Notebook.tsx");
 const { Reader } = load("app/professor/Reader.tsx");
 
@@ -211,4 +212,11 @@ test("rascunho original, resolução editável e aulas sem tarefa", () => {
   assert.equal(model.fieldTask(item).task,"");
   item.body.text+="\r\nCaderno de campo\r\nAnote aqui.";
   assert.equal(model.fieldTask(item).task,"Anote aqui.");
+});
+
+test("Cada tarefa tem quatro critérios próprios, com alternativa para aulas autorais",()=>{
+  const {criteria}=mocks["./criteria"];
+  const lists=data.plan.map(p=>criteria(model.fieldTask(template(p)).task));
+  assert.equal(new Set([...lists.flat(),...criteria("Outra atividade")]).size,76);
+  assert.deepEqual(criteria("Abra a ficha de campo e trace o caminho pela ponte."),lists[0]);
 });
