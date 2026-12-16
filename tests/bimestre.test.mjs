@@ -108,7 +108,7 @@ test("imagens acessíveis, HTTPS e vínculos após excluir questões", () => {
     assert.ok(model.validate(item));
   }
   item.body.media.intro = {...pic,alt:" "};
-  assert.ok(model.validate(item));
+  assert.equal(model.validate(item), "");
 });
 
 test("anexos privados aceitam referências estáveis e rejeitam caminhos trocados", () => {
@@ -131,4 +131,23 @@ test("envio confere tipo, tamanho e assinatura antes do armazenamento", async ()
   await assert.rejects(model.checkFile(pdf,false));
   await assert.rejects(model.checkFile(new Blob(["<html>"],{type:"image/png"}),false));
   await assert.rejects(model.checkFile(new Blob([new Uint8Array(5242881)],{type:"image/jpeg"}),false),/5 MB/);
+});
+
+test("anexos sem descrição funcionam na prévia e preservam o PDF de apoio", () => {
+  const item = template(data.plan[0]);
+  const path = "/api/materiais/01234567-89ab-4cde-8fab-0123456789ab";
+  for (const ext of [".png",".pdf"]) {
+    const pic = {url:path + ext,alt:"",caption:""};
+    item.body.media = {intro:pic,q0:pic,q0o1:pic};
+    assert.equal(model.validate(item),"");
+    assert.equal(model.validate({...item,state:"live"}),"");
+    const html = renderToStaticMarkup(createElement(Reader,{item}));
+    assert.match(html,/href="\/aulas\/escala.pdf"/);
+    if (ext === ".pdf") {
+      assert.match(html,/Abrir PDF/);
+      assert.doesNotMatch(html,/<img/);
+    } else assert.match(html,/Ampliar imagem/);
+  }
+  assert.ok(model.pdfAttachment("https://example.org/a.PDF?download=1"));
+  assert.ok(!model.validAttachment("javascript:alert(1).pdf"));
 });

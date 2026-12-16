@@ -13,7 +13,7 @@ export function Upload({pdf = false, lock, attach}: {
     lock(true);
     show("Enviando…");
     try {
-      const ext = await checkFile(file, pdf);
+      const ext = await checkFile(file, pdf || file.type === "application/pdf");
       const name = crypto.randomUUID() + "." + ext;
       const {error} = await createClient().storage.from(bucket).upload(name, file, {
         contentType: file.type, cacheControl: "0", upsert: false,
@@ -28,8 +28,8 @@ export function Upload({pdf = false, lock, attach}: {
     }
   }
   return <div className="my-3">
-    <label>{pdf ? "Enviar PDF · até 20 MB" : "Enviar imagem · JPG, PNG ou WebP até 5 MB"}
-      <input type="file" accept={pdf ? "application/pdf" : "image/jpeg,image/png,image/webp"}
+    <label>{pdf ? "Enviar PDF · até 20 MB" : "Enviar imagem (JPG, PNG ou WebP até 5 MB) ou PDF (até 20 MB)"}
+      <input type="file" accept={pdf ? ".pdf,application/pdf" : ".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"}
         onChange={e => {
           const file = e.target.files?.[0];
           e.target.value = "";

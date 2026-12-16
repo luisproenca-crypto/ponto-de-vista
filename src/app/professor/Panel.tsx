@@ -609,6 +609,7 @@ export default function Panel({
                         <summary>2. Conteúdo</summary>
                         {contentFields}
                         {fields(["minutes"])}
+                        <p className="mt-4 font-bold">Material de apoio separado do anexo da aula</p>
                         {!demo && <Upload pdf lock={wait} attach={pdf => update({pdf})}/>}
                         {isMaterial(l.pdf,true) ? (
                           <div className={s.row}>

@@ -167,9 +167,9 @@ export function validate(d: Item) {
       q.options.forEach((_,j) => slots.add("q" + i + "o" + j));
     });
     for (const [key, pic] of Object.entries(media)) {
-      if (!slots.has(key) || !pic || !str(pic.url, 1500) || !validImage(pic.url) ||
-          !str(pic.alt, 600) || !pic.alt.trim() || !str(pic.caption, 400))
-        return "Confira o link HTTPS e a descrição de cada imagem.";
+      if (!slots.has(key) || !pic || !str(pic.url, 1500) || !validAttachment(pic.url) ||
+          !str(pic.alt, 600) || !str(pic.caption, 400))
+        return "Confira os anexos. Use um arquivo enviado pelo painel ou um link HTTPS válido.";
     }
     if (new TextEncoder().encode(JSON.stringify(d.body)).length > 114000)
       return "Material muito extenso. Encurte os textos ou divida as questões.";
@@ -217,6 +217,12 @@ export function validImage(url: string) {
   if (!/^https:\/\/[^\s]+$/i.test(url) || !URL.canParse(url)) return false;
   const u = new URL(url);
   return !u.username && !u.password && u.protocol === "https:";
+}
+export function validAttachment(url: string) {
+  return isMaterial(url, true) || validImage(url);
+}
+export function pdfAttachment(url: string) {
+  return isMaterial(url,true) || (validImage(url) && /^https:/i.test(url) && /[.]pdf$/i.test(new URL(url).pathname));
 }
 export function removeQuestion(item: Item, index: number) {
   const { media, questions } = item.body;
