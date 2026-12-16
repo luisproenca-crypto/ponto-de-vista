@@ -1,4 +1,5 @@
 "use client";
+import { Figure } from "./Media";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -157,9 +158,10 @@ export function LessonReview({
         <>
           <div role="radiogroup" aria-labelledby={name}>
             <h4 id={name}>{q.prompt}</h4>
+            <Figure pic={item.body.media?.["q"+step]} label="Enunciado"/>
             {q.options.map((option, j) => (
+              <div key={step + "-" + j}>
               <label
-                key={step + "-" + j}
                 data-state={
                   checked && j === q.correct
                     ? "right"
@@ -180,6 +182,8 @@ export function LessonReview({
                 <span aria-hidden>{"ABCDE"[j]}</span>
                 {option}
               </label>
+              <Figure pic={item.body.media?.["q"+step+"o"+j]} label={"Alternativa " + "ABCDE"[j]}/>
+              </div>
             ))}
           </div>
           {checked && (
@@ -290,6 +294,9 @@ export function LessonReview({
                 {i + 1}. {answers[i] === v.correct ? "Acerto" : "Revisar"} ·{" "}
                 {v.prompt}
               </summary>
+              <Figure pic={item.body.media?.["q"+i]} label="Enunciado"/>
+              <Figure pic={item.body.media?.["q"+i+"o"+answers[i]]} label="Sua resposta"/>
+              {answers[i] !== v.correct && <Figure pic={item.body.media?.["q"+i+"o"+v.correct]} label="Resposta correta"/>}
               <p>Sua resposta foi {v.options[answers[i]]}.</p>
               {answers[i] !== v.correct && (
                 <p>Resposta correta · {v.options[v.correct]}</p>

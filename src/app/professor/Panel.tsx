@@ -10,7 +10,7 @@ import {
   Footprints,
 } from "lucide-react";
 import {
-  defaults,
+  defaults, maps, mapFor, removeQuestion,
   tracks,
   type Lesson,
   empty,
@@ -21,6 +21,7 @@ import {
   type Kind,
 } from "./model";
 import { Planner, type Syllabus } from "./Planner";
+import { EditPicture } from "./Media";
 import { Reader } from "./Reader";
 import s from "./panel.module.css";
 const icons = {
@@ -220,6 +221,13 @@ export default function Panel({
       </label>
     </>
   );
+  const picture = (key: string, label: string) => (
+    <EditPicture pic={body?.media?.[key]} label={label} change={pic => modify(d => {
+      const media = d.body.media ??= {};
+      if (pic) media[key] = pic;
+      else delete media[key];
+    })}/>
+  );
   const contentFields = draft && body && (
     <>
       {" "}
@@ -248,6 +256,15 @@ export default function Panel({
           />
         </label>
       )}
+      {!student && picture("intro", "Material")}
+      {lesson && <label>Mapa interativo
+        <select value={mapFor(draft)} onChange={e => modify(d => {
+          d.body.map = e.target.value as keyof typeof maps;
+        })}>
+          {Object.entries(maps).map(([code, title]) => <option key={code} value={code}>{title}</option>)}
+        </select>
+        <small>O mapa usa dados fixos. Confira se correspondem ao texto da aula.</small>
+      </label>}
       {(student || kind === "aula" || kind === "dino") && (
         <label>
           {student
@@ -280,8 +297,10 @@ export default function Panel({
               }
             />
           </label>
+          {picture("q" + i, "Enunciado")}
           {q.options.map((o, j) => (
-            <label key={j}>
+            <div key={j}>
+            <label>
               Alternativa {"ABCDE"[j]}
               <input
                 maxLength={600}
@@ -293,6 +312,8 @@ export default function Panel({
                 }
               />
             </label>
+            {picture("q" + i + "o" + j, "Alternativa " + "ABCDE"[j])}
+            </div>
           ))}
           <div className={s.row}>
             {q.options.length < 5 && (
@@ -310,6 +331,7 @@ export default function Panel({
                   modify((d) => {
                     const a = d.body.questions[i];
                     a.options.pop();
+                    delete d.body.media?.["q" + i + "o" + a.options.length];
                     if (a.correct === a.options.length) a.correct = 0;
                   })
                 }
@@ -347,7 +369,7 @@ export default function Panel({
           </label>
           {(lesson || body.questions.length > 2) && (
             <button
-              onClick={() => modify((d) => d.body.questions.splice(i, 1))}
+              onClick={() => modify((d) => removeQuestion(d, i))}
             >
               Remover questão
             </button>

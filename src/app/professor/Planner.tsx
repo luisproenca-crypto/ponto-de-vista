@@ -11,6 +11,7 @@ export function template(p: Entry) {
   const item = empty("aula");
   item.title = p.title;
   item.body.text = p.text;
+  if (p.code === "1.1.1" || p.code === "1.1.2" || p.code === "1.1.3") item.body.map = p.code;
   item.body.questions = structuredClone(p.questions);
   item.body.lesson = {
     ...defaults, track: p.track, unit: p.unit, order: p.order,

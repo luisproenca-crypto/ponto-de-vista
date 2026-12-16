@@ -3,7 +3,9 @@ import { useState } from "react";
 import { VideoLesson } from "@/components/aula/VideoLesson";
 import { LessonReview } from "./LessonReview";
 import { FileText } from "lucide-react";
-import type { Item } from "./model";
+import { Figure } from "./Media";
+import { FieldMap } from "./FieldMap";
+import { mapFor, type Item } from "./model";
 export function Reader({
   item,
   record = false,
@@ -20,6 +22,9 @@ export function Reader({
     body: { text, extra, questions },
   } = item;
   if (kind === "aluno") return null;
+  const map = mapFor(item);
+  const cut = map === "none" ? -1 : text.search(/^Caderno de campo\s*$/m);
+  const media = item.body.media;
   return (
     <article className="space-y-4 break-words">
       {l && (
@@ -38,8 +43,11 @@ export function Reader({
       {l?.goal && <p className="rounded-xl bg-creme p-4">{l.goal}</p>}
       {kind === "aula" && extra && <VideoLesson url={extra} title={title} />}
       <p className="mx-auto max-w-[68ch] whitespace-pre-line leading-relaxed">
-        {text}
+        {cut < 0 ? text : text.slice(0,cut).trimEnd()}
       </p>
+      <Figure pic={media?.intro} label="Material"/>
+      {map !== "none" && <FieldMap key={item.id + map} code={map}/>}
+      {cut >= 0 && <p className="mx-auto max-w-[68ch] whitespace-pre-line leading-relaxed">{text.slice(cut)}</p>}
       {kind === "dino" && extra && (
         <a
           href={extra}
@@ -65,22 +73,26 @@ export function Reader({
       ) : (
         <>
           {questions.map((q, i) => (
-            <fieldset key={i} disabled={sent}>
+            <fieldset key={i}>
               <legend className="mb-2 font-semibold">
                 {i + 1}. {q.prompt}
               </legend>
+              <Figure pic={media?.["q"+i]} label="Enunciado"/>
               {q.options.map((o, j) => (
+                <div key={j}>
                 <label
-                  key={j}
                   className="mb-2 flex gap-3 rounded-xl border p-3"
                 >
                   <input
+                    disabled={sent}
                     type="radio"
                     checked={answers[i] === j}
                     onChange={() => answer({ ...answers, [i]: j })}
                   />
                   {o}
                 </label>
+                <Figure pic={media?.["q"+i+"o"+j]} label={"Alternativa " + (j+1) + " · " + o}/>
+                </div>
               ))}
               {sent && (
                 <p className="rounded-xl bg-creme p-4">

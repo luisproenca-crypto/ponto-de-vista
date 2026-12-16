@@ -21,6 +21,8 @@ export type Item = {
   state: "draft" | "live" | "archive";
   body: {
     lesson?: Lesson;
+    map?: MapCode;
+    media?: Record<string, Picture>;
     text: string;
     extra: string;
     email: string;
@@ -152,6 +154,25 @@ export function validate(d: Item) {
     )
       return "Complete enunciado, alternativas distintas e comentário de cada questão.";
   }
+  const { map, media } = d.body;
+  if (map !== undefined && (typeof map !== "string" || d.kind !== "aula" || !Object.hasOwn(maps, map)))
+    return "Escolha um mapa da lista.";
+  if (media !== undefined) {
+    if (!media || typeof media !== "object" || Array.isArray(media) || d.kind === "aluno")
+      return "Revise as imagens.";
+    const slots = new Set(["intro"]);
+    questions.forEach((q,i) => {
+      slots.add("q" + i);
+      q.options.forEach((_,j) => slots.add("q" + i + "o" + j));
+    });
+    for (const [key, pic] of Object.entries(media)) {
+      if (!slots.has(key) || !pic || !str(pic.url, 1500) || !validImage(pic.url) ||
+          !str(pic.alt, 600) || !pic.alt.trim() || !str(pic.caption, 400))
+        return "Confira o link HTTPS e a descrição de cada imagem.";
+    }
+    if (new TextEncoder().encode(JSON.stringify(d.body)).length > 114000)
+      return "Material muito extenso. Encurte os textos ou divida as questões.";
+  }
   return "";
 }
 export const tracks = [
@@ -176,4 +197,34 @@ export const defaults = {
 export type Lesson = typeof defaults;
 export function visible(i: Item) {
   return i.state === "live" && (i.body.lesson?.release || 0) <= Date.now();
+}
+
+export type Picture = { url: string; alt: string; caption: string };
+export const maps = {
+  none: "Sem mapa interativo",
+  "1.1.1": "Escala e distância",
+  "1.1.2": "Coordenadas e orientação",
+  "1.1.3": "Curvas de nível e declividade",
+};
+export type MapCode = keyof typeof maps;
+export function mapFor(item: Item): MapCode {
+  if (item.kind !== "aula") return "none";
+  return item.body.map ?? (item.body.lesson?.pdf === "/aulas/escala.pdf" ? "1.1.1" : "none");
+}
+export function validImage(url: string) {
+  if (!/^https:\/\/[^\s]+$/i.test(url) || !URL.canParse(url)) return false;
+  const u = new URL(url);
+  return !u.username && !u.password && u.protocol === "https:";
+}
+export function removeQuestion(item: Item, index: number) {
+  const { media, questions } = item.body;
+  questions.splice(index, 1);
+  if (!media) return;
+  const moved: Record<string, Picture> = {};
+  for (const [key, pic] of Object.entries(media)) {
+    const m = /^q(\d+)(.*)$/.exec(key);
+    if (m && Number(m[1]) === index) continue;
+    moved[m && Number(m[1]) > index ? "q" + (Number(m[1])-1) + m[2] : key] = pic;
+  }
+  item.body.media = moved;
 }

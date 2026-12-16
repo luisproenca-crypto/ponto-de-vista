@@ -60,3 +60,52 @@ test("progresso independente por núcleo e série", () => {
     assert.equal(rewards.unitProgress(lessons, 3).won, true);
   }
 });
+
+const field = mocks["./FieldMap"] = load("app/professor/FieldMap.tsx");
+mocks["./Media"] = load("app/professor/Media.tsx");
+mocks["./LessonReview"] = { LessonReview: () => null };
+mocks["@/components/aula/VideoLesson"] = { VideoLesson: () => null };
+const { Reader } = load("app/professor/Reader.tsx");
+
+test("mapas dos três modelos ficam antes da tarefa e podem ser desligados", () => {
+  for (const entry of data.plan.slice(0,3)) {
+    const item = template(entry);
+    assert.equal(model.mapFor(item), entry.code);
+    const html = renderToStaticMarkup(createElement(Reader, {item}));
+    assert.ok(html.includes("Explore com o Paco"));
+    assert.ok(html.indexOf("Explore com o Paco") < html.indexOf("Caderno de campo"));
+    if (entry.code === "1.1.2") assert.equal(html.match(/aria-pressed=/g).length,9);
+    delete item.body.map;
+    assert.equal(model.mapFor(item), entry.code === "1.1.1" ? "1.1.1" : "none");
+    item.body.map = "none";
+    assert.doesNotMatch(renderToStaticMarkup(createElement(Reader, {item})), /Explore com o Paco/);
+    item.body.map = "invalid";
+    assert.ok(model.validate(item));
+  }
+});
+
+test("a grade exige base e torre na ordem correta", () => {
+  assert.equal(field.locate(0,21,46),0);
+  assert.equal(field.locate(0,22,48),1);
+  assert.equal(field.locate(1,21,48),1);
+  assert.equal(field.locate(1,21,46),2);
+});
+
+test("imagens acessíveis, HTTPS e vínculos após excluir questões", () => {
+  const item = template(data.plan[0]);
+  const pic = { url: "https://example.org/a.png", alt: "Mapa do rio", caption: "Acervo" };
+  item.body.media = {intro: pic, q0: {...pic, alt:"Antiga"}, q1: pic, q1o2: pic};
+  model.removeQuestion(item,0);
+  assert.deepEqual(item.body.media, {intro:pic,q0:pic,q0o2:pic});
+  assert.equal(model.validate(item),"");
+  const html = renderToStaticMarkup(createElement(Reader, {item}));
+  assert.match(html,/alt="Mapa do rio"/);
+  assert.match(html,/Ampliar imagem/);
+  assert.match(html,/<dialog/);
+  for (const url of ["http://example.org","javascript:alert(1)","https://a:b@example.org"]) {
+    item.body.media.intro = {...pic,url};
+    assert.ok(model.validate(item));
+  }
+  item.body.media.intro = {...pic,alt:" "};
+  assert.ok(model.validate(item));
+});
