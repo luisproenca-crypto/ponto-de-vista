@@ -1,3 +1,4 @@
+import { unitKey, unitProgress } from "@/lib/rewards";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { Animal } from "../reserva/Expedition";
@@ -24,7 +25,7 @@ export async function Units({ reserve = false }: { reserve?: boolean }) {
   for (const i of (items.data as Item[]).filter(visible)) {
     const l = i.body.lesson;
     if (!l?.unit.trim()) continue;
-    const key = l.track + " · " + l.unit.trim();
+    const key = unitKey(l);
     groups.set(key, [...(groups.get(key) || []), i]);
   }
   if (!groups.size) return null;
@@ -36,10 +37,12 @@ export async function Units({ reserve = false }: { reserve?: boolean }) {
       {Array.from(groups, ([name, list]) => {
         const done = list.filter((i) => {
           const r = results.get(i.id);
-          return r && r.best * 5 >= r.total * 4;
+          return r && r.total > 0 && r.best * 5 >= r.total * 4;
         });
-        const won = done.length === list.length;
-        const domo = list.some((i) => i.body.lesson?.reward === "Domo");
+        const { won, domo, total, missing } = unitProgress(
+          list.map((i) => i.body.lesson!),
+          done.length,
+        );
         const xp = done.reduce((a, i) => a + (i.body.lesson?.xp || 0), 0);
         return (
           <article
@@ -49,15 +52,21 @@ export async function Units({ reserve = false }: { reserve?: boolean }) {
             <div className="flex items-center gap-4">
               <div className="flex-1">
                 <p className="font-bold text-verde-escuro">
-                  {done.length}/{list.length} aulas · {xp} XP de estudo
+                  {done.length}/{total} aulas · {xp} XP de estudo
                 </p>
                 <h2 className="my-2 text-xl font-bold">{name}</h2>
                 <progress
                   aria-label={name}
                   className="w-full accent-roxo"
                   value={done.length}
-                  max={list.length}
+                  max={total}
                 />
+                {missing > 0 && (
+                  <p className="mt-2 text-sm">
+                    {list.length} de {total} aulas disponíveis. O núcleo continua
+                    quando as próximas aulas forem liberadas.
+                  </p>
+                )}
                 {domo && (
                   <p className="mt-2 text-sm">
                     {won

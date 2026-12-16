@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { requiredOrders } from "@/lib/rewards";
 import Link from "next/link";
 import {
   BookOpen,
@@ -543,6 +544,13 @@ export default function Panel({
                         <div className="grid gap-x-5 sm:grid-cols-2">
                           {fields(["unit", "order"])}
                         </div>
+                        {requiredOrders(l).length > 0 && (
+                          <p className="text-sm">
+                            Use as ordens {requiredOrders(l).join(", ")} neste
+                            núcleo. Para o selo, selecione Domo em uma das aulas.
+                            O aluno precisa atingir 80% em cada aula do núcleo.
+                          </p>
+                        )}
                         <label>
                           Liberar a partir de (horário local, opcional)
                           <input

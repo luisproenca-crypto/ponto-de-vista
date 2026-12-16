@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useExplorer } from "@/components/ExplorerProvider";
 import { tracks, labels, type Item, type Lesson } from "../professor/model";
-import { levelFor } from "@/lib/rewards";
+import { levelFor, requiredOrders, unitName, unitProgress } from "@/lib/rewards";
 export type Mode = "inicio" | "trilhas" | "materiais";
 type Card = Pick<Item, "id" | "title" | "kind"> & {
   lesson?: Lesson;
@@ -74,7 +74,7 @@ export function Dashboard({
         (!i.lesson || [tracks[track], tracks[4]].includes(i.lesson.track)),
     )
     .sort((a, b) => (a.lesson?.order ?? 999) - (b.lesson?.order ?? 999));
-  const unit = (i: Card) => i.lesson?.unit.trim() || "Aulas complementares";
+  const unit = (i: Card) => (i.lesson && unitName(i.lesson)) || "Aulas complementares";
   const groups = Array.from(new Set(lessons.map(unit)));
   const passed = (i: Card) => study.completed.includes(i.id);
   const assessed = lessons.filter((i) => i.review && i.lesson);
@@ -82,6 +82,13 @@ export function Dashboard({
   const next = groups
     .flatMap((g) => assessed.filter((i) => unit(i) === g))
     .find((i) => !passed(i));
+  const planned = assessed.filter(
+    (i) => i.lesson && i.lesson.track === tracks[track] && requiredOrders(i.lesson).length > 0,
+  );
+  const progress = unitProgress(
+    planned.map((i) => i.lesson!),
+    planned.filter(passed).length,
+  );
   const wins = Object.keys(profile.wins).length;
   const materials = items.filter(
     (i) =>
@@ -225,7 +232,7 @@ export function Dashboard({
               <div aria-live="polite">
                 {assessed.length > 0 && (
                   <p className="text-sm font-bold text-verde-escuro">
-                    Revisões concluídas · {done} de {assessed.length}
+                    Revisões concluídas · {done} de {assessed.length} disponíveis
                   </p>
                 )}
                 {lessons.length ? (
@@ -234,6 +241,12 @@ export function Dashboard({
                       <h3 className="mb-2 mt-6 break-words text-lg font-bold">
                         {g}
                       </h3>
+                      {planned.length > 0 && g === unit(planned[0]) && progress.missing > 0 && (
+                        <p className="mb-3 text-sm">
+                          {planned.length} de {progress.total} aulas disponíveis.
+                          As demais serão liberadas ao longo da trilha.
+                        </p>
+                      )}
                       {lessons.filter((i) => unit(i) === g).map(row)}
                     </div>
                   ))
