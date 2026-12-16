@@ -1,3 +1,4 @@
+import syllabus from "./bimestre.json";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import Panel from "./Panel";
@@ -17,7 +18,7 @@ export default async function Teacher() {
       .from("pggeo_items")
       .select("*")
       .order("changed", { ascending: false });
-    if (!error) return <Panel initial={data} demo={false} />;
+    if (!error) return <Panel syllabus={syllabus} initial={data} demo={false} />;
   }
   return (
     <section className="mx-auto max-w-xl px-5 py-20">

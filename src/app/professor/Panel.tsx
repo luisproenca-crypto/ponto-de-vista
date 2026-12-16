@@ -20,6 +20,7 @@ import {
   type Item,
   type Kind,
 } from "./model";
+import { Planner, type Syllabus } from "./Planner";
 import { Reader } from "./Reader";
 import s from "./panel.module.css";
 const icons = {
@@ -38,9 +39,11 @@ const names = {
 };
 export default function Panel({
   initial,
+  syllabus,
   demo,
 }: {
   initial: Item[];
+  syllabus?: Syllabus;
   demo: boolean;
 }) {
   const [rows, setRows] = useState(initial);
@@ -431,6 +434,9 @@ export default function Panel({
                 Cadastrar {names[kind]}
               </button>
             </div>
+            {lesson && !archive && syllabus && (
+              <Planner data={syllabus} rows={rows} open={open} />
+            )}
             <label>
               Buscar
               <input
@@ -547,7 +553,7 @@ export default function Panel({
                         {requiredOrders(l).length > 0 && (
                           <p className="text-sm">
                             Use as ordens {requiredOrders(l).join(", ")} neste
-                            núcleo. Para o selo, selecione Domo em uma das aulas.
+                            núcleo. Mantenha a recompensa indicada no modelo.
                             O aluno precisa atingir 80% em cada aula do núcleo.
                           </p>
                         )}

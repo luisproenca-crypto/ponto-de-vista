@@ -1,0 +1,1248 @@
+{
+  "plan": [
+    {
+      "code": "1.1.1",
+      "track": "1ª série",
+      "unit": "Cartografia e orientação",
+      "order": 1,
+      "week": 1,
+      "title": "Escala e distância na Reserva",
+      "bncc": "EM13CHS106",
+      "guide": "Domo",
+      "goal": "Medir uma rota e distinguir percurso de distância direta.",
+      "text": "Na escala 1:50.000, 1 cm representa 500 m. No mapa da ficha, cada quadrícula representa 250 m de lado. Paco precisa passar pela ponte e percorre quatro lados para leste e dois para norte. A reta entre a partida e a chegada ignora o desvio.\n\nCaderno de campo\nDesenhe a rota e compare a distância percorrida com a reta. Justifique a diferença.",
+      "key": "A trilha mede 1,5 km. A reta mede cerca de 1,12 km e não passa pela ponte.",
+      "questions": [
+        {
+          "prompt": "Quanto vale 1 cm na escala 1:50.000?",
+          "options": [
+            "50 m",
+            "500 m",
+            "5 km"
+          ],
+          "correct": 1,
+          "feedback": "Divida 50.000 cm por 100 para obter metros."
+        },
+        {
+          "prompt": "Quanto mede o percurso pela ponte descrito na aula?",
+          "options": [
+            "1,5 km",
+            "1 km",
+            "0,5 km"
+          ],
+          "correct": 0,
+          "feedback": "São seis lados de quadrícula. Multiplique 6 por 250 m."
+        },
+        {
+          "prompt": "Por que a reta pode subestimar a caminhada?",
+          "options": [
+            "O norte mudou",
+            "A escala muda a cada curva",
+            "A travessia exige passar pela ponte"
+          ],
+          "correct": 2,
+          "feedback": "A reta ignora o ponto obrigatório de travessia."
+        },
+        {
+          "prompt": "A 1:25.000, quanto mede no papel uma trilha de 1,5 km?",
+          "options": [
+            "3 cm",
+            "6 cm",
+            "60 cm"
+          ],
+          "correct": 1,
+          "feedback": "Cada centímetro equivale a 250 m. Divida 1.500 por 250."
+        },
+        {
+          "prompt": "Se a imagem dobrar de tamanho, qual referência continua válida?",
+          "options": [
+            "A barra ampliada junto com ela",
+            "A escala numérica original",
+            "A seta do norte para medir metros"
+          ],
+          "correct": 0,
+          "feedback": "A barra e a trilha mudam na mesma proporção."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "1.1.2",
+      "track": "1ª série",
+      "unit": "Cartografia e orientação",
+      "order": 2,
+      "week": 2,
+      "title": "Coordenadas e orientação",
+      "bncc": "EM13CHS106",
+      "guide": "Domo",
+      "goal": "Ler paralelos e meridianos e orientar o trajeto de volta.",
+      "text": "Num mapa fictício com norte no alto, a base fica em 22° S, 48° O e a torre em 21° S, 46° O. A latitude toma o Equador como referência. A longitude parte do meridiano de Greenwich. Os valores em graus diminuem quando nos aproximamos dessas referências pelo sul ou pelo oeste.\n\nCaderno de campo\nDesenhe os pontos na grade e transmita por rádio a localização da torre e a direção de retorno.",
+      "key": "Torre em 21° S, 46° O. Para voltar, avance para sul e oeste.",
+      "questions": [
+        {
+          "prompt": "Qual é a latitude da base?",
+          "options": [
+            "48° O",
+            "21° S",
+            "22° S"
+          ],
+          "correct": 2,
+          "feedback": "A primeira coordenada da base indica o paralelo de 22° S."
+        },
+        {
+          "prompt": "Qual é a longitude da torre?",
+          "options": [
+            "46° O",
+            "21° S",
+            "48° O"
+          ],
+          "correct": 0,
+          "feedback": "A segunda coordenada identifica o meridiano de 46° O."
+        },
+        {
+          "prompt": "Em quais hemisférios estão os dois pontos?",
+          "options": [
+            "Norte e ocidental",
+            "Sul e ocidental",
+            "Sul e oriental"
+          ],
+          "correct": 1,
+          "feedback": "S indica sul do Equador e O indica oeste de Greenwich."
+        },
+        {
+          "prompt": "Da base à torre, em qual quadrante está o destino?",
+          "options": [
+            "Noroeste",
+            "Sudeste",
+            "Nordeste"
+          ],
+          "correct": 2,
+          "feedback": "A torre está acima e à direita da base."
+        },
+        {
+          "prompt": "De 21° S para 20° S no mesmo meridiano, qual é o sentido?",
+          "options": [
+            "Norte",
+            "Sul",
+            "Leste"
+          ],
+          "correct": 0,
+          "feedback": "No hemisfério sul, diminuir os graus sul aproxima do Equador."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "1.1.3",
+      "track": "1ª série",
+      "unit": "Cartografia e orientação",
+      "order": 3,
+      "week": 3,
+      "title": "Curvas de nível e declividade",
+      "bncc": "EM13CHS106",
+      "guide": "Domo",
+      "goal": "Comparar vertentes usando curvas de nível e declividade média.",
+      "text": "No esquema fictício, as curvas de 100, 120 e 140 m cruzam duas rotas. Da primeira à última curva, são 400 m horizontais a oeste e 100 m a leste. Divida o desnível pela distância horizontal e multiplique por 100 para calcular a declividade percentual.\n\nCaderno de campo\nFaça um croqui com norte, legenda e escala gráfica. Recomende a subida menos íngreme e indique um dado que falta.",
+      "key": "Oeste tem 10% e leste 40%. A escolha pelo oeste ainda exige verificar as condições do solo.",
+      "questions": [
+        {
+          "prompt": "Qual é a equidistância vertical entre curvas sucessivas?",
+          "options": [
+            "40 m",
+            "20 m",
+            "100 m"
+          ],
+          "correct": 1,
+          "feedback": "120 menos 100 e 140 menos 120 dão 20 m."
+        },
+        {
+          "prompt": "Quanto se sobe da curva de 100 m à de 140 m?",
+          "options": [
+            "20 m",
+            "140 m",
+            "40 m"
+          ],
+          "correct": 2,
+          "feedback": "Subtraia a altitude inicial da final."
+        },
+        {
+          "prompt": "Qual a declividade média a oeste?",
+          "options": [
+            "10%",
+            "40%",
+            "4%"
+          ],
+          "correct": 0,
+          "feedback": "40 dividido por 400 e multiplicado por 100 resulta em 10%."
+        },
+        {
+          "prompt": "Qual lado é mais íngreme?",
+          "options": [
+            "Oeste",
+            "Leste",
+            "Ambos são iguais"
+          ],
+          "correct": 1,
+          "feedback": "A leste, 40 m em 100 m horizontais dão 40%."
+        },
+        {
+          "prompt": "O que as curvas sozinhas permitem afirmar?",
+          "options": [
+            "A trilha oeste está seca",
+            "O cume tem exatamente 140 m",
+            "Dois pontos da mesma curva têm a mesma altitude"
+          ],
+          "correct": 2,
+          "feedback": "As curvas representam altitudes. Faltam dados para determinar a altitude exata do cume ou as condições da trilha."
+        }
+      ],
+      "finalTask": "Desenhar um croqui e defender a rota com escala, direção e desnível."
+    },
+    {
+      "code": "1.2.1",
+      "track": "1ª série",
+      "unit": "Terra e tempo geológico",
+      "order": 1,
+      "week": 4,
+      "title": "Tempo profundo e fósseis",
+      "bncc": "EM13CHS103",
+      "guide": "Suri",
+      "goal": "Ordenar eventos geológicos e distinguir idade relativa de numérica.",
+      "text": "Em uma sequência sedimentar sem inversão, A está na base, B no meio e C no topo. Há cinzas vulcânicas datadas de 110 milhões de anos logo abaixo de B e de 100 milhões logo acima. Uma pegada em B registra a atividade de um ser vivo. Considere que as cinzas se depositaram durante as erupções.\n\nCaderno de campo\nDesenhe a coluna, delimite a idade da pegada e explique o que ela revela sobre o animal.",
+      "key": "Entre 100 e 110 milhões de anos. A marca documenta passagem, mas não identifica sozinha a espécie.",
+      "questions": [
+        {
+          "prompt": "Qual camada é mais antiga na sequência descrita?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "correct": 0,
+          "feedback": "Sem inversão, a camada inferior foi depositada antes."
+        },
+        {
+          "prompt": "Qual idade é compatível com a pegada?",
+          "options": [
+            "105 milhões de anos",
+            "95 milhões de anos",
+            "115 milhões de anos"
+          ],
+          "correct": 0,
+          "feedback": "A marca está entre duas cinzas datadas de 110 e 100 milhões de anos."
+        },
+        {
+          "prompt": "O que a pegada registra diretamente?",
+          "options": [
+            "Dieta completa",
+            "Atividade de um organismo",
+            "Cor da pele"
+          ],
+          "correct": 1,
+          "feedback": "A pegada é um vestígio de atividade."
+        },
+        {
+          "prompt": "Que observação exigiria rever a ordem presumida?",
+          "options": [
+            "Pegadas adicionais",
+            "Nova fotografia",
+            "Inversão tectônica"
+          ],
+          "correct": 2,
+          "feedback": "Uma inversão altera a posição original das camadas."
+        },
+        {
+          "prompt": "Qual o intervalo entre as duas erupções?",
+          "options": [
+            "10 milhões de anos",
+            "1 milhão de anos",
+            "210 milhões de anos"
+          ],
+          "correct": 0,
+          "feedback": "Calcule 110 menos 100."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "1.2.2",
+      "track": "1ª série",
+      "unit": "Terra e tempo geológico",
+      "order": 2,
+      "week": 5,
+      "title": "Placas e deriva continental",
+      "bncc": "EM13CHS103",
+      "guide": "Suri",
+      "goal": "Usar evidências independentes para avaliar a deriva continental.",
+      "text": "Fósseis de Mesosaurus aparecem em rochas de idades semelhantes na América do Sul e na África. Ao aproximar as margens continentais, formações rochosas também se alinham. O movimento das placas oferece uma explicação comum. O contorno atual da costa varia com o nível do mar.\n\nCaderno de campo\nEsboce dois mapas, um atual e outro com as margens aproximadas. Defenda uma hipótese com duas evidências.",
+      "key": "A continuidade de rochas e fósseis favorece uma ligação passada. Só o encaixe das praias seria insuficiente.",
+      "questions": [
+        {
+          "prompt": "Que evidência biológica liga as margens?",
+          "options": [
+            "Fósseis semelhantes de idade compatível",
+            "Mesma longitude",
+            "Marés atuais"
+          ],
+          "correct": 0,
+          "feedback": "Os fósseis permitem comparar a distribuição antiga de organismos."
+        },
+        {
+          "prompt": "O que reforça a hipótese de conexão?",
+          "options": [
+            "Fronteiras políticas iguais",
+            "Continuidade das rochas",
+            "Mesmo idioma atual"
+          ],
+          "correct": 1,
+          "feedback": "A geologia fornece outra linha de evidência."
+        },
+        {
+          "prompt": "Por que o encaixe costeiro é limitado?",
+          "options": [
+            "A costa é fixa",
+            "A costa define toda placa",
+            "O litoral se transforma"
+          ],
+          "correct": 2,
+          "feedback": "Erosão e variações do nível do mar alteram a costa."
+        },
+        {
+          "prompt": "Qual processo explica o afastamento no Atlântico?",
+          "options": [
+            "Sedimentação lacustre",
+            "Expansão do fundo oceânico",
+            "Erosão fluvial"
+          ],
+          "correct": 1,
+          "feedback": "Forma-se nova crosta oceânica junto à dorsal."
+        },
+        {
+          "prompt": "Que dado permite comparar as formações?",
+          "options": [
+            "Número de turistas",
+            "Idade e composição",
+            "Hora local"
+          ],
+          "correct": 1,
+          "feedback": "Idades e composição permitem testar uma correlação geológica."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "1.2.3",
+      "track": "1ª série",
+      "unit": "Terra e tempo geológico",
+      "order": 3,
+      "week": 6,
+      "title": "Terremotos e ocupação",
+      "bncc": "EM13CHS103",
+      "guide": "Suri",
+      "goal": "Explicar por que um mesmo sismo produz danos desiguais.",
+      "text": "Dois bairros fictícios registraram tremor de intensidade semelhante. No bairro Alto, 15 de 300 edifícios foram danificados. No bairro Baixo, foram 20 de 100. A magnitude descreve o evento. Os efeitos locais também dependem do terreno e das construções.\n\nCaderno de campo\nCalcule as taxas, proponha uma hipótese para o contraste e identifique um dado para testá-la.",
+      "key": "5% e 20%. Compare padrões construtivos ou solos antes de atribuir causalidade.",
+      "questions": [
+        {
+          "prompt": "Qual a parcela danificada no Alto?",
+          "options": [
+            "5%",
+            "15%",
+            "20%"
+          ],
+          "correct": 0,
+          "feedback": "15 dividido por 300 equivale a 0,05."
+        },
+        {
+          "prompt": "Qual a parcela danificada no Baixo?",
+          "options": [
+            "2%",
+            "20%",
+            "5%"
+          ],
+          "correct": 1,
+          "feedback": "20 de 100 equivale a 20%."
+        },
+        {
+          "prompt": "Quantas vezes a taxa do Baixo supera a do Alto?",
+          "options": [
+            "Quatro",
+            "Duas",
+            "Vinte"
+          ],
+          "correct": 0,
+          "feedback": "Divida 20% por 5%."
+        },
+        {
+          "prompt": "Por que comparar taxas?",
+          "options": [
+            "As taxas eliminam toda incerteza",
+            "Os totais de edifícios diferem",
+            "A magnitude muda por bairro"
+          ],
+          "correct": 1,
+          "feedback": "Usar a mesma base percentual torna os grupos comparáveis."
+        },
+        {
+          "prompt": "Como testar a hipótese de vulnerabilidade construtiva?",
+          "options": [
+            "Comparar construções e danos",
+            "Contar ruas apenas",
+            "Usar a latitude isolada"
+          ],
+          "correct": 0,
+          "feedback": "Cruze o padrão construtivo com os danos em condições semelhantes."
+        }
+      ],
+      "finalTask": "Confrontar mapas de fósseis e placas e justificar a antiga conexão de dois continentes."
+    },
+    {
+      "code": "2.1.1",
+      "track": "2ª série",
+      "unit": "População e indicadores",
+      "order": 1,
+      "week": 1,
+      "title": "Censo e distribuição espacial",
+      "bncc": "EM13CHS606",
+      "guide": "Jaci",
+      "goal": "Distinguir contingente populacional e densidade média.",
+      "text": "Em um censo fictício, Aurora tem 120 mil habitantes em 600 km². Cedro tem 90 mil em 150 km². Divida a população pela área para calcular a densidade. Uma média municipal pode ocultar bairros muito diferentes.\n\nCaderno de campo\nRepresente totais com círculos proporcionais e densidades com cores. Explique por que a liderança muda.",
+      "key": "Aurora é mais populosa. Cedro tem 600 hab./km² contra 200 em Aurora.",
+      "questions": [
+        {
+          "prompt": "Qual município tem mais habitantes?",
+          "options": [
+            "Ambos têm o mesmo total",
+            "Aurora",
+            "Cedro"
+          ],
+          "correct": 1,
+          "feedback": "120 mil supera 90 mil."
+        },
+        {
+          "prompt": "Qual a densidade de Aurora?",
+          "options": [
+            "200 hab./km²",
+            "600 hab./km²",
+            "20 hab./km²"
+          ],
+          "correct": 0,
+          "feedback": "Divida 120 mil por 600."
+        },
+        {
+          "prompt": "Qual a densidade de Cedro?",
+          "options": [
+            "150 hab./km²",
+            "600 hab./km²",
+            "900 hab./km²"
+          ],
+          "correct": 1,
+          "feedback": "Divida 90 mil por 150."
+        },
+        {
+          "prompt": "Quanto vale a razão entre as densidades de Cedro e Aurora?",
+          "options": [
+            "2",
+            "3",
+            "0,75"
+          ],
+          "correct": 1,
+          "feedback": "Divida 600 por 200."
+        },
+        {
+          "prompt": "O que não se deduz da densidade municipal?",
+          "options": [
+            "Comparação das médias",
+            "Média por km²",
+            "Distribuição em cada bairro"
+          ],
+          "correct": 2,
+          "feedback": "A média esconde diferenças internas."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "2.1.2",
+      "track": "2ª série",
+      "unit": "População e indicadores",
+      "order": 2,
+      "week": 2,
+      "title": "Transição demográfica",
+      "bncc": "EM13CHS606",
+      "guide": "Jaci",
+      "goal": "Interpretar taxas vitais e separar saldo natural de migração.",
+      "text": "Em uma população fictícia de 100 mil pessoas, ocorreram 1.600 nascimentos e 700 mortes no ano. Entraram 250 pessoas e saíram 450. A queda da mortalidade antes da natalidade pode ampliar o crescimento natural. Essa sequência varia entre sociedades.\n\nCaderno de campo\nMonte o balanço anual e explique como a migração alterou a variação total.",
+      "key": "Saldo natural de 900, migratório de −200 e variação de 700 habitantes.",
+      "questions": [
+        {
+          "prompt": "Qual o crescimento natural?",
+          "options": [
+            "1.600",
+            "900",
+            "700"
+          ],
+          "correct": 1,
+          "feedback": "Subtraia as mortes dos nascimentos."
+        },
+        {
+          "prompt": "Qual o saldo migratório?",
+          "options": [
+            "200",
+            "−200",
+            "700"
+          ],
+          "correct": 1,
+          "feedback": "Entradas menos saídas resultam em valor negativo."
+        },
+        {
+          "prompt": "Qual a variação total?",
+          "options": [
+            "1.100",
+            "900",
+            "700"
+          ],
+          "correct": 2,
+          "feedback": "Some 900 e −200."
+        },
+        {
+          "prompt": "Qual a taxa de crescimento total sobre a população inicial?",
+          "options": [
+            "7%",
+            "0,7%",
+            "0,9%"
+          ],
+          "correct": 1,
+          "feedback": "Divida 700 por 100 mil e multiplique por 100."
+        },
+        {
+          "prompt": "O que pode elevar o crescimento natural com natalidade constante?",
+          "options": [
+            "Queda da imigração",
+            "Queda da mortalidade",
+            "Aumento da emigração"
+          ],
+          "correct": 1,
+          "feedback": "A mortalidade menor amplia a diferença entre as taxas vitais."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "2.1.3",
+      "track": "2ª série",
+      "unit": "População e indicadores",
+      "order": 3,
+      "week": 3,
+      "title": "Pirâmides etárias e serviços",
+      "bncc": "EM13CHS606",
+      "guide": "Jaci",
+      "goal": "Converter participação etária em demanda potencial por serviços.",
+      "text": "Em dois municípios brasileiros fictícios, A tem 50 mil habitantes e 20% com 65 anos ou mais. B tem 120 mil e 12% nessa faixa. Uma pirâmide percentual mostra a composição. Para estimar a demanda absoluta, precisamos também do total.\n\nCaderno de campo\nCompare os dois perfis e proponha onde ampliar um serviço para idosos. Indique a limitação da escolha.",
+      "key": "A tem 10 mil e B, 14.400 idosos. B tem maior público potencial. A oferta instalada pode mudar a prioridade.",
+      "questions": [
+        {
+          "prompt": "Qual município tem maior proporção de idosos?",
+          "options": [
+            "B",
+            "Ambos",
+            "A"
+          ],
+          "correct": 2,
+          "feedback": "20% supera 12%."
+        },
+        {
+          "prompt": "Quantas pessoas têm 65 anos ou mais em A?",
+          "options": [
+            "5 mil",
+            "10 mil",
+            "20 mil"
+          ],
+          "correct": 1,
+          "feedback": "Calcule 20% de 50 mil."
+        },
+        {
+          "prompt": "Quantas pessoas têm 65 anos ou mais em B?",
+          "options": [
+            "14.400",
+            "24 mil",
+            "12 mil"
+          ],
+          "correct": 0,
+          "feedback": "Calcule 12% de 120 mil."
+        },
+        {
+          "prompt": "Qual a diferença absoluta entre esses públicos?",
+          "options": [
+            "2.400",
+            "8.000",
+            "4.400"
+          ],
+          "correct": 2,
+          "feedback": "Subtraia 10 mil de 14.400."
+        },
+        {
+          "prompt": "Que dado complementa o planejamento?",
+          "options": [
+            "Vagas já disponíveis",
+            "Nome da cidade",
+            "Cor da pirâmide"
+          ],
+          "correct": 0,
+          "feedback": "A demanda não atendida depende da capacidade atual."
+        }
+      ],
+      "finalTask": "Usar duas pirâmides brasileiras para propor uma política pública e identificar seu público."
+    },
+    {
+      "code": "2.2.1",
+      "track": "2ª série",
+      "unit": "Migrações e pertencimento",
+      "order": 1,
+      "week": 4,
+      "title": "Fluxos internos no Brasil",
+      "bncc": "EM13CHS201",
+      "guide": "Ari",
+      "goal": "Diferenciar fluxos internos, saldo e circulação pendular.",
+      "text": "Durante um ano, 800 pessoas mudaram residência de Serra para Porto e 500 fizeram o sentido inverso. Outras 300 viajam diariamente a trabalho e voltam para casa. Os dois municípios ficam no mesmo país.\n\nCaderno de campo\nDesenhe setas proporcionais, calcule o saldo de Porto e represente os deslocamentos diários com outra legenda.",
+      "key": "Porto ganhou 300 moradores. As viagens diárias são pendulares e não entram no saldo.",
+      "questions": [
+        {
+          "prompt": "Quantas mudanças de residência ocorreram entre as cidades no exemplo?",
+          "options": [
+            "1.600",
+            "1.300",
+            "300"
+          ],
+          "correct": 1,
+          "feedback": "Some os dois fluxos de mudança de residência."
+        },
+        {
+          "prompt": "Qual é o saldo de Porto?",
+          "options": [
+            "+800",
+            "+300",
+            "−300"
+          ],
+          "correct": 1,
+          "feedback": "Entraram 800 moradores e saíram 500."
+        },
+        {
+          "prompt": "Como classificar as viagens diárias com retorno?",
+          "options": [
+            "Emigração definitiva",
+            "Deslocamento pendular",
+            "Imigração internacional"
+          ],
+          "correct": 1,
+          "feedback": "Não há mudança de residência."
+        },
+        {
+          "prompt": "Que seta deve ser mais espessa num mapa proporcional?",
+          "options": [
+            "Serra para Porto",
+            "Devem ser iguais",
+            "Porto para Serra"
+          ],
+          "correct": 0,
+          "feedback": "O fluxo de 800 é maior que o de 500."
+        },
+        {
+          "prompt": "Qual a variação conjunta das duas cidades só com essas mudanças?",
+          "options": [
+            "+300",
+            "Zero",
+            "+1.300"
+          ],
+          "correct": 1,
+          "feedback": "Cada saída de uma cidade é entrada na outra."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "2.2.2",
+      "track": "2ª série",
+      "unit": "Migrações e pertencimento",
+      "order": 2,
+      "week": 5,
+      "title": "Refúgio e mobilidade internacional",
+      "bncc": "EM13CHS201",
+      "guide": "Ari",
+      "goal": "Distinguir deslocamento interno, travessia internacional e pedido de refúgio.",
+      "text": "Em um relato fictício, uma família foge de perseguição política para outra cidade do mesmo país. Meses depois cruza a fronteira e solicita proteção. A trajetória reúne etapas distintas. O relato informa o pedido, mas não a decisão das autoridades.\n\nCaderno de campo\nFaça uma linha do tempo e marque em que etapa há mudança de país. Separe o fato narrado do que ainda falta saber.",
+      "key": "A primeira mudança é interna. A segunda é internacional, com pedido de proteção e sem informação sobre seu resultado.",
+      "questions": [
+        {
+          "prompt": "Como se classifica a primeira etapa da fuga?",
+          "options": [
+            "Travessia internacional",
+            "Deslocamento interno",
+            "Viagem pendular"
+          ],
+          "correct": 1,
+          "feedback": "A família continua no país."
+        },
+        {
+          "prompt": "O que muda na segunda etapa?",
+          "options": [
+            "O pedido é automaticamente aceito",
+            "A família retorna à origem",
+            "Cruza-se uma fronteira estatal"
+          ],
+          "correct": 2,
+          "feedback": "A mudança de país caracteriza a travessia internacional."
+        },
+        {
+          "prompt": "Qual motivo de saída aparece no relato?",
+          "options": [
+            "Perseguição política",
+            "Turismo",
+            "Intercâmbio"
+          ],
+          "correct": 0,
+          "feedback": "A perseguição explica o deslocamento narrado."
+        },
+        {
+          "prompt": "Qual informação falta?",
+          "options": [
+            "Ordem dos deslocamentos",
+            "Resultado do pedido",
+            "Existência da travessia"
+          ],
+          "correct": 1,
+          "feedback": "O texto termina com a solicitação."
+        },
+        {
+          "prompt": "Como representar a sequência?",
+          "options": [
+            "Setas numeradas sobre os limites",
+            "Só o relevo",
+            "Só a área dos países"
+          ],
+          "correct": 0,
+          "feedback": "A numeração mostra a ordem das etapas."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "2.2.3",
+      "track": "2ª série",
+      "unit": "Migrações e pertencimento",
+      "order": 3,
+      "week": 6,
+      "title": "Redes de acolhimento",
+      "bncc": "EM13CHS201",
+      "guide": "Ari",
+      "goal": "Relacionar redes de apoio e condições de inserção no destino.",
+      "text": "Em uma pesquisa fictícia, 60 de 100 recém-chegados indicaram parentes como primeiro apoio. Outros 25 procuraram o centro municipal e 15 recorreram a associações. Entrevistas mencionam perda de trabalho e seca prolongada na origem, além de aluguel caro no destino.\n\nCaderno de campo\nMapeie o fluxo do interior à capital. Relacione duas razões de saída a um desafio de chegada e proponha uma ação.",
+      "key": "Seca e perda de renda podem atuar juntas. Uma rede de orientação sobre moradia responde ao custo do aluguel.",
+      "questions": [
+        {
+          "prompt": "Qual a parcela que procurou parentes primeiro?",
+          "options": [
+            "15%",
+            "25%",
+            "60%"
+          ],
+          "correct": 2,
+          "feedback": "São 60 das 100 pessoas."
+        },
+        {
+          "prompt": "Quantas recorreram primeiro a organizações ou ao centro municipal?",
+          "options": [
+            "85",
+            "40",
+            "60"
+          ],
+          "correct": 1,
+          "feedback": "Some 25 e 15."
+        },
+        {
+          "prompt": "Qual é o obstáculo no destino?",
+          "options": [
+            "Aluguel caro",
+            "Perda de trabalho na origem",
+            "Seca na origem"
+          ],
+          "correct": 0,
+          "feedback": "O relato situa o custo habitacional no destino."
+        },
+        {
+          "prompt": "Qual ação enfrenta diretamente esse obstáculo?",
+          "options": [
+            "Ampliar pistas de carga",
+            "Apoio à locação",
+            "Alterar limites municipais"
+          ],
+          "correct": 1,
+          "feedback": "Apoio à moradia atua sobre o custo de se instalar."
+        },
+        {
+          "prompt": "É possível estender o percentual a todos os migrantes?",
+          "options": [
+            "Só avaliando a representatividade",
+            "Sim, por serem recém-chegados",
+            "Sim, por serem 100"
+          ],
+          "correct": 0,
+          "feedback": "A amostra precisa representar a população estudada."
+        }
+      ],
+      "finalTask": "Mapear um fluxo, explicar dois fatores de saída e avaliar um efeito no destino."
+    },
+    {
+      "code": "3.1.1",
+      "track": "3ª série",
+      "unit": "Globalização e comércio",
+      "order": 1,
+      "week": 1,
+      "title": "Divisão internacional do trabalho",
+      "bncc": "EM13CHS201",
+      "guide": "Suri",
+      "goal": "Relacionar especialização produtiva, comércio e poder de decisão.",
+      "text": "Uma camiseta fictícia usa algodão do país A, é costurada em B e vendida por uma marca sediada em C. A marca define padrões e fornecedores. A divisão internacional do trabalho distribui etapas e funções entre territórios.\n\nCaderno de campo\nTrace o fluxo material e identifique uma decisão que pode mudar o emprego em B.",
+      "key": "Trocar o fornecedor pode deslocar postos de costura. O poder de decisão da marca não informa, sozinho, seu lucro.",
+      "questions": [
+        {
+          "prompt": "Qual etapa ocorre em A?",
+          "options": [
+            "Produção do algodão",
+            "Gestão da marca",
+            "Costura"
+          ],
+          "correct": 0,
+          "feedback": "A fornece a matéria-prima."
+        },
+        {
+          "prompt": "Qual país realiza a costura?",
+          "options": [
+            "A",
+            "B",
+            "C"
+          ],
+          "correct": 1,
+          "feedback": "A confecção foi localizada em B."
+        },
+        {
+          "prompt": "Onde fica a sede da marca?",
+          "options": [
+            "B",
+            "C",
+            "A"
+          ],
+          "correct": 1,
+          "feedback": "A sede em C coordena fornecedores."
+        },
+        {
+          "prompt": "O que pode reduzir o emprego na confecção de B?",
+          "options": [
+            "Mudar só o nome da marca",
+            "Transferir a costura para outro país",
+            "Manter as encomendas"
+          ],
+          "correct": 1,
+          "feedback": "Transferir a etapa pode deslocar postos de trabalho."
+        },
+        {
+          "prompt": "O caso permite identificar o maior lucro?",
+          "options": [
+            "Sim, basta contar países",
+            "Não, faltam receitas e custos",
+            "Sim, basta localizar a sede"
+          ],
+          "correct": 1,
+          "feedback": "A localização das funções não informa a margem de cada empresa."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "3.1.2",
+      "track": "3ª série",
+      "unit": "Globalização e comércio",
+      "order": 2,
+      "week": 2,
+      "title": "Cadeias globais de valor",
+      "bncc": "EM13CHS201",
+      "guide": "Suri",
+      "goal": "Calcular valor adicionado sem confundi-lo com lucro.",
+      "text": "Num exemplo simplificado, a matéria-prima vale R$ 20. Após a montagem, o produto vale R$ 50 e chega ao varejo por R$ 100. Suponha que a compra da etapa anterior seja o único insumo intermediário. O valor adicionado remunera trabalho e outros fatores.\n\nCaderno de campo\nFaça um gráfico de barras com o valor adicionado por etapa e explique o limite da comparação.",
+      "key": "As etapas agregam R$ 20, R$ 30 e R$ 50. A última agrega mais, mas faltam custos para comparar lucros.",
+      "questions": [
+        {
+          "prompt": "Quanto a montagem adiciona?",
+          "options": [
+            "R$ 50",
+            "R$ 20",
+            "R$ 30"
+          ],
+          "correct": 2,
+          "feedback": "Subtraia o valor de 20 do valor de 50."
+        },
+        {
+          "prompt": "Quanto o varejo adiciona?",
+          "options": [
+            "R$ 30",
+            "R$ 50",
+            "R$ 100"
+          ],
+          "correct": 1,
+          "feedback": "O varejo recebe o produto por 50 e vende por 100."
+        },
+        {
+          "prompt": "Quanto somam os valores adicionados?",
+          "options": [
+            "R$ 150",
+            "R$ 100",
+            "R$ 170"
+          ],
+          "correct": 1,
+          "feedback": "Somar 20, 30 e 50 evita dupla contagem."
+        },
+        {
+          "prompt": "Qual etapa adiciona mais valor absoluto?",
+          "options": [
+            "Matéria-prima",
+            "Montagem",
+            "Varejo"
+          ],
+          "correct": 2,
+          "feedback": "Compare 50, 30 e 20."
+        },
+        {
+          "prompt": "Por que o valor adicionado difere do lucro?",
+          "options": [
+            "Inclui remuneração do trabalho",
+            "É sempre o preço final",
+            "Exclui salários por definição"
+          ],
+          "correct": 0,
+          "feedback": "Parte do valor gerado remunera trabalhadores."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "3.1.3",
+      "track": "3ª série",
+      "unit": "Globalização e comércio",
+      "order": 3,
+      "week": 3,
+      "title": "Blocos e barreiras comerciais",
+      "bncc": "EM13CHS201",
+      "guide": "Suri",
+      "goal": "Avaliar como tarifas e logística alteram uma decisão comercial.",
+      "text": "Uma fábrica compara duas ofertas fictícias. A cobra R$ 100 e tem tarifa zero por acordo. B cobra R$ 90 e paga tarifa de 20% sobre esse valor. O frete é R$ 5 em A e R$ 2 em B. Ignore os demais custos.\n\nCaderno de campo\nCalcule os custos finais e explique como a retirada da tarifa mudaria a escolha.",
+      "key": "A custa R$ 105 e B custa R$ 110. Sem a tarifa, B cairia para R$ 92.",
+      "questions": [
+        {
+          "prompt": "Qual a tarifa em reais de B?",
+          "options": [
+            "R$ 20",
+            "R$ 18",
+            "R$ 2"
+          ],
+          "correct": 1,
+          "feedback": "Multiplique 90 por 0,20."
+        },
+        {
+          "prompt": "Quanto custa A com frete?",
+          "options": [
+            "R$ 110",
+            "R$ 100",
+            "R$ 105"
+          ],
+          "correct": 2,
+          "feedback": "Some 100 e 5."
+        },
+        {
+          "prompt": "Quanto custa B com frete e tarifa?",
+          "options": [
+            "R$ 108",
+            "R$ 110",
+            "R$ 112"
+          ],
+          "correct": 1,
+          "feedback": "Some 90, 18 e 2."
+        },
+        {
+          "prompt": "Qual oferta vence com as tarifas atuais pelo menor custo?",
+          "options": [
+            "B",
+            "A",
+            "Empate"
+          ],
+          "correct": 1,
+          "feedback": "A custa cinco reais a menos."
+        },
+        {
+          "prompt": "Sem tarifa, qual a vantagem de B sobre A?",
+          "options": [
+            "R$ 18",
+            "R$ 10",
+            "R$ 13"
+          ],
+          "correct": 2,
+          "feedback": "Compare 105 com 92."
+        }
+      ],
+      "finalTask": "Seguir um produto do insumo ao consumo e localizar onde se concentra a renda gerada."
+    },
+    {
+      "code": "3.2.1",
+      "track": "3ª série",
+      "unit": "Geopolítica e fronteiras",
+      "order": 1,
+      "week": 4,
+      "title": "Estado, nação e soberania",
+      "bncc": "EM13CHS203",
+      "guide": "Domo",
+      "goal": "Distinguir território estatal, identidade nacional e governo.",
+      "text": "Num arquipélago fictício, uma comunidade linguística ocupa ilhas de dois Estados. Um deles troca seu governo após eleições. A fronteira permanece. Estado designa instituições duradouras. Governo é a direção política em determinado período. Identidades coletivas podem atravessar fronteiras.\n\nCaderno de campo\nEsboce a comunidade e os dois Estados com símbolos diferentes. Explique o que muda após a eleição.",
+      "key": "Muda o governo. A fronteira e a comunidade linguística não mudam automaticamente.",
+      "questions": [
+        {
+          "prompt": "Quem muda após a eleição descrita?",
+          "options": [
+            "Comunidade linguística",
+            "Território automaticamente",
+            "Governo"
+          ],
+          "correct": 2,
+          "feedback": "A eleição renova a direção política."
+        },
+        {
+          "prompt": "Que elemento atravessa o limite estatal?",
+          "options": [
+            "Resultado eleitoral obrigatório",
+            "Comunidade linguística",
+            "Soberania exclusiva de um Estado sobre o outro"
+          ],
+          "correct": 1,
+          "feedback": "A língua é compartilhada entre ilhas de dois Estados."
+        },
+        {
+          "prompt": "O que representa a linha entre os Estados?",
+          "options": [
+            "Fim de toda circulação",
+            "Limite político",
+            "Limite necessário de uma língua"
+          ],
+          "correct": 1,
+          "feedback": "Ela representa a delimitação territorial entre Estados."
+        },
+        {
+          "prompt": "Como mostrar a comunidade no mapa?",
+          "options": [
+            "Uma linha de altitude",
+            "Um símbolo de porto",
+            "Mancha sobre os dois territórios"
+          ],
+          "correct": 2,
+          "feedback": "Uma área temática pode atravessar limites políticos."
+        },
+        {
+          "prompt": "Que conclusão seria precipitada?",
+          "options": [
+            "Línguas atravessam fronteiras",
+            "Um governo pode mudar",
+            "Toda língua define um único Estado"
+          ],
+          "correct": 2,
+          "feedback": "A identidade linguística não exige coincidência com um Estado."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "3.2.2",
+      "track": "3ª série",
+      "unit": "Geopolítica e fronteiras",
+      "order": 2,
+      "week": 5,
+      "title": "Territórios em disputa",
+      "bncc": "EM13CHS203",
+      "guide": "Domo",
+      "goal": "Comparar reivindicações territoriais em dois momentos.",
+      "text": "Em 1990, duas administrações usavam o curso do rio como limite. Em 2020, o rio mudou de leito. Uma administração reivindica o traçado antigo e outra o atual. Entre os dois há uma área de cultivo. O caso é fictício.\n\nCaderno de campo\nDesenhe os dois leitos e a faixa em disputa. Indique os atores e uma fonte para verificar os limites.",
+      "key": "Os governos e os agricultores têm interesses distintos. Acordos e mapas oficiais datados ajudam a avaliar as reivindicações.",
+      "questions": [
+        {
+          "prompt": "Qual referência territorial se alterou fisicamente?",
+          "options": [
+            "Nome dos países",
+            "Localização do planeta",
+            "Leito do rio"
+          ],
+          "correct": 2,
+          "feedback": "O curso do rio mudou entre os mapas."
+        },
+        {
+          "prompt": "Onde está a disputa?",
+          "options": [
+            "Entre os dois leitos",
+            "Apenas na nascente",
+            "Em toda a bacia necessariamente"
+          ],
+          "correct": 0,
+          "feedback": "Os dois traçados delimitam a faixa reivindicada."
+        },
+        {
+          "prompt": "Que atividade local aparece no conflito?",
+          "options": [
+            "Pesca oceânica",
+            "Turismo de neve",
+            "Agricultura"
+          ],
+          "correct": 2,
+          "feedback": "A faixa é usada para cultivo."
+        },
+        {
+          "prompt": "Qual fonte permite examinar o limite acordado?",
+          "options": [
+            "Tratado com mapa datado",
+            "Previsão de chuva",
+            "Fotografia sem localização"
+          ],
+          "correct": 0,
+          "feedback": "O documento pode explicitar qual referência foi pactuada."
+        },
+        {
+          "prompt": "Qual conclusão os mapas sozinhos permitem?",
+          "options": [
+            "Os agricultores perderam toda a terra",
+            "O traçado físico mudou",
+            "A disputa está resolvida"
+          ],
+          "correct": 1,
+          "feedback": "A mudança observada não decide a questão política."
+        }
+      ],
+      "finalTask": ""
+    },
+    {
+      "code": "3.2.3",
+      "track": "3ª série",
+      "unit": "Geopolítica e fronteiras",
+      "order": 3,
+      "week": 6,
+      "title": "Fronteiras e circulação seletiva",
+      "bncc": "EM13CHS203",
+      "guide": "Domo",
+      "goal": "Explicar a seletividade dos fluxos em uma fronteira.",
+      "text": "Em uma fronteira fictícia, após a abertura de um corredor de cargas, caminhões passaram de 400 para 700 por dia. No mesmo período, travessias de pedestres caíram de 2.000 para 1.200 e houve redução no horário de atendimento.\n\nCaderno de campo\nCompare dois mapas de fluxos e explique como a mesma fronteira pode facilitar e restringir a circulação.",
+      "key": "Cargas cresceram 75% e pedestres caíram 40%. O horário é uma hipótese para a queda. Os números isolados não demonstram a causa.",
+      "questions": [
+        {
+          "prompt": "Qual o aumento diário de caminhões?",
+          "options": [
+            "300",
+            "700",
+            "400"
+          ],
+          "correct": 0,
+          "feedback": "Subtraia 400 de 700."
+        },
+        {
+          "prompt": "Qual a variação percentual dos caminhões?",
+          "options": [
+            "+175%",
+            "+30%",
+            "+75%"
+          ],
+          "correct": 2,
+          "feedback": "Divida o acréscimo de 300 pela base de 400."
+        },
+        {
+          "prompt": "Quantas travessias diárias de pedestres deixaram de ocorrer na comparação?",
+          "options": [
+            "800",
+            "1.200",
+            "2.000"
+          ],
+          "correct": 0,
+          "feedback": "A queda foi de 2.000 para 1.200."
+        },
+        {
+          "prompt": "Qual foi a redução percentual de pedestres?",
+          "options": [
+            "80%",
+            "60%",
+            "40%"
+          ],
+          "correct": 2,
+          "feedback": "Divida 800 pelo total inicial de 2.000."
+        },
+        {
+          "prompt": "O que ajuda a testar o efeito do horário?",
+          "options": [
+            "Somente o comprimento da fronteira",
+            "Contagens por faixa horária antes e depois",
+            "Apenas a cor da sinalização"
+          ],
+          "correct": 1,
+          "feedback": "Compare horários equivalentes e investigue outras mudanças simultâneas."
+        }
+      ],
+      "finalTask": "Comparar mapas de uma fronteira em dois períodos e identificar atores e interesses."
+    }
+  ],
+  "vest": [
+    {
+      "code": "1.1.1",
+      "week": 1,
+      "unit": "Mapas e gráficos",
+      "bncc": "EM13CHS106",
+      "task": "Em uma planta a 1:25.000, uma rota mede 8 cm. A impressão reduziu todos os comprimentos à metade. Calcule a distância real e a nova escala.",
+      "key": "2 km e 1:50.000. A distância real permanece a mesma.",
+      "guide": "Domo"
+    },
+    {
+      "code": "1.1.2",
+      "week": 2,
+      "unit": "Mapas e gráficos",
+      "bncc": "EM13CHS106",
+      "task": "Parta de 19° S, 47° O e chegue a 21° S, 45° O. Indique o quadrante de ida e explique o efeito de inverter a ordem dos pontos.",
+      "key": "Sudeste na ida e noroeste na volta. A latitude sul aumenta e a longitude oeste diminui na ida.",
+      "guide": "Domo"
+    },
+    {
+      "code": "2.1.1",
+      "week": 3,
+      "unit": "Mapas e gráficos",
+      "bncc": "EM13CHS106",
+      "task": "X tem 80 mil moradores em 200 km² e Y, 120 mil em 600 km². Compare as densidades e critique a afirmação de que o município mais populoso é o mais denso.",
+      "key": "X tem 400 hab./km² e Y tem 200. A área maior de Y altera o resultado.",
+      "guide": "Domo"
+    },
+    {
+      "code": "2.2.1",
+      "week": 4,
+      "unit": "Fronteiras e migrações",
+      "bncc": "EM13CHS201",
+      "task": "Entre dois estados, 12 mil pessoas seguiram de A para B e 9 mil fizeram o caminho inverso. Represente o saldo e explique o que ele esconde.",
+      "key": "B recebeu saldo de 3 mil. O saldo oculta 21 mil mudanças.",
+      "guide": "Ari"
+    },
+    {
+      "code": "2.2.2",
+      "week": 5,
+      "unit": "Fronteiras e migrações",
+      "bncc": "EM13CHS201",
+      "task": "Relato fictício de uma estudante — “Passei seis meses em outra cidade antes de sair do país.” Mostre as duas etapas e explique se há evidência suficiente para definir a causa da saída.",
+      "key": "Movimento interno seguido de internacional. O testemunho não informa o motivo.",
+      "guide": "Ari"
+    },
+    {
+      "code": "3.2.3",
+      "week": 6,
+      "unit": "Fronteiras e migrações",
+      "bncc": "EM13CHS201",
+      "task": "Relato fictício — “Depois que o posto passou a fechar às 16h, perdi a travessia após o trabalho.” Compare com os fluxos da aula e avalie o alcance desse depoimento.",
+      "key": "O relato sugere uma restrição compatível com a queda de 40% entre pedestres. Um caso não prova a causa para toda a população.",
+      "guide": "Ari"
+    }
+  ]
+}

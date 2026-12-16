@@ -2,16 +2,52 @@ import type { Lesson } from "@/app/professor/model";
 export type Study = { xp: number; domo: boolean; completed: string[] };
 export const initialStudy: Study = { xp: 0, domo: false, completed: [] };
 // The syllabus is independent of the subset of lessons visible to the student.
-export function requiredOrders(l: Pick<Lesson, "track" | "unit">): number[] {
-  const unit = l.unit.trim().toLocaleLowerCase("pt-BR");
-  return l.track === "1ª série" &&
-    ["cartografia", "cartografia e orientação"].includes(unit)
-    ? [1, 2, 3]
-    : [];
+const firstTerm = [
+  {
+    "track": "1ª série",
+    "unit": "Cartografia e orientação"
+  },
+  {
+    "track": "1ª série",
+    "unit": "Terra e tempo geológico"
+  },
+  {
+    "track": "2ª série",
+    "unit": "População e indicadores"
+  },
+  {
+    "track": "2ª série",
+    "unit": "Migrações e pertencimento"
+  },
+  {
+    "track": "3ª série",
+    "unit": "Globalização e comércio"
+  },
+  {
+    "track": "3ª série",
+    "unit": "Geopolítica e fronteiras"
+  }
+];
+
+type Unit = Pick<Lesson, "track" | "unit">;
+function plannedUnit(l: Unit) {
+  const name = l.unit.trim().toLocaleLowerCase("pt-BR");
+  const canonical = name === "cartografia" ? "cartografia e orientação" : name;
+  return firstTerm.find((p) => p.track === l.track &&
+    p.unit.toLocaleLowerCase("pt-BR") === canonical);
+}
+
+export function requiredOrders(l: Unit): number[] {
+  return plannedUnit(l) ? [1, 2, 3] : [];
 }
 
 export function unitName(l: Lesson) {
-  return requiredOrders(l).length ? "Cartografia e orientação" : l.unit.trim();
+  return plannedUnit(l)?.unit ?? l.unit.trim();
+}
+
+export function unitRank(l?: Lesson) {
+  const plan = l && plannedUnit(l);
+  return plan ? firstTerm.indexOf(plan) : firstTerm.length;
 }
 
 export function unitKey(l: Lesson) {
