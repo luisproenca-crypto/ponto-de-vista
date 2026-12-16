@@ -21,6 +21,8 @@ import {
   type Kind,
 } from "./model";
 import { Planner, type Syllabus } from "./Planner";
+import { Upload } from "./Upload";
+import { isMaterial } from "./model";
 import { EditPicture } from "./Media";
 import { Reader } from "./Reader";
 import s from "./panel.module.css";
@@ -60,6 +62,8 @@ export default function Panel({
   const l = body?.lesson || defaults;
   function update(patch: Partial<Lesson>) {
     modify((d) => {
+      if (patch.pdf !== undefined && d.body.map === undefined && l.pdf === "/aulas/escala.pdf")
+        d.body.map = mapFor(d);
       d.body.lesson = { ...l, ...patch };
     });
   }
@@ -222,7 +226,7 @@ export default function Panel({
     </>
   );
   const picture = (key: string, label: string) => (
-    <EditPicture pic={body?.media?.[key]} label={label} change={pic => modify(d => {
+    <EditPicture lock={demo ? undefined : wait} pic={body?.media?.[key]} label={label} change={pic => modify(d => {
       const media = d.body.media ??= {};
       if (pic) media[key] = pic;
       else delete media[key];
@@ -552,7 +556,7 @@ export default function Panel({
                   <Reader item={draft} />
                 </div>
               ) : (
-                <>
+                <fieldset disabled={busy} className="!m-0 !border-0 !p-0 min-w-0">
                   {lesson ? (
                     <>
                       <details open>
@@ -604,7 +608,15 @@ export default function Panel({
                       <details open>
                         <summary>2. Conteúdo</summary>
                         {contentFields}
-                        {fields(["minutes", "pdf"])}
+                        {fields(["minutes"])}
+                        {!demo && <Upload pdf lock={wait} attach={pdf => update({pdf})}/>}
+                        {isMaterial(l.pdf,true) ? (
+                          <div className={s.row}>
+                            <a href={l.pdf} target="_blank" rel="noreferrer" className="text-roxo underline">Conferir PDF anexado</a>
+                            <button type="button" onClick={() => update({pdf:""})}>Desvincular PDF</button>
+                            <small>Salve as alterações para manter o vínculo com a aula.</small>
+                          </div>
+                        ) : fields(["pdf"])}
                       </details>
                       <details>
                         <summary>
@@ -639,7 +651,7 @@ export default function Panel({
                       {contentFields} {questionFields}
                     </>
                   )}
-                </>
+                </fieldset>
               )}
               {draft.state === "live" && !preview && (
                 <p className={s.note}>

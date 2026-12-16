@@ -62,6 +62,7 @@ test("progresso independente por núcleo e série", () => {
 });
 
 const field = mocks["./FieldMap"] = load("app/professor/FieldMap.tsx");
+mocks["./Upload"] = { Upload: () => null };
 mocks["./Media"] = load("app/professor/Media.tsx");
 mocks["./LessonReview"] = { LessonReview: () => null };
 mocks["@/components/aula/VideoLesson"] = { VideoLesson: () => null };
@@ -108,4 +109,26 @@ test("imagens acessíveis, HTTPS e vínculos após excluir questões", () => {
   }
   item.body.media.intro = {...pic,alt:" "};
   assert.ok(model.validate(item));
+});
+
+test("anexos privados aceitam referências estáveis e rejeitam caminhos trocados", () => {
+  const root = "/api/materiais/01234567-89ab-4cde-8fab-0123456789ab";
+  const item = template(data.plan[1]);
+  item.body.lesson.pdf = root + ".pdf";
+  item.body.media = {q0o0:{url:root+".jpg",alt:"Vista aérea",caption:""}};
+  assert.equal(model.validate({...item,state:"live"}),"");
+  assert.equal(model.validImage(root+".pdf"),false);
+  assert.equal(model.validImage(root+".jpg?token=abc"),false);
+  assert.equal(model.validImage("/api/materiais/../x.png"),false);
+  item.body.lesson.pdf = root + ".webp";
+  assert.ok(model.validate(item));
+});
+
+test("envio confere tipo, tamanho e assinatura antes do armazenamento", async () => {
+  const pdf = new Blob(["%PDF-1.7"], {type:"application/pdf"});
+  assert.equal(await model.checkFile(pdf,true),"pdf");
+  assert.equal(await model.checkFile(new Blob(["RIFF0000WEBP"],{type:"image/webp"}), false),"webp");
+  await assert.rejects(model.checkFile(pdf,false));
+  await assert.rejects(model.checkFile(new Blob(["<html>"],{type:"image/png"}),false));
+  await assert.rejects(model.checkFile(new Blob([new Uint8Array(5242881)],{type:"image/jpeg"}),false),/5 MB/);
 });

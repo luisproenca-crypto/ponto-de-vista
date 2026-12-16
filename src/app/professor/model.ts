@@ -113,6 +113,7 @@ export function validate(d: Item) {
     if (
       l.pdf &&
       l.pdf !== "/aulas/escala.pdf" &&
+      !isMaterial(l.pdf, true) &&
       (!l.pdf.startsWith("https://") || !URL.canParse(l.pdf))
     )
       return "Use um endereço HTTPS para o material.";
@@ -212,6 +213,7 @@ export function mapFor(item: Item): MapCode {
   return item.body.map ?? (item.body.lesson?.pdf === "/aulas/escala.pdf" ? "1.1.1" : "none");
 }
 export function validImage(url: string) {
+  if (isMaterial(url, false)) return true;
   if (!/^https:\/\/[^\s]+$/i.test(url) || !URL.canParse(url)) return false;
   const u = new URL(url);
   return !u.username && !u.password && u.protocol === "https:";
@@ -227,4 +229,31 @@ export function removeQuestion(item: Item, index: number) {
     moved[m && Number(m[1]) > index ? "q" + (Number(m[1])-1) + m[2] : key] = pic;
   }
   item.body.media = moved;
+}
+
+export const bucket = "pontogeo-materiais";
+export function isMaterial(path: string, pdf: boolean) {
+  return /^\/api\/materiais\/[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\.(jpg|png|webp|pdf)$/.test(path)
+    && path.endsWith(".pdf") === pdf;
+}
+
+export const formats = {
+  "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "application/pdf": "pdf",
+} as const;
+export async function checkFile(file: Blob, pdf: boolean) {
+  if (!Object.hasOwn(formats, file.type) || pdf !== (file.type === "application/pdf"))
+    throw new Error(pdf ? "Selecione um PDF." : "Selecione uma imagem JPG, PNG ou WebP.");
+  const limit = pdf ? 20 : 5;
+  if (file.size > limit * 1024 * 1024) throw new Error("O arquivo ultrapassa " + limit + " MB.");
+  const bytes = new Uint8Array(await file.slice(0,12).arrayBuffer());
+  const header = String.fromCharCode(...bytes);
+  const ext = formats[file.type as keyof typeof formats];
+  const valid = {
+    pdf: header.startsWith("%PDF-"),
+    png: header.startsWith("\x89PNG\r\n\x1a\n"),
+    jpg: header.startsWith("\xff\xd8\xff"),
+    webp: header.startsWith("RIFF") && header.slice(8) === "WEBP",
+  };
+  if (!valid[ext]) throw new Error("O conteúdo do arquivo não corresponde ao formato selecionado.");
+  return ext;
 }

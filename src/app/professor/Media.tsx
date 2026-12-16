@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
-import { validImage, type Picture } from "./model";
+import { Upload } from "./Upload";
+import { isMaterial, validImage, type Picture } from "./model";
 
 export function Figure({ pic, label }: { pic?: Picture; label: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -24,17 +25,19 @@ export function Figure({ pic, label }: { pic?: Picture; label: string }) {
   </figure>;
 }
 
-export function EditPicture({ pic, label, change }: {
+export function EditPicture({ pic, label, change, lock }: {
+  lock?: (busy: boolean) => void;
   pic?: Picture; label: string; change: (next?: Picture) => void;
 }) {
   const value = pic ?? { url: "", alt: "", caption: "" };
   return <details className="my-2 rounded-xl border p-3">
     <summary className="cursor-pointer font-semibold text-roxo">{pic ? "Editar imagem" : "+ Imagem"} · {label}</summary>
-    <p className="text-sm">Use um link direto e público de uma imagem que você tenha autorização para usar.</p>
-    <label>Endereço HTTPS
+    {lock && <Upload lock={lock} attach={url => change({ ...value, url })}/>}
+    {isMaterial(value.url,false) ? <p className="text-sm">Imagem anexada. Confira a descrição e salve o material.</p> :
+    <label>{lock ? "Ou cole um link direto HTTPS" : "Endereço HTTPS"}
       <input type="url" maxLength={1500} value={value.url}
         onChange={e => change({ ...value, url: e.target.value.trim() })}/>
-    </label>
+    </label>}
     {pic && <>
       {!validImage(pic.url) && <p role="alert">Informe um link HTTPS válido ou remova a imagem.</p>}
       <label>Descrição acessível (obrigatória)
