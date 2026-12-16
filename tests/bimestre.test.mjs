@@ -61,6 +61,9 @@ test("progresso independente por núcleo e série", () => {
   }
 });
 
+mocks["./field.module.css"] = {default:{}};
+mocks["next/image"] = {default:()=>null};
+mocks["./Terrain"] = load("app/professor/Terrain.tsx");
 const field = mocks["./FieldMap"] = load("app/professor/FieldMap.tsx");
 mocks["./Upload"] = { Upload: () => null };
 mocks["./Media"] = load("app/professor/Media.tsx");
@@ -144,10 +147,36 @@ test("anexos sem descrição funcionam na prévia e preservam o PDF de apoio", (
     const html = renderToStaticMarkup(createElement(Reader,{item}));
     assert.match(html,/href="\/aulas\/escala.pdf"/);
     if (ext === ".pdf") {
-      assert.match(html,/Abrir PDF/);
+      assert.match(html,/PDF da aula/);
       assert.doesNotMatch(html,/<img/);
     } else assert.match(html,/Ampliar imagem/);
   }
   assert.ok(model.pdfAttachment("https://example.org/a.PDF?download=1"));
   assert.ok(!model.validAttachment("javascript:alert(1).pdf"));
+});
+
+test("arquivos nomeados juntos, sem duplicar a mesma URL ou perder a tarefa antiga", () => {
+  const item = template(data.plan[0]);
+  item.body.text = "Escala.\n\nAbra a ficha de campo e trace o caminho.";
+  item.body.lesson.pdfName = "Guia de escala";
+  item.body.media = {intro:{url:"https://example.org/mapa.pdf",name:"Mapa fluvial",caption:"Fonte local",alt:""}};
+  const render = () => renderToStaticMarkup(createElement(Reader,{item}));
+  const html = render();
+  assert.ok(html.indexOf("Materiais da aula") < html.indexOf("Mapa fluvial"));
+  assert.ok(html.indexOf("Guia de escala") < html.indexOf("Explore com o Paco"));
+  assert.match(html,/Caderno de campo.*Abra a ficha de campo/);
+  assert.equal(html.match(/Abra a ficha de campo/g).length,1);
+  item.body.lesson.pdf = item.body.media.intro.url;
+  assert.equal(render().match(/href="https:\/\/example.org\/mapa.pdf"/g).length,1);
+  item.body.lesson.pdfName = "x".repeat(121);
+  assert.ok(model.validate(item));
+});
+
+test("a escala gráfica corresponde às quadrículas e aos dois trechos de subida", () => {
+  const render = slope => renderToStaticMarkup(createElement(mocks["./Terrain"].Diagram,{slope,choice:0}));
+  assert.match(render(false), /M100 210H380V70/);
+  assert.match(render(false), /M125 272v10h140v-10/);
+  assert.match(render(true), /M40 140H200/);
+  assert.match(render(true), /M440 140H400/);
+  assert.match(render(true), /M150 272v10h80v-10/);
 });

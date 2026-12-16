@@ -95,6 +95,7 @@ export function validate(d: Item) {
       !str(l.goal, 500) ||
       !str(l.bncc, 200) ||
       !str(l.pdf, 700) ||
+      (l.pdfName !== undefined && !str(l.pdfName,120)) ||
       !["", "Domo"].includes(l.reward) ||
       !Number.isInteger(l.order) ||
       l.order < 1 ||
@@ -168,7 +169,7 @@ export function validate(d: Item) {
     });
     for (const [key, pic] of Object.entries(media)) {
       if (!slots.has(key) || !pic || !str(pic.url, 1500) || !validAttachment(pic.url) ||
-          !str(pic.alt, 600) || !str(pic.caption, 400))
+          (pic.name !== undefined && !str(pic.name,120)) || !str(pic.alt, 600) || !str(pic.caption, 400))
         return "Confira os anexos. Use um arquivo enviado pelo painel ou um link HTTPS válido.";
     }
     if (new TextEncoder().encode(JSON.stringify(d.body)).length > 114000)
@@ -195,12 +196,12 @@ export const defaults = {
   release: 0,
   reward: "",
 };
-export type Lesson = typeof defaults;
+export type Lesson = typeof defaults & { pdfName?: string };
 export function visible(i: Item) {
   return i.state === "live" && (i.body.lesson?.release || 0) <= Date.now();
 }
 
-export type Picture = { url: string; alt: string; caption: string };
+export type Picture = { name?: string; url: string; alt: string; caption: string };
 export const maps = {
   none: "Sem mapa interativo",
   "1.1.1": "Escala e distância",

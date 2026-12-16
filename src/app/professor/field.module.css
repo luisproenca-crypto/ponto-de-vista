@@ -1,0 +1,44 @@
+.lab,.book,.files {max-width:46rem;margin-inline:auto;border-radius:22px;overflow:hidden;border:1px solid #cbe3db;color:#163e39}
+.banner {display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:linear-gradient(105deg,#0b3733 20%,#0e4037d9 63%,#15473840),url(/assets/paco/ilha.webp) center 42%/cover;color:white}
+.banner img {height:108px;width:90px;object-fit:contain;flex:none}
+.banner small {color:#ffda86;letter-spacing:.09em;font-size:.76rem;text-transform:uppercase;font-weight:750}
+.lab .banner h3 {font-size:clamp(1.12rem,3vw,1.55rem);line-height:1.2;color:white;font-weight:800;padding-top:5px}
+.body,.files,.book {display:grid;gap:14px;padding:clamp(12px,3vw,24px)}
+.body {background:#f3faf6}
+.diagram,.grid {border-radius:16px;overflow:hidden;border:1px solid #b9d5c5}
+.grid {isolation:isolate;position:relative;display:grid;grid-template-columns:3.5rem repeat(3,1fr);grid-template-rows:36px repeat(3,1fr);place-items:center;min-height:240px;aspect-ratio:1.75;width:100%;font-size:.9rem;background:#fffaf0}
+.grid svg {position:absolute;inset:36px 0 0 3.5rem;width:calc(100% - 3.5rem);height:calc(100% - 36px);z-index:-1}
+.grid b {background:#fffdf1ec;border-radius:6px;padding:1px 4px}
+.lab .grid button {width:46px;min-height:46px;padding:0;border-radius:50%;color:#513092;background:#fff;border:2px solid #663fb2;box-shadow:0 3px 0 #39275733;font-size:1.15rem;font-weight:bold}
+.lab .grid button[aria-pressed=true] {border-radius:15px 15px 15px 2px;font-size:.85rem;width:54px;background:#56339d;color:white;opacity:1;border-color:white}
+.actions {display:flex;gap:8px;flex-wrap:wrap}
+.lab .actions button,.lab button.reset {display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #b6d1c7;border-radius:12px;background:white;color:#144e43;padding:9px 12px;min-height:46px;font-weight:700;flex:1 1 auto}
+.lab .actions button:nth-child(2) {color:#5623b1}
+.lab .actions button[aria-pressed=true] {background:#07594b;color:white}
+.lab .actions button:nth-child(2)[aria-pressed=true] {background:#5623b1}
+.line {width:23px;border-width:3px 0 0}
+.lab button.reset {justify-self:start}
+.body p[role=status]:not(:empty) {border-left:4px solid #ffb83e;padding:10px 14px;background:white;border-radius:6px}
+.body p:empty {display:none}
+.lab .body .hint {background:#e0f1e8;border:0;border-radius:4px 16px 16px;padding:4px 16px}
+.lab .hint summary {cursor:pointer;color:#145143;font-weight:bold;padding:9px 0}
+.hint p {padding-bottom:10px}
+.book {background:#fffbef;border-color:#efdaa6;color:#503a18;gap:8px}
+.book p {white-space:pre-line;line-height:1.75rem;background:repeating-linear-gradient(transparent 0 calc(1.75rem - 1px),#e8ddc2 calc(1.75rem - 1px) 1.75rem)}
+.book h3,.files h3 {display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem}
+.files {background:white;gap:8px}
+.files a {display:flex;align-items:center;gap:10px;min-height:48px;padding:12px;border-radius:12px;color:#14604d;background:#ebf8f1;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+.files svg,.book svg {flex:none}
+.files a svg:last-child {margin-left:auto}
+@media(max-width:540px){
+.banner img {width:62px;height:90px}
+.banner {padding:10px 12px}
+.grid {grid-template-columns:46px repeat(3,1fr);font-size:.78rem}
+.grid svg {left:46px;width:calc(100% - 46px)}
+.lab .actions button {font-size:.88rem;padding:8px}
+.lab .grid button[aria-pressed=true]{width:46px;font-size:.75rem}
+}
+.zoom {margin:auto;width:min(96vw,1050px);max-width:96vw;padding:12px;border-radius:16px}
+.zoom::backdrop {background:#09261ede}
+.zoom div {margin-top:12px;overflow:auto;max-height:75dvh}
+.zoom svg {min-width:590px}

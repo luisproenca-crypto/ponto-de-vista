@@ -10,7 +10,7 @@ export function Figure({ pic, label }: { pic?: Picture; label: string }) {
   if (pdfAttachment(pic.url)) return (
     <figure className="my-3 rounded-xl bg-verde-suave p-4">
       <a className="font-bold text-verde-escuro underline" href={pic.url} target="_blank" rel="noreferrer">
-        Abrir PDF · {label} <span className="sr-only">(nova aba)</span>
+        Abrir PDF · {pic.name?.trim() || label} <span className="sr-only">(nova aba)</span>
       </a>
       {pic.caption && <figcaption>{pic.caption}</figcaption>}
     </figure>
@@ -51,6 +51,10 @@ export function EditPicture({ pic, label, change, lock }: {
     </label>}
     {pic && <>
       {!validAttachment(pic.url) && <p role="alert">Informe um link HTTPS válido ou remova o anexo.</p>}
+      {pdf && <label>Nome do PDF
+        <input maxLength={120} value={pic.name ?? ""} placeholder="Ex.: Mapa da Reserva"
+          onChange={e => change({...pic, name:e.target.value})}/>
+      </label>}
       {!pdf && <label>Descrição acessível (opcional, recomendada para mapas e gráficos)
         <input maxLength={600} value={pic.alt} onChange={e => change({ ...pic, alt: e.target.value })}/>
       </label>}

@@ -2,10 +2,11 @@
 import { useState } from "react";
 import { VideoLesson } from "@/components/aula/VideoLesson";
 import { LessonReview } from "./LessonReview";
-import { FileText } from "lucide-react";
+import s from "./field.module.css";
+import { FileText, NotebookPen, Paperclip, ExternalLink } from "lucide-react";
 import { Figure } from "./Media";
 import { FieldMap } from "./FieldMap";
-import { mapFor, type Item } from "./model";
+import { mapFor, pdfAttachment, type Item } from "./model";
 export function Reader({
   item,
   record = false,
@@ -23,8 +24,17 @@ export function Reader({
   } = item;
   if (kind === "aluno") return null;
   const map = mapFor(item);
-  const cut = map === "none" ? -1 : text.search(/^Caderno de campo\s*$/m);
+  const marker = kind === "aula" ? /^Caderno de campo[ \t]*\r?$/im.exec(text) : null;
+  const cut = marker?.index ?? (map === "1.1.1" ? text.search(/^Abra a ficha de campo/m) : -1);
+  const task = cut < 0 ? "" : text.slice(cut + (marker?.[0].length ?? 0)).trim();
   const media = item.body.media;
+  const intro = kind === "aula" && media?.intro && pdfAttachment(media.intro.url) ? media.intro : undefined;
+  const files = [];
+  if (intro) files.push({url:intro.url, name:intro.name?.trim() || "PDF da aula", caption:intro.caption});
+  if (l?.pdf && l.pdf !== intro?.url) files.push({
+    url:l.pdf, name:l.pdfName?.trim() || (l.pdf === "/aulas/escala.pdf" ? "Ficha de campo · Escala e distância" : "Material de apoio"),
+    caption:""
+  });
   return (
     <article className="space-y-4 break-words">
       {l && (
@@ -45,9 +55,21 @@ export function Reader({
       <p className="mx-auto max-w-[68ch] whitespace-pre-line leading-relaxed">
         {cut < 0 ? text : text.slice(0,cut).trimEnd()}
       </p>
-      <Figure pic={media?.intro} label="Material"/>
+      {!intro && <Figure pic={media?.intro} label="Material"/>}
+      {files.length > 0 && <section className={s.files}>
+        <h3><Paperclip size={20} aria-hidden/>Materiais da aula</h3>
+        {files.map(f => <div key={f.url}>
+          <a href={f.url} target="_blank" rel="noreferrer">
+            <FileText size={20} aria-hidden/>{f.name}<span className="sr-only"> (nova aba)</span><ExternalLink size={16} aria-hidden/>
+          </a>
+          {f.caption && <small>{f.caption}</small>}
+        </div>)}
+      </section>}
       {map !== "none" && <FieldMap key={item.id + map} code={map}/>}
-      {cut >= 0 && <p className="mx-auto max-w-[68ch] whitespace-pre-line leading-relaxed">{text.slice(cut)}</p>}
+      {task && <section className={s.book}>
+        <h3><NotebookPen size={22} aria-hidden/>Caderno de campo</h3>
+        <p>{task}</p>
+      </section>}
       {kind === "dino" && extra && (
         <a
           href={extra}
@@ -56,16 +78,6 @@ export function Reader({
           className="text-roxo underline"
         >
           Fonte científica
-        </a>
-      )}
-      {l?.pdf && (
-        <a
-          className="mx-auto flex max-w-[68ch] items-center gap-3 rounded-2xl bg-verde-suave p-4 font-bold text-verde-escuro underline"
-          href={l.pdf}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <FileText size={22} aria-hidden /> Abrir material de apoio
         </a>
       )}
       {kind === "aula" ? (

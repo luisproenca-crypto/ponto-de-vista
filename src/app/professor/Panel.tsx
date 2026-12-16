@@ -59,12 +59,13 @@ export default function Panel({
   const [archive, toggle] = useState(false);
   const student = kind === "aluno";
   const body = draft?.body;
-  const l = body?.lesson || defaults;
+  const l: Lesson = body?.lesson || defaults;
   function update(patch: Partial<Lesson>) {
     modify((d) => {
       if (patch.pdf !== undefined && d.body.map === undefined && l.pdf === "/aulas/escala.pdf")
         d.body.map = mapFor(d);
       d.body.lesson = { ...l, ...patch };
+      if (patch.pdf !== undefined && patch.pdf !== l.pdf) delete d.body.lesson.pdfName;
     });
   }
   const lesson = kind === "aula";
@@ -609,7 +610,7 @@ export default function Panel({
                         <summary>2. Conteúdo</summary>
                         {contentFields}
                         {fields(["minutes"])}
-                        <p className="mt-4 font-bold">Material de apoio separado do anexo da aula</p>
+                        <p className="mt-4 font-bold">Material de apoio</p>
                         {!demo && <Upload pdf lock={wait} attach={pdf => update({pdf})}/>}
                         {isMaterial(l.pdf,true) ? (
                           <div className={s.row}>
@@ -618,6 +619,11 @@ export default function Panel({
                             <small>Salve as alterações para manter o vínculo com a aula.</small>
                           </div>
                         ) : fields(["pdf"])}
+                        {l.pdf && <label>Nome do material de apoio
+                          <input maxLength={120} value={l.pdfName ?? ""}
+                            placeholder={l.pdf === "/aulas/escala.pdf" ? "Ficha de campo · Escala e distância" : "Material de apoio"}
+                            onChange={e => update({pdfName:e.target.value})}/>
+                        </label>}
                       </details>
                       <details>
                         <summary>
