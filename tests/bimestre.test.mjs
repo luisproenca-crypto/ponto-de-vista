@@ -69,6 +69,8 @@ mocks["./Upload"] = { Upload: () => null };
 mocks["./Media"] = load("app/professor/Media.tsx");
 mocks["./LessonReview"] = { LessonReview: () => null };
 mocks["@/components/aula/VideoLesson"] = { VideoLesson: () => null };
+mocks["@/lib/supabase/client"] = {createClient:()=>{throw Error("unexpected database call")}};
+mocks["./Notebook"] = load("app/professor/Notebook.tsx");
 const { Reader } = load("app/professor/Reader.tsx");
 
 test("mapas dos três modelos ficam antes da tarefa e podem ser desligados", () => {
@@ -179,4 +181,34 @@ test("a escala gráfica corresponde às quadrículas e aos dois trechos de subid
   assert.match(render(true), /M40 140H200/);
   assert.match(render(true), /M440 140H400/);
   assert.match(render(true), /M150 272v10h80v-10/);
+});
+
+test("caderno dos 18 modelos permite comparar depois do registro e não revela a solução ao abrir", () => {
+  for (const p of data.plan) {
+    const item = template(p);
+    const {task,solution} = model.fieldTask(item);
+    assert.ok(task.length > 10);
+    assert.ok(solution.startsWith(p.key) && solution.length > p.key.length);
+    for (const record of [false,true]) {
+      const html = renderToStaticMarkup(createElement(Reader,{item,record}));
+      assert.match(html,/Escrever ou consultar respostas/);
+      assert.match(html,record ? /Caderno privado/ : /sem gravação na conta/);
+      assert.ok(!html.includes(solution));
+    }
+    item.body.solution = "x".repeat(3001);
+    assert.ok(model.validate(item));
+  }
+});
+
+test("rascunho original, resolução editável e aulas sem tarefa", () => {
+  const item=template(data.plan[0]);
+  delete item.body.solution;
+  item.body.text="Introdução.\n\nAbra a ficha de campo e compare.";
+  assert.match(model.fieldTask(item).solution,/382 m/);
+  item.body.solution="";
+  assert.equal(model.fieldTask(item).solution,"");
+  item.body.text="Outro assunto.";
+  assert.equal(model.fieldTask(item).task,"");
+  item.body.text+="\r\nCaderno de campo\r\nAnote aqui.";
+  assert.equal(model.fieldTask(item).task,"Anote aqui.");
 });

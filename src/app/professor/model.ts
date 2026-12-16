@@ -21,6 +21,7 @@ export type Item = {
   state: "draft" | "live" | "archive";
   body: {
     lesson?: Lesson;
+    solution?: string;
     map?: MapCode;
     media?: Record<string, Picture>;
     text: string;
@@ -156,6 +157,8 @@ export function validate(d: Item) {
     )
       return "Complete enunciado, alternativas distintas e comentário de cada questão.";
   }
+  if (d.body.solution !== undefined && (d.kind !== "aula" || !str(d.body.solution,3000)))
+    return "Use até 3.000 caracteres na resolução comentada.";
   const { map, media } = d.body;
   if (map !== undefined && (typeof map !== "string" || d.kind !== "aula" || !Object.hasOwn(maps, map)))
     return "Escolha um mapa da lista.";
@@ -263,4 +266,18 @@ export async function checkFile(file: Blob, pdf: boolean) {
   };
   if (!valid[ext]) throw new Error("O conteúdo do arquivo não corresponde ao formato selecionado.");
   return ext;
+}
+
+export function fieldTask(item: Item) {
+  const text = item.body.text;
+  const marker = item.kind === "aula" ? /^Caderno de campo[ \t]*\r?$/im.exec(text) : null;
+  const cut = marker?.index ?? (mapFor(item) === "1.1.1" ? text.search(/^Abra a ficha de campo/m) : -1);
+  const task = cut < 0 ? "" : text.slice(cut + (marker?.[0].length ?? 0)).trim();
+  const legacy = item.body.lesson?.pdf === "/aulas/escala.pdf" && task.startsWith("Abra a ficha de campo");
+  return {
+    text: cut < 0 ? text : text.slice(0,cut).trimEnd(),
+    task,
+    solution: item.body.solution ?? (legacy ?
+      "O caminho pela ponte soma quatro lados para leste e dois para norte. Cada lado mede 250 m, então a caminhada é de 1.500 m. A diagonal mede cerca de 1.118 m. Ela atravessa o rio fora da ponte e subestima a caminhada em cerca de 382 m." : ""),
+  };
 }

@@ -6,7 +6,8 @@ import s from "./field.module.css";
 import { FileText, NotebookPen, Paperclip, ExternalLink } from "lucide-react";
 import { Figure } from "./Media";
 import { FieldMap } from "./FieldMap";
-import { mapFor, pdfAttachment, type Item } from "./model";
+import { Notebook } from "./Notebook";
+import { fieldTask, mapFor, pdfAttachment, type Item } from "./model";
 export function Reader({
   item,
   record = false,
@@ -20,13 +21,11 @@ export function Reader({
   const {
     kind,
     title,
-    body: { text, extra, questions },
+    body: { extra, questions },
   } = item;
   if (kind === "aluno") return null;
   const map = mapFor(item);
-  const marker = kind === "aula" ? /^Caderno de campo[ \t]*\r?$/im.exec(text) : null;
-  const cut = marker?.index ?? (map === "1.1.1" ? text.search(/^Abra a ficha de campo/m) : -1);
-  const task = cut < 0 ? "" : text.slice(cut + (marker?.[0].length ?? 0)).trim();
+  const { text, task, solution } = fieldTask(item);
   const media = item.body.media;
   const intro = kind === "aula" && media?.intro && pdfAttachment(media.intro.url) ? media.intro : undefined;
   const files = [];
@@ -53,7 +52,7 @@ export function Reader({
       {l?.goal && <p className="rounded-xl bg-creme p-4">{l.goal}</p>}
       {kind === "aula" && extra && <VideoLesson url={extra} title={title} />}
       <p className="mx-auto max-w-[68ch] whitespace-pre-line leading-relaxed">
-        {cut < 0 ? text : text.slice(0,cut).trimEnd()}
+        {text}
       </p>
       {!intro && <Figure pic={media?.intro} label="Material"/>}
       {files.length > 0 && <section className={s.files}>
@@ -69,6 +68,7 @@ export function Reader({
       {task && <section className={s.book}>
         <h3><NotebookPen size={22} aria-hidden/>Caderno de campo</h3>
         <p>{task}</p>
+        <Notebook key={item.id + task} lesson={item.id} task={task} solution={solution} record={record}/>
       </section>}
       {kind === "dino" && extra && (
         <a

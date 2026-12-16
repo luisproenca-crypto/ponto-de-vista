@@ -10,7 +10,7 @@ import {
   Footprints,
 } from "lucide-react";
 import {
-  defaults, maps, mapFor, removeQuestion,
+  defaults, maps, mapFor, removeQuestion, fieldTask,
   tracks,
   type Lesson,
   empty,
@@ -609,6 +609,23 @@ export default function Panel({
                       <details open>
                         <summary>2. Conteúdo</summary>
                         {contentFields}
+                        <details>
+                          <summary>Caderno de campo · resposta discursiva</summary>
+                          {fieldTask(draft).task ? <>
+                            <p className="whitespace-pre-line">{fieldTask(draft).task}</p>
+                            <label>Resolução comentada para o aluno (opcional)
+                              <textarea rows={5} maxLength={3000} value={fieldTask(draft).solution}
+                                onChange={e => modify(d => { d.body.solution = e.target.value; })}/>
+                            </label>
+                            <small>A comparação aparece após o registro da resposta. Revise a resolução se mudar a tarefa. As anotações são privadas e não valem XP.</small>
+                          </> : <>
+                            <p>Escreva a atividade no fim do conteúdo, abaixo de uma linha com o título “Caderno de campo”.</p>
+                            <button type="button" onClick={() => modify(d => {
+                              if (!/^Caderno de campo[ \t]*\r?$/im.test(d.body.text)) d.body.text += "\n\nCaderno de campo";
+                              d.body.text += "\nExplique sua conclusão e cite uma evidência da aula.";
+                            })}>Adicionar tarefa ao conteúdo</button>
+                          </>}
+                        </details>
                         {fields(["minutes"])}
                         <p className="mt-4 font-bold">Material de apoio</p>
                         {!demo && <Upload pdf lock={wait} attach={pdf => update({pdf})}/>}
