@@ -10,6 +10,12 @@ const columns = "id,task,answer,created_at,reflection";
 
 export function Notebook(props: Props) {
   const [open, setOpen] = useState(false);
+  useEffect(()=>{
+    if (props.record && window.location.hash==="#caderno") {
+      setOpen(true);
+      document.getElementById("caderno")?.scrollIntoView({block:"start"});
+    }
+  },[props.record]);
   if (!open) return <div className={s.notes}>
     <button type="button" onClick={()=>setOpen(true)}>Escrever ou consultar respostas</button>
     <small>{props.record ? "Caderno privado · sem XP" : "Prévia · sem gravação na conta"}</small>
@@ -55,8 +61,21 @@ function Editor({lesson, task, solution, record}: Props) {
           .order("created_at",{ascending:false}).order("id",{ascending:false}).range(0,10);
         if (error) throw error;
         if (!active) return;
+        // Keep long prompts out of request URLs when an older task returns.
+        let extra=data.length===11;
+        while (extra && !data.slice(0,-1).some(row=>row.task===task)) {
+          const start=data.length-1;
+          const result=await db.from("pggeo_notes").select(columns).eq("lesson_id",lesson)
+            .eq("owner_id",user.id).order("created_at",{ascending:false})
+            .order("id",{ascending:false}).range(start,start+10);
+          if (result.error) throw result.error;
+          if (!active) return;
+          data.splice(start,1,...result.data);
+          extra=result.data.length===11;
+        }
         identify(user.id);
-        entries(data.slice(0,10)); paginate(data.length>10);
+        if (extra) data.pop();
+        entries(data); paginate(extra);
         write(data.find(row=>row.task===task)?.answer ?? "");
       } catch {
         if (active) tell("Não foi possível abrir o caderno. Confira sua conexão e sua conta.");

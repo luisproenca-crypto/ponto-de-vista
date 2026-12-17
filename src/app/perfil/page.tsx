@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { Award, Check, Cloud, Download } from "lucide-react";
+import { Award, Check, Cloud, Download, NotebookPen } from "lucide-react";
 import { Animal, original } from "../reserva/Expedition";
 import { paleoAnimals, paleoMissions } from "../reserva/paleo";
 import { useExplorer } from "@/components/ExplorerProvider";
@@ -192,6 +192,12 @@ export default function Profile() {
             </details>
           )}
         </section>
+        <Link href={id ? "/perfil/caderno" : "/login?next=/perfil/caderno"} className="flex items-center gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-[#503a18]">
+          <NotebookPen aria-hidden className="shrink-0"/>
+          <span className="grow"><strong className="block text-lg">Meu Caderno de Campo</strong>
+          {id ? "Releia suas respostas, compare versões e retome a escrita." : "Entre na sua conta para consultar suas respostas."}</span>
+          <span aria-hidden className="text-xl">→</span>
+        </Link>
         <section className="pdv-card p-5">
           <h2 className="text-xl font-bold">
             Álbum de dinossauros · {dinos.filter((_, i) => unlocked(i)).length}

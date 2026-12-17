@@ -65,7 +65,7 @@ export function Reader({
         </div>)}
       </section>}
       {map !== "none" && <FieldMap key={item.id + map} code={map}/>}
-      {task && <section className={s.book}>
+      {task && <section id="caderno" className={s.book} style={{scrollMarginTop:"8rem"}}>
         <h3><NotebookPen size={22} aria-hidden/>Caderno de campo</h3>
         <p>{task}</p>
         <Notebook key={item.id + task} lesson={item.id} task={task} solution={solution} record={record}/>
