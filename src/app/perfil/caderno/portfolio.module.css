@@ -21,6 +21,11 @@
 .version em{font-style:normal;font-weight:700;color:#924510}
 .paper{display:none}
 @media print{
+  /* A altura da tela e a margem superior do título podem ultrapassar a folha. */
+  :global(body):has(.book),:global(main):has(.book){min-height:0!important;height:auto!important;margin:0!important;padding:0!important}
+  .book{margin:0;max-width:none;line-height:1.4}
+  .book h1{margin-top:0;font-size:18pt}
+  .book .card:last-child,.book .version:last-child,.book .version>:last-child{margin-bottom:0}
   :global(body):has(.book)>:not(main),:global(main):has(.book)>:not(.book),.book .screen{display:none!important}
   .book,.book .card,.version,.task{padding:0;border:none;background:white;color:#111;font-size:11pt}
   .paper{display:block}

@@ -290,3 +290,22 @@ test("Aplicação exige resultado e justificativa e permite corrigir a tentativa
     assert.ok(view().button["data-saved"]);
   }
 });
+
+test("Cartografia piloto reúne a aula original e os dois modelos e libera Domo aos 300 XP",()=>{
+  const rows=data.plan.slice(0,3).map((p,index)=>{
+    const item=template(p);
+    assert.equal(item.body.questions.length,5);
+    const lesson={...item.body.lesson};
+    if(index===0) lesson.unit="Cartografia";
+    return {id:p.code,lesson};
+  });
+  const results=rows.map(({id})=>({lesson:id,best:4,total:5}));
+  for(const index of [0,1,2]){
+    const partial=results.map((r,i)=>i===index?{...r,best:3}:r);
+    assert.equal(rewards.studyRewards(rows,partial).domo,false);
+    assert.equal(rewards.studyRewards(rows,partial).xp,200);
+  }
+  const full=rewards.studyRewards(rows,[...results,results[2]]);
+  assert.equal(full.xp,300);
+  assert.equal(full.domo,true);
+});
