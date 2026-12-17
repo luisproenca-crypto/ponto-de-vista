@@ -68,7 +68,7 @@ export function Reader({
       {task && <section id="caderno" className={s.book} style={{scrollMarginTop:"8rem"}}>
         <h3><NotebookPen size={22} aria-hidden/>Caderno de campo</h3>
         <p>{task}</p>
-        <Notebook key={item.id + task} lesson={item.id} task={task} solution={solution} record={record}/>
+        <Notebook map={map} key={item.id + task} lesson={item.id} task={task} solution={solution} record={record}/>
       </section>}
       {kind === "dino" && extra && (
         <a

@@ -71,6 +71,7 @@ mocks["./LessonReview"] = { LessonReview: () => null };
 mocks["@/components/aula/VideoLesson"] = { VideoLesson: () => null };
 mocks["@/lib/supabase/client"] = {createClient:()=>{throw Error("unexpected database call")}};
 mocks["./criteria"] = load("app/professor/criteria.ts");
+mocks["./Transfer"] = load("app/professor/Transfer.tsx");
 mocks["./Notebook"] = load("app/professor/Notebook.tsx");
 const { Reader } = load("app/professor/Reader.tsx");
 
@@ -235,7 +236,7 @@ test("Reescrever mantém uma comparação e chaves distintas para a reflexão", 
   };
   const {Notebook} = load("app/professor/Notebook.tsx");
   delete mocks.react;
-  const props = {record:false,lesson:"",task:"Compare",solution:"Comentário"};
+  const props = {map:"1.1.1",record:false,lesson:"",task:"Compare",solution:"Comentário"};
   Notebook(props).props.children[0].props.onClick();
   cursor = 0;
   const editor = Notebook(props);
@@ -248,10 +249,44 @@ test("Reescrever mantém uma comparação e chaves distintas para a reflexão", 
     children.find(c=>c.type==="label").props.children[1].props.onChange({target:{value}});
     await render().find(c=>c.type==="div").props.children[0].props.onClick();
     const keyed = render().filter(c=>c.key!=null);
-    assert.equal(new Set(keyed.map(c=>c.key)).size,2);
+    assert.equal(new Set(keyed.map(c=>c.key)).size,keyed.length);
+    assert.equal(keyed.filter(c=>c.type===mocks["./Transfer"].Transfer).length,value==="Primeira"?0:1);
+    assert.ok(render().every(c=>c.type!==mocks["./Transfer"].Transfer || c.props.disabled===false));
+    cursor=1;
+    assert.ok(!editor.type({...props,map:"none"}).props.children.some(c=>c?.type===mocks["./Transfer"].Transfer));
     const comparison = keyed.filter(c=>c.type==="details");
     assert.equal(comparison.length,1);
     assert.equal(comparison[0].props.open,true);
     assert.equal(comparison[0].props.children[2].props.children,value);
+  }
+});
+
+test("Aplicação exige resultado e justificativa e permite corrigir a tentativa sem acessar a conta",()=>{
+  for (const [map,a,b,expected] of [["1.1.1",1,0,"458 m"],["1.1.2",2,1,"sudeste"],["1.1.3",0,2,"8%"]]) {
+    const state=[];
+    let cursor=0;
+    mocks.react={useId:()=>"item",useState(initial){
+      const i=cursor++;
+      return [state[i]??initial,v=>{state[i]=v;}];
+    }};
+    const {Transfer}=load("app/professor/Transfer.tsx");
+    delete mocks.react;
+    function view(){
+      cursor=0;
+      const nodes=Transfer({map,disabled:false}).props.children.flat();
+      return {choices:nodes.filter(n=>n.type==="label").map(n=>n.props.children[0].props),
+        button:nodes.find(n=>n.type==="button").props,status:nodes.at(-1).props.children};
+    }
+    assert.ok(view().button.disabled);
+    view().choices[a].onChange();
+    assert.ok(view().button.disabled);
+    view().choices[3+(b+1)%3].onChange();
+    view().button.onClick();
+    assert.match(view().status,/Revise a justificativa/);
+    view().choices[3+b].onChange();
+    assert.equal(view().button.disabled,false);
+    view().button.onClick();
+    assert.ok(view().status.includes(expected));
+    assert.ok(view().button["data-saved"]);
   }
 });

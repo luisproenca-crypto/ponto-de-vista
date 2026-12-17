@@ -2,10 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { criteria } from "./criteria";
+import { Transfer } from "./Transfer";
+import type { MapCode } from "./model";
 import s from "./field.module.css";
 
 type Entry = {reflection?:number|null; id:string; task:string; answer:string; created_at:string};
-type Props = { lesson:string; task:string; solution:string; record:boolean };
+type Props = { map:MapCode; lesson:string; task:string; solution:string; record:boolean };
 const columns = "id,task,answer,created_at,reflection";
 
 export function Notebook(props: Props) {
@@ -23,7 +25,7 @@ export function Notebook(props: Props) {
   return <Editor {...props}/>;
 }
 
-function Editor({lesson, task, solution, record}: Props) {
+function Editor({map, lesson, task, solution, record}: Props) {
   const [owner, identify] = useState("");
   const [history, entries] = useState<Entry[]>([]);
   const [text, write] = useState("");
@@ -63,7 +65,7 @@ function Editor({lesson, task, solution, record}: Props) {
         if (!active) return;
         // Keep long prompts out of request URLs when an older task returns.
         let extra=data.length===11;
-        while (extra && !data.slice(0,-1).some(row=>row.task===task)) {
+        while (extra && data.slice(0,-1).filter(row=>row.task===task).length < (map==="none" ? 1 : 2)) {
           const start=data.length-1;
           const result=await db.from("pggeo_notes").select(columns).eq("lesson_id",lesson)
             .eq("owner_id",user.id).order("created_at",{ascending:false})
@@ -83,7 +85,7 @@ function Editor({lesson, task, solution, record}: Props) {
     }
     void start();
     return ()=>{ active=false; subscription.unsubscribe(); };
-  },[lesson,task,record,retry]);
+  },[lesson,task,record,retry,map]);
 
   useEffect(()=>{
     if (!dirty || !record) return;
@@ -157,6 +159,8 @@ function Editor({lesson, task, solution, record}: Props) {
       disabled={busy || text.trim()!==latest.answer}
       revise={()=>{input.current?.focus();input.current?.scrollIntoView({block:"center"});}}
       completed={reflection=>entries(old=>old.map(row=>row.id===latest.id?{...row,reflection}:row))}/>}
+    {map && map!=="none" && latest && history.some(row=>row.task===task && row.id!==latest.id) &&
+      <Transfer key={"transfer-"+map+latest.id} map={map} disabled={busy || text.trim()!==latest.answer}/>}
     {history.length>0 && <details>
       <summary>Histórico desta aula</summary>
       {history.map(row=><article key={row.id}>
