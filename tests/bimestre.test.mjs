@@ -309,3 +309,29 @@ test("Cartografia piloto reúne a aula original e os dois modelos e libera Domo 
   assert.equal(full.xp,300);
   assert.equal(full.domo,true);
 });
+
+test("Cartão de conquista respeita o selo, a pausa e as aulas disponíveis",()=>{
+  let moving=false;
+  const saved={...mocks};
+  try {
+    mocks["../reserva/LivingMap"]={useMotion:()=>({moving}),Discovery:()=>"animação"};
+    mocks["../professor/review.module.css"]={default:{}};
+    mocks["../reserva/living.module.css"]={default:{}};
+    mocks["next/link"]={default:"a"};
+    const {Achievement}=load("app/trilha/Achievement.tsx");
+    const unit={name:"Cartografia",count:3,total:3,xp:300,domo:true,won:true};
+    const render=patch=>renderToStaticMarkup(createElement(Achievement,{unit:{...unit,...patch}}));
+    assert.equal(render({won:false}),"");
+    assert.match(render({}),/3 de 3 aulas · 300 XP/);
+    assert.match(render({}),/paleogeografia#domo/);
+    assert.doesNotMatch(render({}),/animação/);
+    moving=true;
+    assert.match(render({}),/animação/);
+    const other=render({domo:false,next:{id:"aula",title:"Fósseis"}});
+    assert.doesNotMatch(other,/Domo|animação/);
+    assert.match(other,/trilha\/aula/);
+  } finally {
+    for(const key of Object.keys(mocks)) if(!(key in saved)) delete mocks[key];
+    Object.assign(mocks,saved);
+  }
+});

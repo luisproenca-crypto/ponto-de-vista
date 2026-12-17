@@ -150,11 +150,13 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
   const [spot, observe] = useState<number | null>(null);
   const album = animals.map((_,i)=>i).filter(visibleAnimal);
   const opened = useRef(false);
+  const [arrival,arrive] = useState(0);
   const domoAvailable = paleo && visibleAnimal(1);
   useEffect(() => {
     if (!ready || !domoAvailable || opened.current || location.hash !== "#domo") return;
     opened.current = true;
     const frame = requestAnimationFrame(() => {
+      arrive(1);
       setAnimal(1);
       entry.current?.showModal();
     });
@@ -474,7 +476,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
         </dialog>
         <dialog
           ref={entry}
-          onClose={() => setCelebrate(false)}
+          onClose={() => {setCelebrate(false);arrive(0);}}
           aria-labelledby="animal-title"
           className={dialogClass}
         >
@@ -484,15 +486,28 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
           </div>
           {celebrate && <p role="status" className="mt-3 text-center font-bold text-verde-escuro">Missão concluída · +30 XP</p>}
           <div className={styles.habitat} data-valley={paleo}>
-          <div className="relative mx-auto w-40">
-            {celebrate && moving && <Discovery />}
+          <div key={animal+"-"+arrival} className={"relative mx-auto w-40 " + (moving && (celebrate || (arrival>0 && animal===1)) ? styles.enter : "")}>
+            {(celebrate || (arrival>0 && animal===1)) && moving && <Discovery />}
             <Animal paleo={paleo} id={animal} />
           </div>
           </div>
           <h2 aria-live="polite" id="animal-title" className="my-3 text-center text-2xl font-bold">
             {animalData.name} · {animalData.species}
           </h2>
-          <p>{animalData.info}</p>
+          {paleo && animal===1 ? <>
+            <p className="mb-3 text-center text-sm font-bold text-verde-escuro">
+              {study.domo ? "Selo de estudo · Domo" : "Missão · Escavação"}
+              {moving && <button type="button" className="block mx-auto min-h-11 font-bold text-roxo underline" onClick={()=>arrive(n=>n+1)}>Rever chegada</button>}
+            </p>
+            <dl className="mb-3 grid grid-cols-1 gap-2 rounded-xl bg-creme p-4 text-sm sm:grid-cols-2">
+              <div><dt className="font-bold">Gênero</dt><dd><i>Pachycephalosaurus</i></dd></div>
+              <div><dt className="font-bold">Período</dt><dd>Cretáceo Superior</dd></div>
+              <div><dt className="font-bold">Fósseis encontrados em</dt><dd>América do Norte</dd></div>
+              <div><dt className="font-bold">Locomoção</dt><dd>Bípede</dd></div>
+            </dl>
+            <p><b>Evidência fóssil.</b> O crânio tem uma cúpula óssea espessa, cercada por saliências.</p>
+            <p className="my-2"><b>Hipótese.</b> A cúpula pode ter sido usada em disputas. O formato do osso, sozinho, não revela o comportamento do animal.</p>
+          </> : <p>{animalData.info}</p>}
           {"source" in animalData && typeof animalData.source === "string" && (
             <a
               href={animalData.source}

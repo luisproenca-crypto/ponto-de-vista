@@ -26,7 +26,7 @@ async function handle(req: Request) {
     const [rows, results] = await Promise.all([
       db
         .from("pggeo_items")
-        .select("id,lesson:body->lesson")
+        .select("id,title,lesson:body->lesson")
         .eq("kind", "aula")
         .eq("state", "live"),
       db.rpc("pggeo_results"),

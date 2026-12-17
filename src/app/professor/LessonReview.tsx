@@ -1,4 +1,6 @@
 "use client";
+import { unitKey } from "@/lib/rewards";
+import { Achievement } from "../trilha/Achievement";
 import { Figure } from "./Media";
 import Image from "next/image";
 import Link from "next/link";
@@ -46,8 +48,8 @@ export function LessonReview({
           ? "explorador"
           : "lupa"
         : "trilha";
-  const found = study.domo || profile.wins[3] !== undefined;
-  const showDomo = lesson?.reward === "Domo" && (record ? found : true);
+  const unit = record && lesson ? study.units?.find(u=>u.key===unitKey(lesson)) : undefined;
+  const passed = record && study.completed.includes(item.id);
   function focus(el: typeof top.current) {
     requestAnimationFrame(() => {
       el?.focus({ preventScroll: true });
@@ -220,21 +222,16 @@ export function LessonReview({
         </>
       ) : (
         <>
-          {score >= target && showDomo && (
+          {score >= target && passed && unit?.won && <Achievement unit={unit} />}
+          {score >= target && !record && lesson?.reward==="Domo" && (
             <div className={s.arrival}>
               <div>
                 <small>
-                  {record ? "Vale dos Fósseis" : "Prévia da conquista"}
+                  Prévia da conquista
                 </small>
                 <b>Domo</b>
                 <span>Paquicefalossauro</span>
-                {record ? (
-                  <Link href="/reserva/paleogeografia#domo">
-                    Abrir ficha de campo →
-                  </Link>
-                ) : (
-                  <p>O aluno pode encontrar Domo ao concluir o núcleo.</p>
-                )}
+                <p>O aluno pode encontrar Domo ao concluir o núcleo.</p>
               </div>
               <div className={s.domo} aria-hidden>
                 {moving && <Discovery />}
@@ -270,6 +267,13 @@ export function LessonReview({
                   {study.completed.includes(item.id) && lesson && (
                     <p>
                       <b>{lesson.xp} XP desta aula</b> · {xp} XP no total
+                    </p>
+                  )}
+                  {passed && unit && !unit.won && (
+                    <p>{unit.count} de {unit.total} aulas concluídas.{" "}
+                      {unit.next ? <Link className="font-bold underline" href={"/trilha/"+unit.next.id}>
+                        Continuar · {unit.next.title} →
+                      </Link> : "Aguarde a próxima aula."}
                     </p>
                   )}
                   {lesson?.reward === "Domo" &&

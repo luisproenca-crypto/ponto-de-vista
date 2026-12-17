@@ -1,4 +1,5 @@
 "use client";
+import { Achievement } from "./Achievement";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -89,6 +90,15 @@ export function Dashboard({
     const progress = unitProgress(
       planned.map((i) => i.lesson!),
       planned.filter(passed).length,
+    );
+    const award = study.units?.find(u=>u.key===tracks[track]+" · "+group && u.won);
+    if (award) return (
+      <details className="mb-3 rounded-xl bg-[#e6f7ee] px-4 text-verde-escuro">
+        <summary className="cursor-pointer py-3 font-bold">
+          ✓ Núcleo concluído · {award.xp} XP · Ver conquista
+        </summary>
+        <Achievement unit={award} />
+      </details>
     );
     return progress.missing > 0 ? (
       <p className="mb-3 text-sm">

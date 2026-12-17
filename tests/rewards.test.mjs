@@ -55,3 +55,27 @@ test("título da trilha e nome do rascunho compartilham o mesmo núcleo", () => 
   assert.equal(evaluate(items, [results[0], results[2]]).domo, false);
   assert.equal(evaluate(items).domo, true);
 });
+
+test("Selo por núcleo, sem XP repetido e sem sugerir aulas restritas por data ou série",()=>{
+  const lesson=rows[0].lesson;
+  const items=[...rows,rows[0],
+    {id:"futura",lesson:{...lesson,unit:"Terra e tempo geológico",release:101}},
+    {id:"outra",lesson:{...lesson,track:"2ª série",unit:"População e indicadores"}},
+    {id:"terra",title:"Tempo geológico",lesson:{...lesson,unit:"Terra e tempo geológico",reward:""}}];
+  const study=evaluate(items,[...results,...results]);
+  assert.equal(study.xp,300);
+  assert.equal(study.units[0].domo,true);
+  assert.equal(study.units[0].count,3);
+  assert.deepEqual(study.units[0].next,{id:"terra",title:"Tempo geológico"});
+  assert.equal(study.units[1].won,false);
+  assert.equal(study.units[1].domo,false);
+  assert.equal(evaluate(rows).units[0].next,undefined);
+});
+
+test("A próxima aula respeita a ordem e o melhor resultado, mesmo com entradas fora de ordem",()=>{
+  const [unit]=evaluate([...rows].reverse(),[results[0],results[2]]).units;
+  assert.equal(unit.next.id,"2");
+  assert.equal(unit.won,false);
+  assert.equal(unit.xp,200);
+  assert.equal(unit.total,3);
+});

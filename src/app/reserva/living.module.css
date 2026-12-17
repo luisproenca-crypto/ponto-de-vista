@@ -92,3 +92,12 @@
  }
 }
 @keyframes sunlight { to { background-position:100% 0 } }
+@media (prefers-reduced-motion:no-preference) {
+  .enter { animation: land 780ms ease-out both; transform-origin: 50% 94%; }
+}
+@keyframes land {
+  0% { opacity:0; transform:translate(-38%,8%) scale(.72) }
+  58% { opacity:1; transform:translate(-6%,-6%) scale(.98) }
+  78% { transform:translate(0,0) scale(1.03,.96) }
+  100% { opacity:1; transform:none }
+}

@@ -1,6 +1,10 @@
 import type { Lesson } from "@/app/professor/model";
-export type Study = { xp: number; domo: boolean; completed: string[] };
-export const initialStudy: Study = { xp: 0, domo: false, completed: [] };
+export type Milestone = {
+  key: string; name: string; count: number; total: number; xp: number;
+  won: boolean; domo: boolean; next?: { id: string; title: string };
+};
+export type Study = { units: Milestone[]; xp: number; domo: boolean; completed: string[] };
+export const initialStudy: Study = { units: [], xp: 0, domo: false, completed: [] };
 // The syllabus is independent of the subset of lessons visible to the student.
 const firstTerm = [
   {
@@ -69,7 +73,7 @@ export function unitProgress(lessons: Lesson[], passedCount: number) {
 }
 
 export function studyRewards(
-  rows: { id: string; lesson: Lesson | null }[],
+  rows: { id: string; title?: string; lesson: Lesson | null }[],
   results: { lesson: string; best: number; total: number }[],
   now = Date.now(),
 ): Study {
@@ -78,30 +82,41 @@ export function studyRewards(
       .filter((r) => r.total > 0 && r.best * 5 >= r.total * 4)
       .map((r) => r.lesson),
   );
-  const groups = new Map<string, { lessons: Lesson[]; passed: number }>();
-  let xp = 0;
+  type Row = {id:string; title?:string; lesson:Lesson};
+  const groups = new Map<string, Row[]>();
+  const seen = new Set<string>();
   const completed = new Set<string>();
-  for (const { id, lesson: l } of rows) {
-    if (!l || l.release > now) continue;
-    if (passed.has(id) && !completed.has(id)) {
-      xp += l.xp;
+  let xp = 0;
+  for (const { id, title, lesson } of rows) {
+    if (!lesson || lesson.release > now || seen.has(id)) continue;
+    seen.add(id);
+    if (passed.has(id)) {
+      xp += lesson.xp;
       completed.add(id);
     }
-    if (!l.unit.trim()) continue;
-    const key = unitKey(l);
-    const g = groups.get(key) || { lessons: [], passed: 0 };
-    g.lessons.push(l);
-    if (passed.has(id)) g.passed++;
-    groups.set(key, g);
+    if (!lesson.unit.trim()) continue;
+    const key = unitKey(lesson);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key)!.push({id,title,lesson});
   }
-  return {
-    xp,
-    completed: [...completed],
-    domo: [...groups.values()].some((g) => {
-      const progress = unitProgress(g.lessons, g.passed);
-      return progress.won && progress.domo;
-    }),
-  };
+  const ordered = [...groups.values()].sort((a,b) =>
+    unitRank(a[0].lesson)-unitRank(b[0].lesson) ||
+    unitKey(a[0].lesson).localeCompare(unitKey(b[0].lesson),"pt-BR"));
+  for (const group of ordered) group.sort((a,b)=>a.lesson.order-b.lesson.order);
+  const units = ordered.map((group,index) => {
+    const first = group[0].lesson;
+    const done = group.filter(row=>completed.has(row.id));
+    const progress = unitProgress(group.map(row=>row.lesson),done.length);
+    const next = group.find(row=>!completed.has(row.id)) ??
+      ordered.slice(index+1).flat().find(row=>row.lesson.track===first.track && !completed.has(row.id));
+    return {
+      key:unitKey(first), name:unitName(first), count:done.length, total:progress.total,
+      xp:done.reduce((sum,row)=>sum+row.lesson.xp,0),
+      won:progress.won, domo:progress.won && progress.domo,
+      next:next && {id:next.id,title:next.title || unitName(next.lesson)},
+    };
+  });
+  return {xp,completed:[...completed],units,domo:units.some(unit=>unit.domo)};
 }
 export function levelFor(xp: number) {
   const limits = [0, 60, 150, 240];
