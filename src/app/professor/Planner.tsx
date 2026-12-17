@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { defaults, empty, tracks, type Item } from "./model";
-import { unitName } from "@/lib/rewards";
+import { maps, defaults, empty, tracks, type Item } from "./model";
+import { companionFor, unitName } from "@/lib/rewards";
 import type syllabus from "./bimestre.json";
 
 export type Syllabus = typeof syllabus;
@@ -33,13 +33,13 @@ export function template(p: Entry) {
   item.title = p.title;
   item.body.text = p.text;
   item.body.solution = [p.key, guidance[p.code]].filter(Boolean).join("\n\n");
-  if (p.code === "1.1.1" || p.code === "1.1.2" || p.code === "1.1.3") item.body.map = p.code;
+  if (Object.hasOwn(maps,p.code)) item.body.map = p.code as keyof typeof maps;
   item.body.questions = structuredClone(p.questions);
   item.body.lesson = {
     ...defaults, track: p.track, unit: p.unit, order: p.order,
     bncc: p.bncc, goal: p.goal, minutes: 22,
     pdf: p.code === "1.1.1" ? "/aulas/escala.pdf" : "",
-    reward: p.guide === "Domo" ? "Domo" : "",
+    reward: p.guide === "Suri" && !p.code.startsWith("1.2.") ? "" : companionFor(p.guide)?.name ?? "",
   };
   return item;
 }
@@ -80,7 +80,7 @@ export function Planner({ data, rows, open }: {
               <summary className="cursor-pointer text-roxo">Orientação para o professor</summary>
               <p>{slot.key}</p>
               {!reuse && p.finalTask && <p>Fechamento · {p.finalTask}</p>}
-              <p>Guia previsto · {slot.guide}. O selo automático está disponível apenas para Domo.</p>
+              <p>Guia previsto · {slot.guide}. O selo automático está disponível para Domo e Suri.</p>
             </details>
             {active.length > 1 && <p>Há mais de uma aula nesta posição. Confira os registros antes de publicar.</p>}
             {active.map(item => (

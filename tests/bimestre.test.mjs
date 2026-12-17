@@ -75,8 +75,8 @@ mocks["./Transfer"] = load("app/professor/Transfer.tsx");
 mocks["./Notebook"] = load("app/professor/Notebook.tsx");
 const { Reader } = load("app/professor/Reader.tsx");
 
-test("mapas dos três modelos ficam antes da tarefa e podem ser desligados", () => {
-  for (const entry of data.plan.slice(0,3)) {
+test("atividades dos seis modelos ficam antes da tarefa e podem ser desligados", () => {
+  for (const entry of data.plan.slice(0,6)) {
     const item = template(entry);
     assert.equal(model.mapFor(item), entry.code);
     const html = renderToStaticMarkup(createElement(Reader, {item}));
@@ -262,7 +262,7 @@ test("Reescrever mantém uma comparação e chaves distintas para a reflexão", 
 });
 
 test("Aplicação exige resultado e justificativa e permite corrigir a tentativa sem acessar a conta",()=>{
-  for (const [map,a,b,expected] of [["1.1.1",1,0,"458 m"],["1.1.2",2,1,"sudeste"],["1.1.3",0,2,"8%"]]) {
+  for (const [map,a,b,expected] of [["1.1.1",1,0,"458 m"],["1.1.2",2,1,"sudeste"],["1.1.3",0,2,"8%"],["1.2.1",2,1,"82 milhões"],["1.2.2",0,2,"220 milhões"],["1.2.3",1,0,"8%"]]) {
     const state=[];
     let cursor=0;
     mocks.react={useId:()=>"item",useState(initial){
@@ -324,6 +324,7 @@ test("Cartão de conquista respeita o selo, a pausa e as aulas disponíveis",()=
     assert.equal(render({won:false}),"");
     assert.match(render({}),/3 de 3 aulas · 300 XP/);
     assert.match(render({}),/paleogeografia#domo/);
+    assert.match(render({domo:false,reward:"Suri"}),/paleogeografia#suri/);
     assert.doesNotMatch(render({}),/animação/);
     moving=true;
     assert.match(render({}),/animação/);
@@ -334,4 +335,21 @@ test("Cartão de conquista respeita o selo, a pausa e as aulas disponíveis",()=
     for(const key of Object.keys(mocks)) if(!(key in saved)) delete mocks[key];
     Object.assign(mocks,saved);
   }
+});
+
+test("Suri exige as três aulas de Terra e não duplica XP nem substitui Domo",()=>{
+  const rows=data.plan.slice(0,6).map(p=>({id:p.code,title:p.title,lesson:template(p).body.lesson}));
+  const results=rows.map(r=>({lesson:r.id,best:4,total:5}));
+  const cart=rewards.studyRewards(rows,results.slice(0,3));
+  assert.equal(cart.units[0].next.id,"1.2.1");
+  for (const r of results.slice(3)) {
+    const partial=rewards.studyRewards(rows,results.map(x=>x===r?{...x,best:3}:x));
+    assert.ok(rewards.hasSeal(partial,1));
+    assert.ok(!rewards.hasSeal(partial,2));
+    assert.ok(!rewards.hasSeal(rewards.studyRewards(rows.filter(row=>row.id!==r.lesson),results),2));
+  }
+  const full=rewards.studyRewards([...rows,...rows],[...results,...results]);
+  assert.equal(full.xp,600);
+  assert.deepEqual(full.units.map(u=>u.reward),["Domo","Suri"]);
+  assert.ok(rewards.hasSeal(full,2));
 });

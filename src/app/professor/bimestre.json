@@ -208,7 +208,7 @@
       "bncc": "EM13CHS103",
       "guide": "Suri",
       "goal": "Ordenar eventos geológicos e distinguir idade relativa de numérica.",
-      "text": "Em uma sequência sedimentar sem inversão, A está na base, B no meio e C no topo. Há cinzas vulcânicas datadas de 110 milhões de anos logo abaixo de B e de 100 milhões logo acima. Uma pegada em B registra a atividade de um ser vivo. Considere que as cinzas se depositaram durante as erupções.\n\nCaderno de campo\nDesenhe a coluna, delimite a idade da pegada e explique o que ela revela sobre o animal.",
+      "text": "A idade relativa indica o que aconteceu antes ou depois. A idade numérica expressa o tempo em anos. Em uma sequência sedimentar sem inversão, A está na base, B no meio e C no topo. Há cinzas vulcânicas datadas de 110 milhões de anos logo abaixo de B e de 100 milhões logo acima. Uma pegada em B registra a atividade de um ser vivo. Considere que as cinzas se depositaram durante as erupções. Uma pegada preservada é um icnofóssil, registro de atividade de um organismo.\n\nCaderno de campo\nDesenhe a coluna, delimite a idade da pegada e explique o que ela revela sobre o animal.",
       "key": "Entre 100 e 110 milhões de anos. A marca documenta passagem, mas não identifica sozinha a espécie.",
       "questions": [
         {
@@ -274,7 +274,7 @@
       "bncc": "EM13CHS103",
       "guide": "Suri",
       "goal": "Usar evidências independentes para avaliar a deriva continental.",
-      "text": "Fósseis de Mesosaurus aparecem em rochas de idades semelhantes na América do Sul e na África. Ao aproximar as margens continentais, formações rochosas também se alinham. O movimento das placas oferece uma explicação comum. O contorno atual da costa varia com o nível do mar.\n\nCaderno de campo\nEsboce dois mapas, um atual e outro com as margens aproximadas. Defenda uma hipótese com duas evidências.",
+      "text": "Fósseis de Mesosaurus aparecem em rochas de idades semelhantes na América do Sul e na África. Ao aproximar as margens continentais, formações rochosas também se alinham. As placas litosféricas transportam os continentes. Na dorsal mesoatlântica, forma-se crosta oceânica e o fundo do Atlântico Sul se expande. Ao reconstruir as posições antigas, compare a idade e a composição das rochas dos dois lados. O contorno atual da costa varia com o nível do mar.\n\nCaderno de campo\nEsboce dois mapas, um atual e outro com as margens aproximadas. Defenda uma hipótese com duas evidências.",
       "key": "A continuidade de rochas e fósseis favorece uma ligação passada. Só o encaixe das praias seria insuficiente.",
       "questions": [
         {
@@ -290,9 +290,9 @@
         {
           "prompt": "O que reforça a hipótese de conexão?",
           "options": [
-            "Fronteiras políticas iguais",
+            "Semelhança da cor das praias",
             "Continuidade das rochas",
-            "Mesmo idioma atual"
+            "Mesma altitude atual"
           ],
           "correct": 1,
           "feedback": "A geologia fornece outra linha de evidência."
@@ -320,9 +320,9 @@
         {
           "prompt": "Que dado permite comparar as formações?",
           "options": [
-            "Número de turistas",
+            "Distância atual entre as praias",
             "Idade e composição",
-            "Hora local"
+            "Latitude atual"
           ],
           "correct": 1,
           "feedback": "Idades e composição permitem testar uma correlação geológica."
@@ -340,7 +340,7 @@
       "bncc": "EM13CHS103",
       "guide": "Suri",
       "goal": "Explicar por que um mesmo sismo produz danos desiguais.",
-      "text": "Dois bairros fictícios registraram tremor de intensidade semelhante. No bairro Alto, 15 de 300 edifícios foram danificados. No bairro Baixo, foram 20 de 100. A magnitude descreve o evento. Os efeitos locais também dependem do terreno e das construções.\n\nCaderno de campo\nCalcule as taxas, proponha uma hipótese para o contraste e identifique um dado para testá-la.",
+      "text": "Durante um mesmo terremoto, instrumentos em dois bairros fictícios registraram acelerações do solo semelhantes. No bairro Alto, 15 de 300 edifícios foram danificados. No bairro Baixo, foram 20 de 100. A magnitude mede o tamanho do terremoto. A intensidade descreve os efeitos observados em cada local. Para comparar grupos de tamanhos diferentes, calcule quantos prédios sofreram danos a cada 100. Os efeitos locais também dependem do terreno e das construções.\n\nCaderno de campo\nCalcule as taxas, proponha uma hipótese para o contraste e identifique um dado para testá-la.",
       "key": "5% e 20%. Compare padrões construtivos ou solos antes de atribuir causalidade.",
       "questions": [
         {
@@ -387,8 +387,8 @@
           "prompt": "Como testar a hipótese de vulnerabilidade construtiva?",
           "options": [
             "Comparar construções e danos",
-            "Contar ruas apenas",
-            "Usar a latitude isolada"
+            "Comparar só o total de prédios",
+            "Comparar apenas a distância ao epicentro"
           ],
           "correct": 0,
           "feedback": "Cruze o padrão construtivo com os danos em condições semelhantes."

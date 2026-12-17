@@ -1,4 +1,5 @@
 "use client";
+import { hasSeal } from "@/lib/rewards";
 import { useState } from "react";
 import Link from "next/link";
 import { Award, Check, Cloud, Download, NotebookPen } from "lucide-react";
@@ -44,7 +45,7 @@ export default function Profile() {
   const { level, next } = levelFor(xp);
   const floor = [0,60,150,240][level-1];
   const unlocked = (i: number) =>
-    i === 0 || (i === 4 && study.domo) || profile.wins[i - 1] !== undefined;
+    i === 0 || (i > 3 && hasSeal(study,i-3)) || profile.wins[i - 1] !== undefined;
   const avatar = unlocked(profile.avatar) ? profile.avatar : 0;
   const selected = unlocked(chosen) ? chosen : 0;
   const person = dinos[selected];

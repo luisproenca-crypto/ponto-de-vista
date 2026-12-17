@@ -74,8 +74,79 @@ function Comparison({ slope }: { slope: boolean }) {
   </>;
 }
 
+function Layers() {
+  const beds = [
+    ["C · Topo", "C recobre a cinza de 100 milhões de anos. É a camada sedimentar mais recente da coluna.", "#f7dda6"],
+    ["Cinza superior", "A erupção ocorreu há 100 milhões de anos. A pegada já existia quando as cinzas caíram.", "#d6dde3"],
+    ["B · Pegada", "A marca registra atividade de um organismo. Procure as duas cinzas para descobrir os limites da idade da pegada.", "#f3b888"],
+    ["Cinza inferior", "A erupção ocorreu há 110 milhões de anos. A pegada só se formou depois desse depósito.", "#d6dde3"],
+    ["A · Base", "A já existia quando a primeira cinza caiu. É a mais antiga das três camadas sedimentares.", "#dbad79"],
+  ];
+  const [bed, select] = useState(-1);
+  return <>
+    <b>Toque nas camadas. Quais depósitos permitem estimar a idade da pegada?</b>
+    <div className="grid overflow-hidden rounded-xl border border-amber-900">
+      {beds.map(([name,,color],i)=><button type="button" key={name} aria-pressed={i===bed}
+        onClick={()=>select(i)} className="min-h-12 border-b border-amber-900/30 font-bold focus-visible:z-10"
+        style={{background:i===bed?"#5432a2":color,color:i===bed?"white":"#382419"}}>
+        {i===bed?"✓ ":""}{name}
+      </button>)}
+    </div>
+    <p role="status">{beds[bed]?.[1] ?? "Comece pela base e leia a sequência de baixo para cima."}</p>
+  </>;
+}
+
+function Drift() {
+  const [joined,join] = useState(false);
+  const [rocks,show] = useState(false);
+  const gap = joined ? 0 : 48;
+  return <>
+    <b>Que pistas se alinham quando aproximamos as margens?</b>
+    <svg viewBox="0 0 400 208" role="img" aria-label={"Margens esquemáticas "+(joined?"unidas":"separadas")+" com "+(rocks?"faixas de rochas correlatas":"ocorrências de Mesosaurus")+" nos dois lados."} className="w-full rounded-xl bg-cyan-100">
+      <g transform={`translate(${-gap} 0)`}>
+        <path fill="#90cca4" stroke="#136451" d="M65 24H185L212 76 192 116 208 148 177 193H118L137 113 65 85Z"/>
+        <text x="128" y="49" textAnchor="middle" fontSize="15">América</text><text x="128" y="66" textAnchor="middle" fontSize="15">do Sul</text>
+        {rocks?<path d="M133 133L192 116" stroke="#94471c" strokeWidth="12"/>:<g fill="#5623b1"><circle cx="157" cy="96" r="6"/><circle cx="184" cy="92" r="6"/></g>}
+      </g>
+      <g transform={`translate(${gap} 0)`}>
+        <path fill="#f1d78a" stroke="#805623" d="M185 24H314L339 83 280 114 244 193H177L208 148 192 116 212 76Z"/>
+        <text x="261" y="57" textAnchor="middle" fontSize="16">África</text>
+        {rocks?<path d="M192 116L281 90" stroke="#94471c" strokeWidth="12"/>:<g fill="#5623b1"><circle cx="225" cy="86" r="6"/><circle cx="254" cy="82" r="6"/></g>}
+      </g>
+    </svg>
+    <small>Esquema sem escala ou posições reais. {rocks?"Faixas marrons · rochas de idade e composição compatíveis.":"Pontos roxos · fósseis de Mesosaurus."}</small>
+    <div className={s.actions}>
+      <button type="button" onClick={()=>join(!joined)}>{joined?"Separar margens":"Aproximar margens"}</button>
+      <button type="button" onClick={()=>show(!rocks)}>{rocks?"Mostrar fósseis":"Mostrar rochas"}</button>
+    </div>
+    <p role="status">{joined ? rocks ? "As faixas formam uma sequência contínua. Compare essa pista geológica com a distribuição dos fósseis." : "As ocorrências ficam próximas. Investigue se as rochas também sustentam a hipótese de conexão." : "O Atlântico Sul separa hoje as duas margens. Teste uma configuração anterior à abertura do oceano."}</p>
+  </>;
+}
+
+function Damage() {
+  const [percent,set] = useState(false);
+  return <>
+    <b>Como o total de edifícios muda a leitura dos danos?</b>
+    <div className={s.actions}>{["Edifícios danificados","Porcentagem"].map((label,i)=>
+      <button key={label} type="button" aria-pressed={percent===Boolean(i)} onClick={()=>set(Boolean(i))}>{label}</button>)}</div>
+    <div className="grid gap-3 rounded-xl bg-white p-4">
+      {([["Alto",15,300],["Baixo",20,100]] as const).map(([name,n,total])=>{
+        const value=percent ? n*100/total : n;
+        return <div key={name}><b>{name} · {n} de {total}{percent?" · "+value+"%":""}</b>
+          <div aria-hidden className="my-1 rounded-full bg-slate-100"><div className="h-5 rounded-full" style={{width:value*4+"%",background:name==="Alto"?"#07594b":"#5623b1"}}/></div>
+        </div>;
+      })}
+      <small>Escala das barras · 0 a {percent?"25%":"25 edifícios"}</small>
+    </div>
+    <p role="status">{percent?"A proporção no Baixo é quatro vezes a do Alto. Que dados sobre o solo ou as construções ajudariam a explicar isso?":"O Baixo teve cinco edifícios danificados a mais. Compare os bairros a cada 100 edifícios."}</p>
+  </>;
+}
+
 export function FieldMap({ code }: { code: Exclude<MapCode,"none"> }) {
   const hints = {
+    "1.2.1":"Quanto maior o número de milhões de anos atrás, mais antigo é o evento.",
+    "1.2.2":"Uma costa pode mudar com o nível do mar. Busque evidências independentes do formato das margens.",
+    "1.2.3":"Divida o número de edifícios danificados pelo total do próprio bairro e multiplique por 100.",
     "1.1.1":"A barra de 500 m cobre dois quadrados. Conte quantos lados você percorre antes e depois da ponte.",
     "1.1.2":"Cruze a linha da latitude com a coluna da longitude. Aqui os graus aumentam para sul e para oeste.",
     "1.1.3":"As curvas têm intervalo de 20 m. Compare o espaço horizontal necessário para subir os mesmos 40 m.",
@@ -86,7 +157,8 @@ export function FieldMap({ code }: { code: Exclude<MapCode,"none"> }) {
       <Image src="/assets/paco/paco-trilha.png" alt="" width={88} height={92}/>
     </div>
     <div className={s.body}>
-      {code === "1.1.2" ? <Coordinates/> : <Comparison slope={code === "1.1.3"}/>}
+      {code === "1.2.1" ? <Layers/> : code === "1.2.2" ? <Drift/> : code === "1.2.3" ? <Damage/> :
+       code === "1.1.2" ? <Coordinates/> : <Comparison slope={code === "1.1.3"}/>}
       <details className={s.hint}><summary>Dica do Paco</summary><p>{hints[code]}</p></details>
     </div>
   </section>;

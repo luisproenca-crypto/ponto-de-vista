@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import type { Milestone } from "@/lib/rewards";
+import { companionFor, type Milestone } from "@/lib/rewards";
 import { Discovery, useMotion } from "../reserva/LivingMap";
 import s from "../professor/review.module.css";
 import living from "../reserva/living.module.css";
@@ -8,18 +8,19 @@ import living from "../reserva/living.module.css";
 export function Achievement({unit}:{unit:Milestone}) {
   const {moving}=useMotion();
   if (!unit.won) return null;
+  const friend = companionFor(unit.reward ?? (unit.domo ? "Domo" : ""));
   return <section aria-label="Conquista do núcleo" className={moving ? living.live : undefined}>
-    <div className={s.arrival} style={unit.domo ? undefined : {background:"#103e37"}}>
-      <div style={unit.domo ? undefined : {maxWidth:"100%"}}>
+    <div className={s.arrival} style={friend ? undefined : {background:"#103e37"}}>
+      <div style={friend ? undefined : {maxWidth:"100%"}}>
         <small>✓ Núcleo concluído</small>
         <b>{unit.name}</b>
         <span>{unit.count} de {unit.total} aulas · {unit.xp} XP de estudo</span>
-        {unit.domo && <>
-          <p className="mt-3">Domo, o paquicefalossauro, está no seu álbum.</p>
-          <Link href="/reserva/paleogeografia#domo">Ver Domo no Vale dos Fósseis →</Link>
+        {friend && <>
+          <p className="mt-3">{friend.name} ({friend.species}) está no seu álbum.</p>
+          <Link href={"/reserva/paleogeografia#"+friend.name.toLowerCase()}>Ver {friend.name} no Vale dos Fósseis →</Link>
         </>}
       </div>
-      {unit.domo && <div aria-hidden className={s.domo}>
+      {friend && <div aria-hidden className={s.domo} style={{backgroundPosition:friend.position}}>
         {moving && <Discovery/>}
       </div>}
     </div>

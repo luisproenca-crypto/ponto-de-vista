@@ -262,7 +262,7 @@ export default function Panel({
         </label>
       )}
       {!student && picture("intro", "Material")}
-      {lesson && <label>Mapa interativo
+      {lesson && <label>Atividade interativa
         <select value={mapFor(draft)} onChange={e => modify(d => {
           d.body.map = e.target.value as keyof typeof maps;
         })}>
@@ -659,7 +659,7 @@ export default function Panel({
                             onChange={(e) => update({ reward: e.target.value })}
                           >
                             <option value="">Sem conquista especial</option>
-                            <option>Domo</option>
+                            <option>Domo</option><option>Suri</option>
                           </select>
                         </label>
                         <p>

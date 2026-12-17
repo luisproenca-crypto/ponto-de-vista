@@ -1,7 +1,15 @@
 import type { Lesson } from "@/app/professor/model";
+export const companions = [
+  { name: "Domo", species: "Paquicefalossauro", id: 1, position: "50% top" },
+  { name: "Suri", species: "Staurikosaurus", id: 2, position: "100% top" },
+] as const;
+export const companionFor = (name?: string) => companions.find(c => c.name === name);
+export function hasSeal(study: Study, id: number) {
+  return study.units?.some(u => u.won && companionFor(u.reward)?.id === id);
+}
 export type Milestone = {
   key: string; name: string; count: number; total: number; xp: number;
-  won: boolean; domo: boolean; next?: { id: string; title: string };
+  won: boolean; reward?: string; domo: boolean; next?: { id: string; title: string };
 };
 export type Study = { units: Milestone[]; xp: number; domo: boolean; completed: string[] };
 export const initialStudy: Study = { units: [], xp: 0, domo: false, completed: [] };
@@ -64,11 +72,12 @@ export function unitProgress(lessons: Lesson[], passedCount: number) {
     ? requiredOrders(lessons[0]).filter((order) => !orders.has(order)).length
     : 0;
   const total = lessons.length + missing;
+  const reward = lessons.map(l => companionFor(l.reward)).find(Boolean)?.name;
   return {
-    total,
+    reward, total,
     missing,
     won: total > 0 && passedCount === total && missing === 0,
-    domo: lessons.some((l) => l.reward === "Domo"),
+    domo: reward === "Domo",
   };
 }
 
@@ -112,7 +121,7 @@ export function studyRewards(
     return {
       key:unitKey(first), name:unitName(first), count:done.length, total:progress.total,
       xp:done.reduce((sum,row)=>sum+row.lesson.xp,0),
-      won:progress.won, domo:progress.won && progress.domo,
+      won:progress.won, reward:progress.won ? progress.reward : undefined, domo:progress.won && progress.domo,
       next:next && {id:next.id,title:next.title || unitName(next.lesson)},
     };
   });

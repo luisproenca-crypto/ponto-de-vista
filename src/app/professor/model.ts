@@ -1,3 +1,4 @@
+import { companionFor } from "@/lib/rewards";
 import { toYouTubeEmbed } from "@/lib/youtube";
 export const labels = {
   aula: "Aulas",
@@ -97,7 +98,7 @@ export function validate(d: Item) {
       !str(l.bncc, 200) ||
       !str(l.pdf, 700) ||
       (l.pdfName !== undefined && !str(l.pdfName,120)) ||
-      !["", "Domo"].includes(l.reward) ||
+      !(l.reward === "" || companionFor(l.reward)) ||
       !Number.isInteger(l.order) ||
       l.order < 1 ||
       l.order > 999 ||
@@ -206,7 +207,10 @@ export function visible(i: Item) {
 
 export type Picture = { name?: string; url: string; alt: string; caption: string };
 export const maps = {
-  none: "Sem mapa interativo",
+  "1.2.1":"As pistas nas camadas",
+  "1.2.2":"Margens do Atlântico Sul",
+  "1.2.3":"Danos em dois bairros",
+  none: "Sem atividade interativa",
   "1.1.1": "Escala e distância",
   "1.1.2": "Coordenadas e orientação",
   "1.1.3": "Curvas de nível e declividade",

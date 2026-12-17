@@ -1,4 +1,5 @@
 "use client";
+import { hasSeal, companions } from "@/lib/rewards";
 import { Water, Discovery, useMotion } from "./LivingMap";
 import styles from "./living.module.css";
 import type { CSSProperties } from "react";
@@ -139,7 +140,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
   const {profile, study,xp, save, ready, status} = useExplorer();
   const offset = paleo ? 3 : 0;
   const done = missions.map((_,i)=>i).filter(i=>profile.wins[i+offset] !== undefined);
-  const visibleAnimal=(i:number)=>i===0||done.includes(i-1)||(paleo&&i===1&&study.domo)
+  const visibleAnimal=(i:number)=>i===0||done.includes(i-1)||(paleo&&hasSeal(study,i))
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<number | null>(null);
   const [animal, setAnimal] = useState(0);
@@ -151,17 +152,18 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
   const album = animals.map((_,i)=>i).filter(visibleAnimal);
   const opened = useRef(false);
   const [arrival,arrive] = useState(0);
-  const domoAvailable = paleo && visibleAnimal(1);
+  const available = paleo ? album.join(",") : "";
   useEffect(() => {
-    if (!ready || !domoAvailable || opened.current || location.hash !== "#domo") return;
+    const target = companions.find(c => location.hash === "#"+c.name.toLowerCase());
+    if (!ready || !target || opened.current || !available.split(",").includes(String(target.id))) return;
     opened.current = true;
     const frame = requestAnimationFrame(() => {
       arrive(1);
-      setAnimal(1);
+      setAnimal(target.id);
       entry.current?.showModal();
     });
     return () => { cancelAnimationFrame(frame); opened.current = false; };
-  }, [ready, domoAvailable]);
+  }, [ready, available]);
   const m = missions[index];
   const ok = answer === m.correct;
   const next = missions.findIndex((_, i) => !done.includes(i));
@@ -449,7 +451,7 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
                 <strong>
                   {ok
                     ? fresh
-                      ? paleo && index===0 && study.domo ? "+30 XP pela missão do Domo!" : "+30 XP! " +
+                      ? paleo && hasSeal(study,index+1) ? "+30 XP pela missão de "+animals[index+1].name+"!" : "+30 XP! " +
                         animals[index + 1].name +
                         " chegou à reserva."
                       : "Resposta correta!"
@@ -486,27 +488,33 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
           </div>
           {celebrate && <p role="status" className="mt-3 text-center font-bold text-verde-escuro">Missão concluída · +30 XP</p>}
           <div className={styles.habitat} data-valley={paleo}>
-          <div key={animal+"-"+arrival} className={"relative mx-auto w-40 " + (moving && (celebrate || (arrival>0 && animal===1)) ? styles.enter : "")}>
-            {(celebrate || (arrival>0 && animal===1)) && moving && <Discovery />}
+          <div key={animal+"-"+arrival} className={"relative mx-auto w-40 " + (moving && (celebrate || (arrival>0 && paleo && (animal===1 || animal===2))) ? styles.enter : "")}>
+            {(celebrate || (arrival>0 && paleo && (animal===1 || animal===2))) && moving && <Discovery />}
             <Animal paleo={paleo} id={animal} />
           </div>
           </div>
           <h2 aria-live="polite" id="animal-title" className="my-3 text-center text-2xl font-bold">
             {animalData.name} · {animalData.species}
           </h2>
-          {paleo && animal===1 ? <>
+          {paleo && (animal===1 || animal===2) ? <>
             <p className="mb-3 text-center text-sm font-bold text-verde-escuro">
-              {study.domo ? "Selo de estudo · Domo" : "Missão · Escavação"}
+              {hasSeal(study,animal) ? "Selo de estudo · "+animalData.name : "Missão · "+places[animal-1].name}
               {moving && <button type="button" className="block mx-auto min-h-11 font-bold text-roxo underline" onClick={()=>arrive(n=>n+1)}>Rever chegada</button>}
             </p>
-            <dl className="mb-3 grid grid-cols-1 gap-2 rounded-xl bg-creme p-4 text-sm sm:grid-cols-2">
+            {animal===2 ? <>
+              <p><b>Espécie</b> · <i>Staurikosaurus pricei</i></p>
+              <p><b>Época</b> · Triássico Superior</p>
+              <p><b>Local do achado</b> · Santa Maria, Rio Grande do Sul</p>
+              <p className="my-2"><b>Evidência fóssil.</b> O esqueleto parcial documenta a presença desse dinossauro na região que hoje corresponde ao sul do Brasil.</p>
+              <p className="my-2"><b>Reconstrução.</b> Na época, a região integrava a Pangeia. Para reconstruir a posição dos continentes, precisamos comparar rochas e fósseis de vários lugares.</p>
+            </> : <><dl className="mb-3 grid grid-cols-1 gap-2 rounded-xl bg-creme p-4 text-sm sm:grid-cols-2">
               <div><dt className="font-bold">Gênero</dt><dd><i>Pachycephalosaurus</i></dd></div>
               <div><dt className="font-bold">Período</dt><dd>Cretáceo Superior</dd></div>
               <div><dt className="font-bold">Fósseis encontrados em</dt><dd>América do Norte</dd></div>
               <div><dt className="font-bold">Locomoção</dt><dd>Bípede</dd></div>
             </dl>
             <p><b>Evidência fóssil.</b> O crânio tem uma cúpula óssea espessa, cercada por saliências.</p>
-            <p className="my-2"><b>Hipótese.</b> A cúpula pode ter sido usada em disputas. O formato do osso, sozinho, não revela o comportamento do animal.</p>
+            <p className="my-2"><b>Hipótese.</b> A cúpula pode ter sido usada em disputas. O formato do osso, sozinho, não revela o comportamento do animal.</p></>}
           </> : <p>{animalData.info}</p>}
           {"source" in animalData && typeof animalData.source === "string" && (
             <a

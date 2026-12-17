@@ -1,3 +1,4 @@
+import { companionFor } from "@/lib/rewards";
 import { unitKey, unitProgress } from "@/lib/rewards";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
@@ -39,7 +40,7 @@ export async function Units({ reserve = false }: { reserve?: boolean }) {
           const r = results.get(i.id);
           return r && r.total > 0 && r.best * 5 >= r.total * 4;
         });
-        const { won, domo, total, missing } = unitProgress(
+        const { won, reward, total, missing } = unitProgress(
           list.map((i) => i.body.lesson!),
           done.length,
         );
@@ -67,31 +68,31 @@ export async function Units({ reserve = false }: { reserve?: boolean }) {
                     quando as próximas aulas forem liberadas.
                   </p>
                 )}
-                {domo && (
+                {reward && (
                   <p className="mt-2 text-sm">
                     {won
-                      ? "Domo, o Paquicefalossauro, está no Vale dos Fósseis!"
-                      : "Conclua o núcleo para ganhar o selo do Domo."}
+                      ? `${reward} está no Vale dos Fósseis!`
+                      : `Conclua o núcleo para ganhar o selo de ${reward}.`}
                   </p>
                 )}
               </div>
-              {domo && (
+              {reward && (
                 <div
                   className={
                     "w-20 rounded-full bg-creme " +
                     (won ? "" : "grayscale opacity-60")
                   }
                 >
-                  <Animal id={1} paleo />
+                  <Animal id={companionFor(reward)!.id} paleo />
                 </div>
               )}
             </div>
             {reserve ? (
               <Link
-                href={won&&domo?"/reserva/paleogeografia":"/trilha"}
+                href={won&&reward?"/reserva/paleogeografia#"+reward.toLowerCase():"/trilha"}
                 className="mt-4 inline-block font-bold text-roxo underline"
               >
-                {won&&domo?"Encontrar Domo no Vale":"Ver aulas na trilha"}
+                {won&&reward?`Encontrar ${reward} no Vale`:"Ver aulas na trilha"}
               </Link>
             ) : (
               list

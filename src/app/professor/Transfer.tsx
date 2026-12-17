@@ -13,6 +13,30 @@ type Case = {
 };
 
 const cases:Record<Topic,Case> = {
+  "1.2.1": {
+    prompt:"Uma toca fóssil se formou entre duas erupções, há 82 e 76 milhões de anos. Qual conclusão os dados sustentam?",
+    answers:["A toca tem exatamente 79 milhões de anos.","A toca é mais antiga que as duas erupções.","A toca tem entre 76 e 82 milhões de anos."],
+    reasons:["A média das datas revela a idade exata.","As erupções delimitam o intervalo de formação da toca.","A profundidade indica quantos anos se passaram."],
+    correct:[2,1],
+    hints:["Qual evento ocorreu primeiro?","Uma data intermediária possível é uma data comprovada?"],
+    explanation:"A toca se formou depois da erupção de 82 milhões de anos e antes da de 76 milhões. Não sabemos em que momento desse intervalo."
+  },
+  "1.2.2": {
+    prompt:"Duas margens têm formas parecidas e rochas de aspecto semelhante. Uma faixa tem 300 milhões de anos e a outra, 80 milhões. O que fazer com a hipótese de que vieram de um mesmo depósito instantâneo?",
+    answers:["Rejeitar essa correlação específica.","Confirmar a correlação pelo formato da costa.","Descartar qualquer conexão passada entre os continentes."],
+    reasons:["O litoral manteve a forma original.","Rochas de mesma cor sempre têm a mesma origem.","As idades são incompatíveis com um único episódio de deposição."],
+    correct:[0,2],
+    hints:["Separe o teste de um depósito do teste da história continental.","Compare as datas antes de usar a semelhança visual."],
+    explanation:"A diferença de 220 milhões de anos exclui um único episódio. Outras rochas e fósseis ainda podem indicar uma conexão continental."
+  },
+  "1.2.3": {
+    prompt:"Após um tremor, houve danos em 24 de 600 prédios no Centro e 12 de 150 na Vila. Onde a proporção de danos foi maior?",
+    answers:["Centro","Vila","Foi igual"],
+    reasons:["A Vila teve 8% e o Centro, 4%.","Houve mais danos em números absolutos no Centro.","A Vila teve o dobro da magnitude."],
+    correct:[1,0],
+    hints:["Calcule a fração de prédios afetados em cada bairro.","Use o total de prédios de cada bairro como denominador."],
+    explanation:"A Vila teve 8% de danos, o dobro dos 4% do Centro. Ainda faltam dados sobre as condições locais para explicar o contraste."
+  },
   "1.1.1": {
     prompt:"Em outro mapa, a barra de 600 m cobre dois lados da quadrícula. Paco anda quatro lados para leste e dois para norte até chegar ao mirante pela única ponte. A distância direta é de 1.342 m. Quantos metros a mais ele anda?",
     answers:["158 m","458 m","1.800 m"],

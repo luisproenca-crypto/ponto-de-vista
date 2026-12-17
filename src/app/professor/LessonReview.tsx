@@ -1,4 +1,5 @@
 "use client";
+import { companionFor, hasSeal } from "@/lib/rewards";
 import { unitKey } from "@/lib/rewards";
 import { Achievement } from "../trilha/Achievement";
 import { Figure } from "./Media";
@@ -48,6 +49,7 @@ export function LessonReview({
           ? "explorador"
           : "lupa"
         : "trilha";
+  const friend = companionFor(lesson?.reward);
   const unit = record && lesson ? study.units?.find(u=>u.key===unitKey(lesson)) : undefined;
   const passed = record && study.completed.includes(item.id);
   function focus(el: typeof top.current) {
@@ -223,17 +225,17 @@ export function LessonReview({
       ) : (
         <>
           {score >= target && passed && unit?.won && <Achievement unit={unit} />}
-          {score >= target && !record && lesson?.reward==="Domo" && (
+          {score >= target && !record && friend && (
             <div className={s.arrival}>
               <div>
                 <small>
                   Prévia da conquista
                 </small>
-                <b>Domo</b>
-                <span>Paquicefalossauro</span>
-                <p>O aluno pode encontrar Domo ao concluir o núcleo.</p>
+                <b>{friend.name}</b>
+                <span>{friend.species}</span>
+                <p>O aluno pode encontrar {friend.name} ao concluir o núcleo.</p>
               </div>
-              <div className={s.domo} aria-hidden>
+              <div className={s.domo} style={{backgroundPosition:friend.position}} aria-hidden>
                 {moving && <Discovery />}
               </div>
             </div>
@@ -276,10 +278,10 @@ export function LessonReview({
                       </Link> : "Aguarde a próxima aula."}
                     </p>
                   )}
-                  {lesson?.reward === "Domo" &&
-                    !study.domo &&
-                    profile.wins[3] === undefined && (
-                      <p>Conclua o núcleo para liberar Domo na Reserva.</p>
+                  {friend &&
+                    !hasSeal(study,friend.id) &&
+                    profile.wins[friend.id+2] === undefined && (
+                      <p>Conclua o núcleo para liberar {friend.name} na Reserva.</p>
                     )}
                 </>
               ) : (
