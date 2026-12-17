@@ -25,6 +25,7 @@ export default async function Material({
       </p>
     );
   if (!item || !visible(item)) notFound();
+  const teacher = item.kind === "aula" && (await db.rpc("pggeo_professor")).data === true;
   const back = (
     <Link
       className="inline-block py-3 font-bold text-roxo"
@@ -36,6 +37,15 @@ export default async function Material({
   return (
     <div className="mx-auto max-w-4xl px-4 py-6">
       {back}
+      {teacher && (
+        <aside className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-[#503a18]">
+          <strong>Conta do professor · Aula publicada</strong>
+          <p>Suas respostas e o progresso da revisão ficam salvos nesta conta.
+            Para simular sem gravar, use a prévia no{" "}
+            <Link href="/professor" className="font-bold underline">painel do professor</Link>.
+          </p>
+        </aside>
+      )}
       <div className="pdv-card p-4 sm:p-8">
         <Reader record item={item} />
       </div>

@@ -220,3 +220,38 @@ test("Cada tarefa tem quatro critérios próprios, com alternativa para aulas au
   assert.equal(new Set([...lists.flat(),...criteria("Outra atividade")]).size,76);
   assert.deepEqual(criteria("Abra a ficha de campo e trace o caminho pela ponte."),lists[0]);
 });
+
+test("Reescrever mantém uma comparação e chaves distintas para a reflexão", async () => {
+  const state = [];
+  let cursor = 0;
+  mocks.react = {
+    useEffect() {},
+    useRef: () => ({current:null}),
+    useState(initial) {
+      const at = cursor++;
+      if (!(at in state)) state[at] = initial;
+      return [state[at], value => {state[at] = value;}];
+    },
+  };
+  const {Notebook} = load("app/professor/Notebook.tsx");
+  delete mocks.react;
+  const props = {record:false,lesson:"",task:"Compare",solution:"Comentário"};
+  Notebook(props).props.children[0].props.onClick();
+  cursor = 0;
+  const editor = Notebook(props);
+  function render() {
+    cursor = 1;
+    return editor.type(props).props.children.filter(Boolean);
+  }
+  for (const value of ["Primeira", "Segunda", "Terceira"]) {
+    const children = render();
+    children.find(c=>c.type==="label").props.children[1].props.onChange({target:{value}});
+    await render().find(c=>c.type==="div").props.children[0].props.onClick();
+    const keyed = render().filter(c=>c.key!=null);
+    assert.equal(new Set(keyed.map(c=>c.key)).size,2);
+    const comparison = keyed.filter(c=>c.type==="details");
+    assert.equal(comparison.length,1);
+    assert.equal(comparison[0].props.open,true);
+    assert.equal(comparison[0].props.children[2].props.children,value);
+  }
+});

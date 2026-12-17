@@ -145,7 +145,7 @@ function Editor({lesson, task, solution, record}: Props) {
       <small>{text.length} / 5.000</small>
     </div>
     <span role="status" className={receipt && message===success ? s.receipt : undefined}>{busy ? "Aguarde…" : message || (dirty ? "Alterações ainda não salvas." : "")}</span>
-    {latest && solution.trim() && <details key={latest.id} open={receipt===latest.id}>
+    {latest && solution.trim() && <details key={"solution-"+latest.id} open={receipt===latest.id}>
       <summary>Comparar com a resolução comentada</summary>
       <strong>Última resposta registrada</strong>
       <div>{latest.answer}</div>
@@ -153,7 +153,7 @@ function Editor({lesson, task, solution, record}: Props) {
       <div>{solution}</div>
 
     </details>}
-    {latest && <Reflection key={latest.id} entry={latest} record={record} owner={owner}
+    {latest && <Reflection key={"reflection-"+latest.id} entry={latest} record={record} owner={owner}
       disabled={busy || text.trim()!==latest.answer}
       revise={()=>{input.current?.focus();input.current?.scrollIntoView({block:"center"});}}
       completed={reflection=>entries(old=>old.map(row=>row.id===latest.id?{...row,reflection}:row))}/>}
