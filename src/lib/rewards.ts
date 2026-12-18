@@ -128,7 +128,11 @@ export function studyRewards(
   return {xp,completed:[...completed],units,domo:units.some(unit=>unit.domo)};
 }
 export function levelFor(xp: number) {
-  const limits = [0, 60, 150, 240];
+  const limits = [0, 60, 150, 240, 360, 480, 600];
+  if (xp >= 600) {
+    const steps = Math.floor((xp - 600) / 150);
+    return {level: 7 + steps, floor: 600 + steps * 150, next: 750 + steps * 150};
+  }
   const level = limits.filter((n) => xp >= n).length;
-  return { level, next: limits[level] };
+  return { level, floor: limits[level-1], next: limits[level] };
 }

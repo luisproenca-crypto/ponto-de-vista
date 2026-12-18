@@ -42,8 +42,7 @@ export default function Profile() {
   const [chosen, select] = useState(0);
   const history = Object.entries(profile.wins).sort((a, b) => b[1] - a[1]);
   const count = history.length;
-  const { level, next } = levelFor(xp);
-  const floor = [0,60,150,240][level-1];
+  const { level, next, floor } = levelFor(xp);
   const unlocked = (i: number) =>
     i === 0 || (i > 3 && hasSeal(study,i-3)) || profile.wins[i - 1] !== undefined;
   const avatar = unlocked(profile.avatar) ? profile.avatar : 0;
@@ -97,15 +96,13 @@ export default function Profile() {
               {editing ? "Cancelar" : "Editar perfil"}
             </button>
           </div>
-          <div className="mt-6 h-3 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-label="Progresso no nível" aria-valuemin={floor} aria-valuemax={next || xp} aria-valuenow={xp}>
-            <div className="h-full rounded-full bg-[#ffbd53]" style={{width: next ? (xp-floor)*100/(next-floor)+"%" : "100%"}}/>
+          <div className="mt-6 h-3 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-label="Progresso no nível" aria-valuemin={floor} aria-valuemax={next} aria-valuenow={xp}>
+            <div className="h-full rounded-full bg-[#ffbd53]" style={{width: (xp-floor)*100/(next-floor)+"%"}}/>
           </div>
           <p className="mt-2 text-sm">
             {count} de 8 missões · {count * 30} XP de expedições · {study.xp} XP
             de estudo.{" "}
-            {next
-              ? "Faltam " + (next - xp) + " XP para o próximo nível."
-              : "Nível máximo alcançado!"}
+            Faltam {next - xp} XP para o nível {level + 1}.
           </p>
           {editing && (
             <form

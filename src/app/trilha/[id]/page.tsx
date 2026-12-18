@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { LessonReview } from "../../professor/LessonReview";
 import { Reader } from "../../professor/Reader";
 import { visible } from "../../professor/model";
 export default async function Material({
-  params,
+  params, searchParams,
 }: {
+  searchParams: Promise<{treino?:string}>;
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
@@ -25,6 +27,9 @@ export default async function Material({
       </p>
     );
   if (!item || !visible(item)) notFound();
+  const drill = item.kind === "aula" && (await searchParams).treino === "erros";
+  const agenda = drill ? await db.rpc("pggeo_agenda") : null;
+  const missed: number[] = agenda?.data?.find((r:{lesson:string})=>r.lesson===id)?.missed ?? [];
   const teacher = item.kind === "aula" && (await db.rpc("pggeo_professor")).data === true;
   const back = (
     <Link
@@ -47,7 +52,13 @@ export default async function Material({
         </aside>
       )}
       <div className="pdv-card p-4 sm:p-8">
-        <Reader record item={item} />
+        {drill ? <>
+          <h1 className="text-xl font-bold">{item.title}</h1>
+          {agenda?.error ? <p role="alert">Não foi possível carregar os erros. Recarregue a página.</p>
+            : missed.length ? <LessonReview key={id+item.changed} record item={item} subset={missed}/>
+            : <p>Não há erros pendentes nesta aula.</p>}
+          <Link className="mt-5 inline-block font-bold text-roxo underline" href={"/trilha/"+id}>Estudar a aula completa</Link>
+        </> : <Reader record item={item} />}
       </div>
       {back}
     </div>

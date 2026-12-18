@@ -1,4 +1,5 @@
 "use client";
+import { ReviewQueue, type Schedule } from "./ReviewQueue";
 import { Achievement } from "./Achievement";
 import Link from "next/link";
 import { useState } from "react";
@@ -42,11 +43,12 @@ const chip =
 export function Dashboard({
   mode,
   items,
-  failed,
+  failed, agenda,
 }: {
   mode: Mode;
   items: Card[];
   failed: boolean;
+  agenda: Schedule[] | null;
 }) {
   const { profile, save, ready, id, study, xp, status } = useExplorer();
   const [filter, setFilter] = useState(0);
@@ -65,6 +67,7 @@ export function Dashboard({
         </Link>
       </div>
     );
+  const rank = levelFor(xp);
   const track = profile.track ?? 0;
   const home = mode === "inicio",
     library = mode === "materiais";
@@ -247,6 +250,7 @@ export function Dashboard({
                   </button>
                 ))}
               </div>
+              <ReviewQueue key={track} agenda={agenda} lessons={assessed}/>
               <div aria-live="polite">
                 {assessed.length > 0 && (
                   <p className="text-sm font-bold text-verde-escuro">
@@ -289,9 +293,12 @@ export function Dashboard({
             <aside className="space-y-4">
               <section className="rounded-3xl bg-[#342369] p-6 text-white">
                 <p className="text-sm font-bold text-[#ffcc75]">
-                  Nível {levelFor(xp).level}
+                  Nível {rank.level}
                 </p>
                 <h2 className="my-1 text-3xl font-bold">{xp} XP</h2>
+                <progress className="my-2 block h-2 w-full accent-[#ffcc75]" aria-label="Progresso no nível"
+                  value={xp-rank.floor} max={rank.next-rank.floor}/>
+                <p className="mb-3 text-sm font-bold text-[#ffcc75]">Faltam {rank.next-xp} XP para o nível {rank.level+1}</p>
                 <p>
                   {study.xp} de estudo · {wins * 30} de expedições
                 </p>

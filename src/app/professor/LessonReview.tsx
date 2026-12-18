@@ -16,15 +16,18 @@ import s from "./review.module.css";
 
 export function LessonReview({
   item,
-  record,
+  record, subset,
 }: {
   item: Item;
   record: boolean;
+  subset?: number[];
 }) {
-  const { questions, lesson } = item.body;
+  const { questions: all, lesson } = item.body;
+  const questions = subset ? subset.map(index=>all[index]) : all;
+  const original = (i:number) => subset?.[i] ?? i;
   const { study, xp, refresh, profile } = useExplorer();
   const total = questions.length;
-  const target = Math.ceil(total * 0.8);
+  const target = subset ? total : Math.ceil(total * 0.8);
   const [answers, setAnswers] = useState<number[]>([]);
   const [step, move] = useState(0);
   const [checked, lock] = useState(false);
@@ -83,15 +86,15 @@ export function LessonReview({
     try {
       let points = questions.filter((v, i) => answers[i] === v.correct).length;
       if (record) {
-        const { data, error } = await createClient().rpc("pggeo_review", {
+        const { data, error } = await createClient().rpc("pggeo_review_v2", {
+          subset: subset ?? null,
           target: item.id,
           version: item.changed,
           answers,
         });
         if (error || typeof data !== "number") throw Error();
         points = data;
-        refresh();
-        router.refresh();
+        if (!subset) { refresh(); router.refresh(); }
       }
       result(points);
       requestAnimationFrame(() => focus(top.current));
@@ -104,19 +107,21 @@ export function LessonReview({
   return (
     <section
       className={moving ? s.review + " " + living.live : s.review}
-      aria-label="Revisão da aula"
+      id="revisao" style={{scrollMarginTop:"8rem"}}
+      aria-label={subset ? "Treino de erros" : "Revisão da aula"}
     >
       <header>
         <div>
           <h3 ref={top} tabIndex={-1}>
             {score === null
-              ? "Revisão com o Paco"
-              : score >= target
+              ? (subset ? "Treino de erros" : "Revisão com o Paco")
+              : subset ? "Treino concluído" : score >= target
                 ? score === total
                   ? "Expedição perfeita!"
                   : "Missão cumprida!"
                 : "A expedição continua!"}
           </h3>
+          {subset && <p>Sem XP · sua melhor nota fica preservada.</p>}
           <p>
             {score === null
               ? "Questão " +
@@ -162,7 +167,7 @@ export function LessonReview({
         <>
           <div role="radiogroup" aria-labelledby={name}>
             <h4 id={name}>{q.prompt}</h4>
-            <Figure pic={item.body.media?.["q"+step]} label="Enunciado"/>
+            <Figure pic={item.body.media?.["q"+original(step)]} label="Enunciado"/>
             {q.options.map((option, j) => (
               <div key={step + "-" + j}>
               <label
@@ -186,7 +191,7 @@ export function LessonReview({
                 <span aria-hidden>{"ABCDE"[j]}</span>
                 {option}
               </label>
-              <Figure pic={item.body.media?.["q"+step+"o"+j]} label={"Alternativa " + "ABCDE"[j]}/>
+              <Figure pic={item.body.media?.["q"+original(step)+"o"+j]} label={"Alternativa " + "ABCDE"[j]}/>
               </div>
             ))}
           </div>
@@ -224,6 +229,10 @@ export function LessonReview({
         </>
       ) : (
         <>
+          {subset ? <div className={s.outcome} data-pass={score===total} role="status">
+            <strong>{score===total ? "Você corrigiu todos os erros deste treino." : "Treine novamente as questões que ainda faltam."}</strong>
+            <p>Para avançar na agenda, faça a revisão completa na data prevista.</p>
+          </div> : <>
           {score >= target && passed && unit?.won && <Achievement unit={unit} />}
           {score >= target && !record && friend && (
             <div className={s.arrival}>
@@ -294,15 +303,18 @@ export function LessonReview({
               )}
             </div>
           </div>
+          </>}
+          {record && score<total && <a className="my-4 inline-block font-bold text-roxo underline"
+            href={"/trilha/"+item.id+"?treino=erros"}>Treinar só os erros · {total-score}</a>}
           {questions.map((v, i) => (
             <details key={i} open={answers[i] !== v.correct}>
               <summary>
-                {i + 1}. {answers[i] === v.correct ? "Acerto" : "Revisar"} ·{" "}
+                {original(i) + 1}. {answers[i] === v.correct ? "Acerto" : "Revisar"} ·{" "}
                 {v.prompt}
               </summary>
-              <Figure pic={item.body.media?.["q"+i]} label="Enunciado"/>
-              <Figure pic={item.body.media?.["q"+i+"o"+answers[i]]} label="Sua resposta"/>
-              {answers[i] !== v.correct && <Figure pic={item.body.media?.["q"+i+"o"+v.correct]} label="Resposta correta"/>}
+              <Figure pic={item.body.media?.["q"+original(i)]} label="Enunciado"/>
+              <Figure pic={item.body.media?.["q"+original(i)+"o"+answers[i]]} label="Sua resposta"/>
+              {answers[i] !== v.correct && <Figure pic={item.body.media?.["q"+original(i)+"o"+v.correct]} label="Resposta correta"/>}
               <p>Sua resposta foi {v.options[answers[i]]}.</p>
               {answers[i] !== v.correct && (
                 <p>Resposta correta · {v.options[v.correct]}</p>
@@ -311,7 +323,7 @@ export function LessonReview({
             </details>
           ))}
           <div className="flex flex-wrap items-center gap-4">
-            <button
+            {!subset && <button
               type="button"
               onClick={() => {
                 result(null);
@@ -320,7 +332,8 @@ export function LessonReview({
               }}
             >
               Refazer revisão
-            </button>
+            </button>}
+            {record && <Link prefetch={false} href="/trilha" className="font-bold text-roxo underline">Ver minha agenda</Link>}
             {record && (
               <Link className="text-roxo underline" href="/reserva">
                 Ver Reserva

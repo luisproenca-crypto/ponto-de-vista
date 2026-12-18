@@ -28,6 +28,7 @@ export async function Portal({ mode }: { mode: Mode }) {
         </section>
       </div>
     );
+  const agenda = mode === "materiais" ? {data:[],error:null} : await db.rpc("pggeo_agenda");
   const { data, error } = await db
     .from("pggeo_items")
     .select("*")
@@ -44,5 +45,5 @@ export async function Portal({ mode }: { mode: Mode }) {
       video: kind === "aula" && !!body.extra,
       review: body.questions.length > 0,
     }));
-  return <Dashboard mode={mode} items={list} failed={!!error} />;
+  return <Dashboard agenda={agenda.error ? null : agenda.data ?? []} mode={mode} items={list} failed={!!error} />;
 }
