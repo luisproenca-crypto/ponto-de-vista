@@ -1,3 +1,4 @@
+import type { Schedule } from "./ReviewQueue";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { visible, type Item } from "../professor/model";
@@ -29,6 +30,13 @@ export async function Portal({ mode }: { mode: Mode }) {
       </div>
     );
   const agenda = mode === "materiais" ? {data:[],error:null} : await db.rpc("pggeo_agenda");
+  const rows:Schedule[] = agenda.data ?? [];
+  const today = rows[0]?.today;
+  const finished = today && rows.some(r=>r.stage>0)
+    ? await db.from("pggeo_progress").select("lesson").eq("student",user.id).eq("last_spaced",today)
+    : {data:[],error:null};
+  const completed = new Set(finished.data?.map(row=>row.lesson));
+  const schedule = rows.map(r=>({...r,doneToday:finished.error ? null : r.stage>0 && completed.has(r.lesson)}));
   const { data, error } = await db
     .from("pggeo_items")
     .select("*")
@@ -43,7 +51,8 @@ export async function Portal({ mode }: { mode: Mode }) {
       kind,
       lesson: body.lesson,
       video: kind === "aula" && !!body.extra,
+      questionCount: body.questions.length,
       review: body.questions.length > 0,
     }));
-  return <Dashboard agenda={agenda.error ? null : agenda.data ?? []} mode={mode} items={list} failed={!!error} />;
+  return <Dashboard agenda={agenda.error ? null : schedule} mode={mode} items={list} failed={!!error} />;
 }

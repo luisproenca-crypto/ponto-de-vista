@@ -1,4 +1,5 @@
 "use client";
+import { facts, tiers, tierFor } from "./collection";
 import { hasSeal } from "@/lib/rewards";
 import { useState } from "react";
 import Link from "next/link";
@@ -48,6 +49,10 @@ export default function Profile() {
   const avatar = unlocked(profile.avatar) ? profile.avatar : 0;
   const selected = unlocked(chosen) ? chosen : 0;
   const person = dinos[selected];
+  const wins = history.map(([key])=>Number(key));
+  const seals = [4,5].filter(i=>hasSeal(study,i-3));
+  const tier = (i:number) => tiers[tierFor(i,wins,seals)];
+  const fact = facts[selected];
   if (!ready)
     return (
       <p className="mx-auto max-w-4xl p-8" role="status">
@@ -84,7 +89,7 @@ export default function Profile() {
                 Nível {level} · {xp} XP
               </p>
               <h2 className="break-words text-2xl font-bold">{profile.name}</h2>
-              <p>{ranks[level - 1]}</p>
+              <p>{ranks[Math.min(level, ranks.length) - 1]}</p>
             </div>
             <button
               className="rounded-full bg-white px-4 py-2 text-sm font-bold text-roxo"
@@ -196,12 +201,17 @@ export default function Profile() {
           {id ? "Releia suas respostas, compare versões e retome a escrita." : "Entre na sua conta para consultar suas respostas."}</span>
           <span aria-hidden className="text-xl">→</span>
         </Link>
-        <section className="pdv-card p-5">
+        <section id="album" className="pdv-card scroll-mt-28 p-5">
           <h2 className="text-xl font-bold">
             Álbum de dinossauros · {dinos.filter((_, i) => unlocked(i)).length}
             /9
           </h2>
-          <div className="my-4 grid grid-cols-3 gap-3 md:grid-cols-9">
+          <details className="mt-2 text-sm">
+            <summary className="cursor-pointer py-2 font-bold text-roxo">Como aumentar a raridade?</summary>
+            <p>A raridade indica sua conquista no álbum. Ela independe da quantidade de fósseis encontrados e não gera XP extra.</p>
+            {tiers.map(t=><p key={t.name} className="mt-2"><b style={{color:t.color}}>{t.name} · </b>{t.rule}</p>)}
+          </details>
+          <div className="my-4 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-9">
             {dinos.map((a, i) =>
               unlocked(i) ? (
                 <button
@@ -212,27 +222,36 @@ export default function Profile() {
                 >
                   <Portrait id={i} />
                   {a.name}
+                  <span className="block rounded-full py-1 text-xs" style={{color:tier(i).color,backgroundColor:tier(i).backgroundColor}}>{tier(i).name}</span>
                 </button>
               ) : (
                 <Link
                   className="rounded-xl bg-creme p-2 text-center text-sm font-semibold"
                   key={i}
-                  aria-label={"Desbloquear em " + skills[i - 1]}
+                  aria-label={(i > 3 ? "Vale dos Fósseis" : "Ilha da Cartografia") + " · " + skills[i - 1]}
                   href={i > 3 ? "/reserva/paleogeografia" : "/reserva"}
                 >
                   <span className="grid aspect-square place-items-center text-2xl text-roxo">
                     ?
                   </span>
-                  Missão {i > 3 ? i - 3 : i}
+                  <span className="block text-xs">{i > 3 ? "Vale" : "Ilha"}</span>Missão {i > 3 ? i - 3 : i}
                 </Link>
               ),
             )}
           </div>
-          <div className="rounded-2xl bg-verde-suave p-4 text-base">
-            <b>
-              {person.name} · {person.species}
-            </b>
-            <p>{person.info}</p>
+          <div className="rounded-2xl bg-verde-suave p-4 text-base" aria-live="polite">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="w-20 shrink-0"><Portrait id={selected}/></div>
+              <div><h3 className="text-xl font-bold">{person.name} · {person.species}</h3>
+                <i>{fact.taxon}</i></div>
+            </div>
+            <dl className="my-3 grid gap-3 rounded-xl bg-white p-3 text-sm sm:grid-cols-3">
+              <div><dt className="font-bold">Época</dt><dd>{fact.period}</dd></div>
+              <div><dt className="font-bold">Fósseis encontrados em</dt><dd>{fact.place}</dd></div>
+              <div><dt className="font-bold">Alimentação provável</dt><dd>{fact.diet}</dd></div>
+            </dl>
+            <p>{selected===0 ? "Os braços curtos de Paco têm dois dedos funcionais em cada mão. Embora Paco e Luma apareçam juntos na ilha, o estegossauro viveu milhões de anos antes do tiranossauro." : person.info}</p>
+            <a className="mr-5 mt-3 inline-block font-bold text-roxo underline" href={fact.source} target="_blank" rel="noopener noreferrer">Consultar fonte ↗</a>
             <Link
               className="mt-3 inline-block font-bold text-verde-escuro underline"
               href={selected > 3 ? "/reserva/paleogeografia" : "/reserva"}

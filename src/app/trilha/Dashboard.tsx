@@ -18,6 +18,7 @@ export type Mode = "inicio" | "trilhas" | "materiais";
 type Card = Pick<Item, "id" | "title" | "kind"> & {
   lesson?: Lesson;
   video: boolean;
+  questionCount: number;
   review: boolean;
 };
 const themes = [
@@ -254,7 +255,7 @@ export function Dashboard({
               <div aria-live="polite">
                 {assessed.length > 0 && (
                   <p className="text-sm font-bold text-verde-escuro">
-                    Revisões concluídas · {done} de {assessed.length} disponíveis
+                    Aulas concluídas · {done} de {assessed.length} disponíveis
                   </p>
                 )}
                 {lessons.length ? (
@@ -296,8 +297,10 @@ export function Dashboard({
                   Nível {rank.level}
                 </p>
                 <h2 className="my-1 text-3xl font-bold">{xp} XP</h2>
-                <progress className="my-2 block h-2 w-full accent-[#ffcc75]" aria-label="Progresso no nível"
-                  value={xp-rank.floor} max={rank.next-rank.floor}/>
+                <div className="my-2 h-2 overflow-hidden rounded-full bg-white/25" role="progressbar" aria-label="Progresso no nível"
+                  aria-valuenow={xp} aria-valuemin={rank.floor} aria-valuemax={rank.next}>
+                  <div className="h-full rounded-full bg-[#ffcc75]" style={{width:100*(xp-rank.floor)/(rank.next-rank.floor)+"%"}}/>
+                </div>
                 <p className="mb-3 text-sm font-bold text-[#ffcc75]">Faltam {rank.next-xp} XP para o nível {rank.level+1}</p>
                 <p>
                   {study.xp} de estudo · {wins * 30} de expedições

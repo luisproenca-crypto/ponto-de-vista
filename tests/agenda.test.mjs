@@ -44,3 +44,26 @@ test("Histórico sem detalhe gera data sem presumir erros",()=>{
   assert.match(html,/16\/01\/2027/);
   assert.doesNotMatch(html,/Treinar erros ·|Revisar agora/);
 });
+
+import {facts,tierFor} from "../src/app/perfil/collection.ts";
+test("Agenda compacta e progresso diário incluem o último dia do ciclo",()=>{
+  const pending=lessons.map(l=>row(l.id,"2026-12-18"));
+  const html=render(pending);
+  assert.equal(html.split("<details>")[0].match(/#revisao/g).length,3);
+  assert.match(html,/Ver todas · mais 1/);
+  const done={...row("d",null),stage:3,doneToday:true};
+  assert.match(render([...pending.slice(0,3),done]),/Hoje · 1 de 4 concluídas/);
+  assert.match(render([done]),/Hoje · 1 de 1 concluída/);
+  assert.doesNotMatch(render([{...pending[0],doneToday:null}]),/progressbar/);
+});
+test("Cartas distinguem missões, regiões, selos e a coleção completa",()=>{
+  assert.equal(facts.length,9);
+  assert.ok(facts.every(f=>f.place && f.period && f.diet && f.source.startsWith("https://")));
+  const all=[0,1,2,3,4,5,6,7];
+  assert.equal(tierFor(0,all,[4]),0);
+  assert.equal(tierFor(1,[0],[]),1);
+  assert.equal(tierFor(1,[0,1,2],[]),2);
+  assert.equal(tierFor(5,[3],[5]),2);
+  assert.equal(tierFor(5,[4],[5]),3);
+  assert.equal(tierFor(0,all,[4,5]),4);
+});
