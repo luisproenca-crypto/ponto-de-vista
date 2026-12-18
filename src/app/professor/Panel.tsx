@@ -659,7 +659,7 @@ export default function Panel({
                             onChange={(e) => update({ reward: e.target.value })}
                           >
                             <option value="">Sem conquista especial</option>
-                            <option>Domo</option><option>Suri</option>
+                            <option>Domo</option><option>Suri</option><option>Iri</option>
                           </select>
                         </label>
                         <p>

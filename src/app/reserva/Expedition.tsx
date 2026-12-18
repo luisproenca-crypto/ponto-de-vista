@@ -488,20 +488,25 @@ export default function Expedition({ paleo }: { paleo: boolean }) {
           </div>
           {celebrate && <p role="status" className="mt-3 text-center font-bold text-verde-escuro">Missão concluída · +30 XP</p>}
           <div className={styles.habitat} data-valley={paleo}>
-          <div key={animal+"-"+arrival} className={"relative mx-auto w-40 " + (moving && (celebrate || (arrival>0 && paleo && (animal===1 || animal===2))) ? styles.enter : "")}>
-            {(celebrate || (arrival>0 && paleo && (animal===1 || animal===2))) && moving && <Discovery />}
+          <div key={animal+"-"+arrival} className={"relative mx-auto w-40 " + (moving && (celebrate || (arrival>0 && paleo && (animal===1 || animal===2 || animal===3))) ? styles.enter : "")}>
+            {(celebrate || (arrival>0 && paleo && (animal===1 || animal===2 || animal===3))) && moving && <Discovery />}
             <Animal paleo={paleo} id={animal} />
           </div>
           </div>
           <h2 aria-live="polite" id="animal-title" className="my-3 text-center text-2xl font-bold">
             {animalData.name} · {animalData.species}
           </h2>
-          {paleo && (animal===1 || animal===2) ? <>
+          {paleo && (animal===1 || animal===2 || animal===3) ? <>
             <p className="mb-3 text-center text-sm font-bold text-verde-escuro">
               {hasSeal(study,animal) ? "Selo de estudo · "+animalData.name : "Missão · "+places[animal-1].name}
               {moving && <button type="button" className="block mx-auto min-h-11 font-bold text-roxo underline" onClick={()=>arrive(n=>n+1)}>Rever chegada</button>}
             </p>
-            {animal===2 ? <>
+            {animal===3 ? <>
+              <p><b>Espécie</b> · <i>Irritator challengeri</i></p>
+              <p><b>Época</b> · Cretáceo Inferior</p>
+              <p className="my-2"><b>Evidência fóssil.</b> O crânio de focinho alongado foi encontrado em rochas da Formação Romualdo, na Bacia do Araripe, no Brasil.</p>
+              <p className="my-2"><b>Pergunta de campo.</b> Se o sedimento que envolveu o fóssil se depositou há milhões de anos, o que pode ter mudado no relevo desde então?</p>
+            </> : animal===2 ? <>
               <p><b>Espécie</b> · <i>Staurikosaurus pricei</i></p>
               <p><b>Época</b> · Triássico Superior</p>
               <p><b>Local do achado</b> · Santa Maria, Rio Grande do Sul</p>

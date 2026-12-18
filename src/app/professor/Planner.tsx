@@ -14,6 +14,9 @@ const guidance: Record<string,string> = {
   "1.2.1":"Na coluna A–B–C, a pegada está acima das cinzas mais antigas e abaixo das mais recentes. As duas camadas delimitam o intervalo em que a marca se formou.",
   "1.2.2":"Compare a distribuição do Mesosaurus nas duas margens e o alinhamento das formações rochosas. O nível do mar pode deslocar a linha de costa sem mover um continente.",
   "1.2.3":"Divida 15 por 300 e 20 por 100. A proporção de edifícios danificados no Baixo é quatro vezes a do Alto. Compare construções semelhantes nos dois bairros para investigar a influência do terreno.",
+  "1.3.1":"O acúmulo no sopé pode contribuir para a diferença. Compare medições antes e depois de várias chuvas e verifique se há deposição recente. A espessura isolada não determina a idade.",
+  "1.3.2":"Compare a carga de sedimentos do córrego acima e abaixo da entrada da trilha durante várias chuvas. Monitore outras fontes, como as margens. Os coletores medem o que saiu das parcelas, e parte desse material pode ficar retida antes do lago.",
+  "1.3.3":"Em A, a deposição que originou as rochas ocorreu no passado geológico. A erosão posterior entalhou vales. Em C, as cheias ainda acumulam sedimentos. A história do substrato e o processo atual respondem a perguntas diferentes.",
   "2.1.1":"Em Aurora, divida 120.000 por 600. Em Cedro, divida 90.000 por 150. O maior círculo fica em Aurora e a cor de maior densidade em Cedro, onde a área é bem menor.",
   "2.1.2":"Subtraia 700 mortes de 1.600 nascimentos e 450 saídas de 250 entradas. A migração reduziu o crescimento. A população final é de 100.700 pessoas.",
   "2.1.3":"Multiplique 50.000 por 0,20 e 120.000 por 0,12. Mesmo com percentual menor, B tem mais pessoas nessa faixa. Verifique quantas vagas já existem em cada município.",
@@ -80,7 +83,7 @@ export function Planner({ data, rows, open }: {
               <summary className="cursor-pointer text-roxo">Orientação para o professor</summary>
               <p>{slot.key}</p>
               {!reuse && p.finalTask && <p>Fechamento · {p.finalTask}</p>}
-              <p>Guia previsto · {slot.guide}. O selo automático está disponível para Domo e Suri.</p>
+              <p>Guia previsto · {slot.guide}. O selo automático está disponível para Domo, Suri e Iri.</p>
             </details>
             {active.length > 1 && <p>Há mais de uma aula nesta posição. Confira os registros antes de publicar.</p>}
             {active.map(item => (

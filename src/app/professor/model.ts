@@ -207,6 +207,9 @@ export function visible(i: Item) {
 
 export type Picture = { name?: string; url: string; alt: string; caption: string };
 export const maps = {
+  "1.3.1":"Do alto da encosta ao sopé",
+  "1.3.2":"O que a chuva levou?",
+  "1.3.3":"O relevo em perfil",
   "1.2.1":"As pistas nas camadas",
   "1.2.2":"Margens do Atlântico Sul",
   "1.2.3":"Danos em dois bairros",

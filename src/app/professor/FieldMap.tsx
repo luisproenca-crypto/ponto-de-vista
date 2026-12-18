@@ -144,6 +144,9 @@ function Damage() {
 
 export function FieldMap({ code }: { code: Exclude<MapCode,"none"> }) {
   const hints = {
+    "1.3.1":"O que muda quando a água desloca grãos para outro lugar?",
+    "1.3.2":"Divida a diferença pela massa da parcela sem palhada.",
+    "1.3.3":"Compare B com A e com a borda de 550 m. Em C, procure sinais de deposição.",
     "1.2.1":"Quanto maior o número de milhões de anos atrás, mais antigo é o evento.",
     "1.2.2":"Uma costa pode mudar com o nível do mar. Busque evidências independentes do formato das margens.",
     "1.2.3":"Divida o número de edifícios danificados pelo total do próprio bairro e multiplique por 100.",
@@ -157,9 +160,61 @@ export function FieldMap({ code }: { code: Exclude<MapCode,"none"> }) {
       <Image src="/assets/paco/paco-trilha.png" alt="" width={88} height={92}/>
     </div>
     <div className={s.body}>
-      {code === "1.2.1" ? <Layers/> : code === "1.2.2" ? <Drift/> : code === "1.2.3" ? <Damage/> :
+      {code === "1.3.1" || code === "1.3.2" || code === "1.3.3" ? <Relief code={code}/> :
+       code === "1.2.1" ? <Layers/> : code === "1.2.2" ? <Drift/> : code === "1.2.3" ? <Damage/> :
        code === "1.1.2" ? <Coordinates/> : <Comparison slope={code === "1.1.3"}/>}
       <details className={s.hint}><summary>Dica do Paco</summary><p>{hints[code]}</p></details>
     </div>
   </section>;
+}
+
+function Relief({code}:{code:"1.3.1"|"1.3.2"|"1.3.3"}) {
+  const [index,choose]=useState(0);
+  const soil=code==="1.3.1";
+  const rain=code==="1.3.2";
+  const labels=soil?["Trecho íngreme","Sopé"]:rain?["Massa coletada","Porcentagem restante"]:["Setor A","Setor B","Setor C"];
+  const insights=soil?[
+    "Trecho íngreme · 20 cm. Os sulcos mostram onde a enxurrada removeu material. A rocha alterada aparece logo abaixo do solo.",
+    "Sopé · 60 cm. A faixa de sedimentos recentes sugere acúmulo. Como testar se ele continua após cada chuva?"
+  ]:rain?[
+    "As duas parcelas têm 10 m². Quanto sedimento deixou cada metro quadrado?",
+    "Com palhada restou 25% da massa de referência. A redução foi de 75%. O que ainda precisamos medir para estimar quanto chegou ao lago?"
+  ]:[
+    "A · 800 m. Os vales cortam o topo de rochas sedimentares. O desgaste predominante indica planalto.",
+    "B · 350 m. Entre A e a borda de 550 m, o terreno forma uma depressão relativa.",
+    "C · 120 m. As cheias deixam sedimentos sobre a planície fluvial."
+  ];
+  return <>
+    <strong>{soil?"Onde o solo é mais espesso?":rain?"Quanto mudou com a palhada?":"Que processos explicam cada setor?"}</strong>
+    <div className="rounded-2xl border border-[#bfdacd] bg-white p-3">
+      {rain ? ["Solo exposto","Com palhada"].map((name,i)=><div className="mb-3" key={name}>
+        <b>{name} · {index?(i?"25%":"100%"):(i?"200 g":"800 g")}</b>
+        <div className="mt-1 h-6 overflow-hidden rounded-md bg-[#e8f0ec]"><div className="h-full" style={{width:i?"25%":"100%",background:i?"#10604d":"#aa5426"}}/></div>
+      </div>) : soil ? <>
+        <div className="grid grid-cols-2 gap-3 text-center text-sm">
+          {["Trecho íngreme","Sopé"].map((name,i)=><div key={name}>
+            <b>{name}</b>
+            <div className="mt-2 overflow-hidden rounded-xl border-t-4 border-[#529450]" style={{outline:i===index?"3px solid #5e34b3":"none"}}>
+              <div className="grid place-items-center bg-[#854821] font-bold text-white" style={{height:i?132:44}}>{i?60:20} cm</div>
+              <div className="grid place-items-center bg-[#f0ce92]" style={{height:i?52:140}}>Rocha alterada</div>
+            </div>
+          </div>)}
+        </div>
+        <small>Perfis alinhados pela superfície do solo · mesma escala vertical</small>
+      </> : <svg viewBox="0 0 420 192" className="w-full" role="img" aria-label="A a 800 m desce até B a 350 m, sobe até a borda de 550 m e desce até a planície C a 120 m.">
+        <rect width="420" height="192" rx="12" fill="#eaf8fa"/>
+        <path d="M0 44H80L97 67 109 53 150 116H200L248 84 322 152.8H420V172H0Z" fill="#f2cc89" stroke="#905226" strokeWidth="2"/>
+        <path d="M364 153h26q-13 24-26 0" fill="#228dac"/>
+        {[[44,44,"A · 800 m"],[175,116,"B · 350 m"],[364,152.8,"C · 120 m"]].map(([x,y,label],i)=><g key={label}>
+          <circle cx={x} cy={y} r={i===index?8:4} fill={i===index?"#582cac":"#114f42"}/>
+          <text x={x} y={Number(y)-16} fontSize="16" fontWeight="bold" textAnchor="middle" fill="#133b34">{label}</text>
+        </g>)}
+        <text x="248" y="65" textAnchor="middle" fontSize="15">Borda · 550 m</text>
+        <text x="12" y="188" fontSize="14">0 m · nível do mar</text>
+      </svg>}
+      <small className="block mt-2">Dados simulados{!rain && !soil && " · distâncias horizontais sem escala"}</small>
+    </div>
+    <div className={s.actions}>{labels.map((label,i)=><button type="button" key={label} aria-pressed={index===i} onClick={()=>choose(i)}>{label}</button>)}</div>
+    <p role="status">{insights[index]}</p>
+  </>;
 }

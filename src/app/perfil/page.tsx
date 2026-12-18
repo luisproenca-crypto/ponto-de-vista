@@ -50,7 +50,7 @@ export default function Profile() {
   const selected = unlocked(chosen) ? chosen : 0;
   const person = dinos[selected];
   const wins = history.map(([key])=>Number(key));
-  const seals = [4,5].filter(i=>hasSeal(study,i-3));
+  const seals = [4,5,6].filter(i=>hasSeal(study,i-3));
   const tier = (i:number) => tiers[tierFor(i,wins,seals)];
   const fact = facts[selected];
   if (!ready)

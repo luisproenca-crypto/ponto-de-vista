@@ -13,6 +13,26 @@ type Case = {
 };
 
 const cases:Record<Topic,Case> = {
+  "1.3.1":{
+    prompt:"Em uma pedreira, um bloco se fragmentou no local. Um mês depois, a chuva levou os grãos até uma vala. Que sequência ocorreu?",
+    answers:["Intemperismo físico e depois remoção pela enxurrada","Sedimentação e depois alteração química","Transporte e depois fraturamento"],
+    reasons:["Toda chuva dissolve os grãos.","A fragmentação ocorreu antes do deslocamento.","Os grãos nasceram no fundo da vala."],
+    correct:[0,1],hints:["Onde estavam os fragmentos no primeiro mês?","Em que momento houve deslocamento?"],
+    explanation:"A fragmentação local veio primeiro. Só depois a enxurrada removeu e transportou os grãos."
+  },
+  "1.3.2":{
+    prompt:"Em duas parcelas iguais, o coletor registrou 500 g sem cobertura e 150 g com cobertura. Quanto a massa diminuiu em relação à parcela exposta?",
+    answers:["30%","70%","350%"],reasons:["Dividi 150 por 500.","Usei 150 como referência.","Dividi a diferença de 350 g por 500 g."],
+    correct:[1,2],hints:["Calcule a diferença antes da porcentagem.","Qual é a massa de referência?"],
+    explanation:"A queda de 350 g corresponde a 70% dos 500 g iniciais. Os 30% representam a fração restante."
+  },
+  "1.3.3":{
+    prompt:"Um setor a 620 m, desgastado pela erosão, está entre duas serras de 900 m e 1.050 m. Que forma os dados sugerem?",
+    answers:["Depressão absoluta","Planície de acumulação","Depressão relativa"],
+    reasons:["O setor está acima do mar e abaixo do entorno.","Toda área acima de 600 m é planalto.","A presença das serras comprova deposição."],
+    correct:[2,0],hints:["Compare as três altitudes.","Escolha uma referência para o rebaixamento."],
+    explanation:"O setor de 620 m é rebaixado em relação às serras. Uma depressão absoluta ficaria abaixo do nível do mar."
+  },
   "1.2.1": {
     prompt:"Uma toca fóssil se formou entre duas erupções, há 82 e 76 milhões de anos. Qual conclusão os dados sustentam?",
     answers:["A toca tem exatamente 79 milhões de anos.","A toca é mais antiga que as duas erupções.","A toca tem entre 76 e 82 milhões de anos."],

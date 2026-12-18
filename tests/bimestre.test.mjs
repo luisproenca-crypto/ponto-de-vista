@@ -22,8 +22,8 @@ mocks["@/lib/youtube"] = load("lib/youtube.ts");
 const model = mocks["./model"] = load("app/professor/model.ts");
 const { Planner, template, matches } = load("app/professor/Planner.tsx");
 
-test("18 modelos editáveis e 90 questões completas", () => {
-  assert.equal(new Set(data.plan.map(p => p.code)).size, 18);
+test("21 modelos editáveis e 105 questões completas", () => {
+  assert.equal(new Set(data.plan.map(p => p.code)).size, 21);
   for (const p of data.plan) {
     const item = template(p);
     assert.equal(item.state, "draft");
@@ -42,7 +42,7 @@ test("Cartografia existente abre para edição e não cria outra aula", () => {
   old.title = "Título do professor";
   const html = renderToStaticMarkup(createElement(Planner, { data, rows: [old] }));
   assert.match(html, /Editar rascunho · Título do professor/);
-  assert.equal(html.match(/Usar modelo/g).length, 5);
+  assert.equal(html.match(/Usar modelo/g).length, 8);
   assert.doesNotMatch(html, /População e indicadores/);
 });
 
@@ -75,8 +75,8 @@ mocks["./Transfer"] = load("app/professor/Transfer.tsx");
 mocks["./Notebook"] = load("app/professor/Notebook.tsx");
 const { Reader } = load("app/professor/Reader.tsx");
 
-test("atividades dos seis modelos ficam antes da tarefa e podem ser desligados", () => {
-  for (const entry of data.plan.slice(0,6)) {
+test("atividades dos nove modelos ficam antes da tarefa e podem ser desligados", () => {
+  for (const entry of data.plan.slice(0,9)) {
     const item = template(entry);
     assert.equal(model.mapFor(item), entry.code);
     const html = renderToStaticMarkup(createElement(Reader, {item}));
@@ -185,7 +185,7 @@ test("a escala gráfica corresponde às quadrículas e aos dois trechos de subid
   assert.match(render(true), /M150 272v10h80v-10/);
 });
 
-test("caderno dos 18 modelos permite comparar depois do registro e não revela a solução ao abrir", () => {
+test("caderno dos 21 modelos permite comparar depois do registro e não revela a solução ao abrir", () => {
   for (const p of data.plan) {
     const item = template(p);
     const {task,solution} = model.fieldTask(item);
@@ -218,7 +218,8 @@ test("rascunho original, resolução editável e aulas sem tarefa", () => {
 test("Cada tarefa tem quatro critérios próprios, com alternativa para aulas autorais",()=>{
   const {criteria}=mocks["./criteria"];
   const lists=data.plan.map(p=>criteria(model.fieldTask(template(p)).task));
-  assert.equal(new Set([...lists.flat(),...criteria("Outra atividade")]).size,76);
+  assert.equal(new Set([...lists.flat(),...criteria("Outra atividade")]).size,4*(data.plan.length+1));
+  for(const list of lists) assert.equal(list.length,4);
   assert.deepEqual(criteria("Abra a ficha de campo e trace o caminho pela ponte."),lists[0]);
 });
 
@@ -262,7 +263,7 @@ test("Reescrever mantém uma comparação e chaves distintas para a reflexão", 
 });
 
 test("Aplicação exige resultado e justificativa e permite corrigir a tentativa sem acessar a conta",()=>{
-  for (const [map,a,b,expected] of [["1.1.1",1,0,"458 m"],["1.1.2",2,1,"sudeste"],["1.1.3",0,2,"8%"],["1.2.1",2,1,"82 milhões"],["1.2.2",0,2,"220 milhões"],["1.2.3",1,0,"8%"]]) {
+  for (const [map,a,b,expected] of [["1.1.1",1,0,"458 m"],["1.1.2",2,1,"sudeste"],["1.1.3",0,2,"8%"],["1.2.1",2,1,"82 milhões"],["1.2.2",0,2,"220 milhões"],["1.2.3",1,0,"8%"],["1.3.1",0,1,"fragmentação local"],["1.3.2",1,2,"70%"],["1.3.3",2,0,"620 m"]]) {
     const state=[];
     let cursor=0;
     mocks.react={useId:()=>"item",useState(initial){
@@ -352,4 +353,16 @@ test("Suri exige as três aulas de Terra e não duplica XP nem substitui Domo",(
   assert.equal(full.xp,600);
   assert.deepEqual(full.units.map(u=>u.reward),["Domo","Suri"]);
   assert.ok(rewards.hasSeal(full,2));
+});
+
+test("Iri exige as três aulas de relevo e não substitui selos nem duplica pontos",()=>{
+  const rows=data.plan.slice(0,9).map(p=>({id:p.code,title:p.title,lesson:template(p).body.lesson}));
+  const results=rows.map(r=>({lesson:r.id,best:4,total:5}));
+  for(const result of results.slice(6)){
+    assert.ok(!rewards.hasSeal(rewards.studyRewards(rows,results.map(r=>r===result?{...r,best:3}:r)),3));
+  }
+  const study=rewards.studyRewards(rows,[...results,...results]);
+  assert.equal(study.xp,900);
+  assert.deepEqual(study.units.map(u=>u.reward),["Domo","Suri","Iri"]);
+  assert.ok(rewards.hasSeal(study,3));
 });

@@ -16,9 +16,9 @@ export const facts = [
 export const tiers = [
   { name:"Comum", color:"#106047", backgroundColor:"#dcf6e9", rule:"Paco acompanha você desde o início." },
   { name:"Incomum", color:"#174b91", backgroundColor:"#e2efff", rule:"Conclua a missão do dinossauro." },
-  { name:"Raro", color:"#57259f", backgroundColor:"#f0e7ff", rule:"Complete uma região para elevar suas cartas ou ganhe o selo de Domo ou Suri." },
-  { name:"Épico", color:"#923600", backgroundColor:"#ffe8d7", rule:"Combine o selo de Domo ou Suri com a missão dele no Vale." },
-  { name:"Lendário", color:"#694900", backgroundColor:"#ffedaa", rule:"Complete as oito missões e conquiste os dois selos para elevar Paco." },
+  { name:"Raro", color:"#57259f", backgroundColor:"#f0e7ff", rule:"Complete uma região para elevar suas cartas ou ganhe o selo de Domo, Suri ou Iri." },
+  { name:"Épico", color:"#923600", backgroundColor:"#ffe8d7", rule:"Combine o selo de Domo, Suri ou Iri com a missão dele no Vale." },
+  { name:"Lendário", color:"#694900", backgroundColor:"#ffedaa", rule:"Complete as oito missões e conquiste os selos de Domo e Suri para elevar Paco." },
 ];
 
 export function tierFor(id:number, wins:number[], seals:number[]) {

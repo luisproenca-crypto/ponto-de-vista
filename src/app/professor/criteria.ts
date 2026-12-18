@@ -17,6 +17,9 @@ const byTask: Record<string,string[]> = {
   "Esboce a comunidade e os dois Estados com símbolos diferentes. Explique o que muda após a eleição.": ["Representei os limites dos Estados.","Usei outro símbolo para a comunidade.","Mostrei onde a comunidade atravessa a fronteira.","Expliquei o que a eleição muda no governo."],
   "Desenhe os dois leitos e a faixa em disputa. Indique os atores e uma fonte para verificar os limites.": ["Diferenciei os dois leitos por data.","Destaquei a faixa em disputa.","Identifiquei os atores envolvidos.","Indiquei uma fonte para verificar o limite."],
   "Compare dois mapas de fluxos e explique como a mesma fronteira pode facilitar e restringir a circulação.": ["Representei os fluxos nos dois momentos.","Calculei a variação dos caminhões.","Comparei a variação dos pedestres.","Expliquei como a fronteira afeta cada fluxo."],
+  "Compare as espessuras, diferencie intemperismo e erosão e proponha uma explicação para o contraste. Indique como testá-la.": ["Comparei as espessuras com unidades.", "Distingui alteração local de remoção.", "Usei os sulcos e os depósitos como evidências.", "Propus uma medição para testar a hipótese."],
+  "Calcule a redução percentual com palhada, explique o caminho dos sedimentos até o lago e proponha uma medida para avaliar a origem do depósito.": ["Usei a parcela exposta como referência.", "Calculei a redução percentual.", "Liguei remoção, transporte e depósito.", "Propus comparar fontes de sedimentos."],
+  "Esboce o perfil A–B–borda–C com as altitudes, classifique os três setores e explique como uma bacia sedimentar pode sustentar um planalto.": ["Marquei as quatro altitudes na ordem correta.", "Classifiquei os três setores.", "Comparei B com os dois lados vizinhos.", "Diferenciei a formação das rochas do processo atual."],
 };
 export function criteria(task:string) {
   if (task.startsWith("Abra a ficha de campo e trace o caminho pela ponte")) return Object.values(byTask)[0];

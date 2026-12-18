@@ -2,6 +2,7 @@ import type { Lesson } from "@/app/professor/model";
 export const companions = [
   { name: "Domo", species: "Paquicefalossauro", id: 1, position: "50% top" },
   { name: "Suri", species: "Staurikosaurus", id: 2, position: "100% top" },
+  { name: "Iri", species: "Irritator", id: 3, position: "0% bottom" },
 ] as const;
 export const companionFor = (name?: string) => companions.find(c => c.name === name);
 export function hasSeal(study: Study, id: number) {
@@ -23,6 +24,7 @@ const firstTerm = [
     "track": "1ª série",
     "unit": "Terra e tempo geológico"
   },
+  {track:"1ª série", unit:"Geomorfologia e dinâmica do relevo"},
   {
     "track": "2ª série",
     "unit": "População e indicadores"
