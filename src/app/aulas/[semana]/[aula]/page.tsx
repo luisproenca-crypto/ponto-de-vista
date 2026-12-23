@@ -1,3 +1,4 @@
+import { questionLink } from "@/data/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Play } from "lucide-react";
@@ -80,7 +81,7 @@ export default async function AulaPage({ params }: { params: Params }) {
             titulo="Conteúdo em preparação"
             descricao="Esta aula ainda está sendo produzida. Assim que for publicada, ela aparecerá aqui e na sua trilha — o seu progresso nas demais aulas continua salvo."
           />
-          <ActionLink href="/trilha" variant="secundario">
+          <ActionLink href="/intensivo" variant="secundario">
             Voltar para a trilha
           </ActionLink>
           <PreviousNextLesson previous={previous} next={next} />
@@ -173,7 +174,7 @@ export default async function AulaPage({ params }: { params: Params }) {
               <VideoLesson
                 url={lesson.videoUrl}
                 title={
-                  lesson.videoTitle ?? `Videoaula — ${lesson.title ?? "Ponto de Vista"}`
+                  lesson.videoTitle ?? `Videoaula — ${lesson.title ?? "PontoGeo"}`
                 }
               />
             </div>
@@ -213,6 +214,7 @@ export default async function AulaPage({ params }: { params: Params }) {
 
         {/* Navegação entre aulas */}
         <PreviousNextLesson previous={previous} next={next} />
+      <a className="block rounded-card bg-roxo-suave p-5 font-semibold text-roxo" href={questionLink(`Aula ${lesson.number} — ${lesson.title ?? "Geografia"}`)}>Tirar dúvida por e-mail com o Prof. Luis</a>
       </Container>
     </>
   );

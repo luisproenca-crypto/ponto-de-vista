@@ -1,17 +1,12 @@
+import { ExplorerProvider } from "@/components/ExplorerProvider";
+import { AppRegistration } from "@/components/AppInstall";
 import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
-import { Inter, Lora } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { site, siteUrl } from "@/data/site";
-
-/* Tipografia: serifada editorial para títulos, sem serifa para leitura. */
-const display = Lora({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-display",
-  display: "swap",
-});
 
 const corpo = Inter({
   subsets: ["latin", "latin-ext"],
@@ -22,11 +17,13 @@ const corpo = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} | ${site.teacher}`,
+    default: `${site.name} | ${site.tagline}`,
     template: `%s | ${site.name}`,
   },
   description:
-    "Geografia, Geopolítica, Atualidades e Formação Política para vestibulares.",
+    "Geografia para o Ensino Médio e os vestibulares com o Prof. Luis e o Paco.",
+  icons: {apple: [{url:"/assets/app/icon-180.png",sizes:"180x180",type:"image/png"}]},
+  appleWebApp: {capable:true,title:"PontoGeo",statusBarStyle:"default"},
   applicationName: site.name,
   authors: [{ name: site.teacher }],
   keywords: [
@@ -44,30 +41,30 @@ export const metadata: Metadata = {
     type: "website",
     locale: "pt_BR",
     siteName: site.name,
-    title: `${site.name} | ${site.teacher}`,
+    title: `${site.name} | ${site.tagline}`,
     description:
-      "Geografia, Geopolítica, Atualidades e Formação Política para vestibulares.",
-    // PLACEHOLDER: envie a arte para /public/assets/og/og-ponto-de-vista.png
+      "Geografia para o Ensino Médio e os vestibulares com o Prof. Luis e o Paco.",
     images: [
       {
-        url: "/assets/og/og-ponto-de-vista.png",
+        url: "/assets/og/pontogeo.jpg",
         width: 1200,
-        height: 630,
+        height: 628,
         alt: `${site.name} — ${site.edition}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.teacher}`,
+    images: ["/assets/og/pontogeo.jpg"],
+    title: `${site.name} | ${site.tagline}`,
     description:
-      "Geografia, Geopolítica, Atualidades e Formação Política para vestibulares.",
+      "Geografia para o Ensino Médio e os vestibulares com o Prof. Luis e o Paco.",
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#5B2A86",
+  themeColor: "#5936B4",
   width: "device-width",
   initialScale: 1,
 };
@@ -76,16 +73,19 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${corpo.variable}`}>
+    <html lang="pt-BR" className={`${corpo.variable}`}>
       <body className="min-h-dvh bg-white font-sans antialiased">
         <a href="#conteudo" className="skip-link">
           Pular para o conteúdo
         </a>
+        <ExplorerProvider>
         <Header />
         <main id="conteudo" tabIndex={-1}>
           {children}
         </main>
+        <AppRegistration />
         <Footer />
+        </ExplorerProvider>
       </body>
     </html>
   );

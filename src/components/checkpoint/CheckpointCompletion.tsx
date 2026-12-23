@@ -117,7 +117,7 @@ export function CheckpointCompletion({
                 {celebrationMessage}
               </p>
               <p className="mt-1 text-sm text-cinza-texto">
-                Seu progresso foi salvo neste dispositivo.
+                Marcação atualizada. Confira a sincronização no perfil.
               </p>
             </div>
           </div>

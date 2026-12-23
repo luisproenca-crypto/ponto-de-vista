@@ -17,7 +17,7 @@ export const faq: FaqItem[] = [
     id: "trilha",
     question: "Como utilizar a Trilha de Estudos?",
     answer:
-      "A Trilha organiza o curso em semanas. Cada semana é um cartão que você pode abrir para ver as aulas de segunda, quarta e sexta e o checkpoint de domingo. Você não precisa decidir o que estudar: basta abrir a próxima atividade disponível. O botão CONTINUAR ESTUDANDO, no topo do site, leva direto à próxima aula que você ainda não concluiu.",
+      "Em Trilhas, escolha a sua série ou Vestibulares. As aulas são agrupadas por núcleo. No Início você encontra a próxima aula com revisão disponível. O Intensivo 2026 tem uma área separada, organizada em semanas.",
   },
   {
     id: "ordem",
@@ -29,23 +29,23 @@ export const faq: FaqItem[] = [
     id: "checkpoints",
     question: "Como funcionam os Checkpoints?",
     answer:
-      "O checkpoint fecha a semana, aos domingos. Ele serve para você testar o que construiu nas três aulas e perceber o que ainda precisa retomar. Os checkpoints aparecem na Trilha e também na Central de Estudos, com o status Não iniciado, Em andamento ou Concluído.",
+      "No Intensivo 2026, cada checkpoint fecha uma semana de estudo. Marque a atividade como concluída para acompanhar seu progresso. Nas trilhas de 2027, acerte pelo menos 80% da revisão para concluir a aula.",
   },
   {
     id: "materiais",
     question: "Onde encontro os materiais?",
     answer:
-      "Na Central de Estudos. Lá ficam os Mapas da Semana (a síntese visual de cada semana, para visualizar ou baixar em PDF), os Checkpoints, o Raio-X das Provas e os demais materiais de apoio. Cada aula também lista os materiais ligados a ela.",
+      "Abra Materiais para filtrar videoaulas, textos, PDFs, exercícios e simulados. Use o link Materiais do Intensivo 2026 para consultar o acervo anterior.",
   },
   {
     id: "progresso-sumiu",
     question: "Meu progresso desapareceu. O que aconteceu?",
     answer:
-      "Nesta versão, o seu progresso fica guardado no próprio navegador deste dispositivo (localStorage). Ele desaparece se você limpar os dados de navegação, usar uma janela anônima, trocar de navegador ou trocar de aparelho. Nesses casos o conteúdo continua todo disponível — apenas as marcações de aula concluída precisam ser refeitas.",
+      "Confira a sincronização no Perfil e use a mesma conta nos seus dispositivos. Para recuperar marcações antigas do Intensivo 2026, abra o Intensivo no navegador original e importe apenas as suas marcações.",
   },
   {
     id: "acesso",
-    question: "Até quando tenho acesso ao curso?",
+    question: "Até quando tenho acesso ao Intensivo 2026?",
     answer: `Até ${site.accessUntil}.`,
   },
 ];

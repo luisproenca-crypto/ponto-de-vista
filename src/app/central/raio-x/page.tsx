@@ -9,7 +9,7 @@ import { exams, raioXSteps } from "@/data/raio-x";
 export const metadata: Metadata = {
   title: "Raio-X das Provas",
   description:
-    "Como cada banca cobra: conceito, pista, armadilha e transferência — o método Raio-X Ponto de Vista.",
+    "Como cada banca cobra: conceito, pista, armadilha e transferência — o método Raio-X PontoGeo.",
 };
 
 export default function RaioXPage() {
@@ -19,7 +19,7 @@ export default function RaioXPage() {
         backHref="/central"
         backLabel="Central de Estudos"
         eyebrow="Leitura de provas"
-        title="RAIO-X PONTO DE VISTA"
+        title="Raio-X PontoGeo"
         description="Toda questão pode ser lida em quatro camadas. É isso que o Raio-X treina."
       />
 

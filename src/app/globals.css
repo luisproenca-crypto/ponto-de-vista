@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 /* ==================================================================
-   PONTO DE VISTA — estilos base
+   PontoGeo — estilos base
    ================================================================== */
 
 @layer base {
   :root {
-    --pdv-roxo: #5b2a86;
+    --pdv-roxo: #5936b4;
     --pdv-verde: #2bb673;
     --pdv-laranja: #f28c28;
-    --pdv-grafite: #121212;
+    --pdv-grafite: #192337;
     --pdv-cinza: #eaeaea;
     --pdv-creme: #fbf8f3;
   }
@@ -154,4 +154,22 @@
   .no-print {
     display: none !important;
   }
+}
+
+.vale {
+  padding: 3rem;
+  border-radius: 28px;
+  color: white;
+  background: linear-gradient(90deg,#031f25db,#06272d93 41%,transparent 66%), url('/assets/paco/vale.webp') center 34%/cover;
+}
+@media(max-width: 800px) {
+  .vale {
+    padding: 12rem 1.4rem 1.6rem;
+    background: linear-gradient(transparent 22%,#05282d 55%),url('/assets/paco/vale.webp') 79% top/auto 270px no-repeat #05282d;
+  }
+}
+
+@media (display-mode: standalone) and (max-width: 767px) {
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }

@@ -1,0 +1,254 @@
+.review {
+  margin: 2rem auto 0;
+  max-width: 46rem;
+  padding: clamp(14px, 3vw, 28px);
+  border: 1px solid #ddd7f4;
+  border-radius: 22px;
+  background: linear-gradient(#f4f0ff, white 200px);
+  color: #17233b;
+}
+.review header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.review header img {
+  object-fit: contain;
+  width: clamp(66px, 19vw, 96px);
+  height: 96px;
+}
+.review h3,
+.review h4 {
+  font-weight: 750;
+  line-height: 1.35;
+}
+.review h3 {
+  font-size: 1.26rem;
+  color: #482793;
+  scroll-margin-top: 8rem;
+}
+.review h4 {
+  margin-bottom: 18px;
+  font-size: 1.12rem;
+}
+.review p {
+  line-height: 1.6;
+  margin: 6px 0;
+}
+.review progress {
+  display: block;
+  accent-color: #06765a;
+  width: 100%;
+  height: 12px;
+  margin: 10px 0 22px;
+}
+.review.review label {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 12px;
+  margin: 9px 0;
+  border: 1.5px solid #c8cddd;
+  border-radius: 14px;
+  padding: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  background: white;
+}
+.review label span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #efedf7;
+  color: #482793;
+  font-weight: bold;
+}
+.review label input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.review label:focus-within {
+  outline: 3px solid #6947bc;
+  outline-offset: 2px;
+}
+.review label[data-state="chosen"] {
+  background: #f0eaff;
+  border-color: #6137bf;
+}
+.review label[data-state="right"] {
+  background: #e0faef;
+  border-color: #167853;
+}
+.review label[data-state="wrong"] {
+  background: #fff1e7;
+  border-color: #a94212;
+}
+.review label[data-state="chosen"] span {
+  background: #5635ad;
+  color: white;
+}
+.review label[data-state="right"] span {
+  background: #116444;
+  color: white;
+}
+.review label[data-state="wrong"] span {
+  background: #943a15;
+  color: white;
+}
+.review label:has(:checked) {
+  font-weight: 750;
+}
+.review.review button {
+  background: #5834b0;
+  color: white;
+  font-weight: 700;
+  margin-top: 12px;
+  min-height: 48px;
+  border-radius: 14px;
+  padding: 10px 18px;
+}
+.review.review button:disabled {
+  background: #e6e6ee;
+  color: #55556a;
+  opacity: 1;
+  cursor: default;
+}
+.note {
+  padding: 16px;
+  background: #f3f6fa;
+  border-radius: 12px;
+  scroll-margin: 110px 0 90px;
+}
+.review summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 650;
+}
+@media (max-width: 540px) {
+  .review.review button {
+    width: 100%;
+  }
+}
+.review progress {
+  appearance: none;
+  border: none;
+  background: #e4e0f4;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.review progress::-webkit-progress-bar {
+  background: #e4e0f4;
+}
+.review progress::-webkit-progress-value {
+  background: #5635ad;
+  border-radius: 10px;
+}
+.review progress::-moz-progress-bar {
+  background: #5635ad;
+}
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 12px 0;
+}
+.marks span {
+  flex: 1 0 22px;
+  border-radius: 7px;
+  text-align: center;
+  background: #ffead9;
+  color: #97390c;
+  font-weight: 800;
+}
+.marks span[data-right="true"] {
+  background: #dbf7ea;
+  color: #12553a;
+}
+.outcome {
+  background: #fff5e9;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.outcome[data-pass="true"] {
+  background: #e6f7ee;
+  color: #154c3e;
+}
+.domo {
+  flex: none;
+  position: relative;
+  width: 34%;
+  max-width: 170px;
+  filter: drop-shadow(0 5px 6px #052c26aa);
+  aspect-ratio: 1;
+  background: url(/assets/paco/paleo.webp) center top/300% 200%;
+}
+.arrival {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(12px, 3vw, 24px);
+  border-radius: 18px;
+  margin: 14px 0;
+  background:
+    linear-gradient(95deg, #082f2c 8%, #08342ff5 43%, #13372620 82%),
+    url(/assets/paco/vale-fossil.webp) center/cover;
+  color: white;
+}
+.arrival > div:first-child {
+  max-width: 60%;
+  text-shadow: 0 1px 4px #032c21;
+}
+.arrival small {
+  display: block;
+  color: #ffdd92;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 0.09em;
+  font-size: 0.74rem;
+}
+.arrival b {
+  display: block;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.1;
+  margin: 6px 0;
+}
+.arrival span,
+.arrival p,
+.arrival a {
+  font-size: 0.93rem;
+  overflow-wrap: anywhere;
+}
+.arrival a {
+  display: block;
+  text-decoration: underline;
+  font-weight: bold;
+  margin-top: 12px;
+}
+@media (max-width: 520px) {
+  .arrival {
+    flex-direction: column-reverse;
+    text-align: center;
+    background:
+      linear-gradient(0deg, #082f2c 23%, #08342fee 47%, transparent 82%),
+      url(/assets/paco/vale-fossil.webp) center/cover;
+  }
+  .arrival > div:first-child {
+    max-width: 100%;
+  }
+  .domo {
+    width: 120px;
+  }
+}

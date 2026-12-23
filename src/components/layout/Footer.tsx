@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/brand/Logo";
+import { Wordmark } from "@/components/brand/Logo";
 import { navigation, site, supportEmail } from "@/data/site";
 
 export function Footer() {
@@ -9,11 +9,8 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <Logo className="h-9 w-9" tone="branco" />
               <div>
-                <p className="font-display text-lg font-semibold tracking-tight">
-                  {site.name}
-                </p>
+                <Wordmark dark />
                 <p className="pdv-eyebrow mt-1 text-verde">
                   {site.teacher} &amp; {site.mascot}
                 </p>
@@ -30,7 +27,7 @@ export function Footer() {
           <nav aria-label="Navegação do rodapé">
             <p className="pdv-eyebrow text-white/55">Navegar</p>
             <ul className="mt-4 space-y-2">
-              {navigation.map((item) => (
+              {[...navigation, { label: "Guia do Intensivo 2026", href: "/comece-aqui" }, { label: "Comunidade", href: "/comunidade" }].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

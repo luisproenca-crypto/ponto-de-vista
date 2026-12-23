@@ -300,5 +300,5 @@ export const checkpoint02Content: CheckpointContent = {
   conclusion:
     "Você já leu o mapa, nomeou os conceitos, conectou território, evidências e interesses, testou seu raciocínio e mudou o olhar sobre Nova Aurora. Você consegue, agora, olhar para uma situação parecida e perguntar: o que foi mostrado, como foi mostrado, o que ficou de fora — e que evidências ainda estão faltando?",
 
-  celebrationMessage: "A prova termina. Seu Ponto de Vista continua.",
+  celebrationMessage: "A prova termina. Seu ponto de vista continua.",
 };

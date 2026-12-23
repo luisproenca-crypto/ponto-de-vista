@@ -4,16 +4,16 @@
  */
 
 export const site = {
-  name: "PONTO DE VISTA",
-  edition: "Intensivo Vestibulares 2026",
+  name: "PontoGeo",
+  edition: "Geografia 2027",
   teacher: "Prof. Luis",
   mascot: "Professor Paco",
   tagline:
-    "Entender o mundo para conquistar a prova e participar da realidade.",
-  motto: "CONSTRUA SEU PONTO DE VISTA.",
+    "Geografia que faz sentido.",
+  motto: "Observe, relacione e explique o mundo.",
   disciplines: "Geografia • Geopolítica • Atualidades • Formação Política",
   accessUntil: "15 de janeiro de 2027",
-  copyright: "© 2026 Ponto de Vista. Todos os direitos reservados.",
+  copyright: "© 2026 PontoGeo. Todos os direitos reservados.",
 } as const;
 
 export interface NavItem {
@@ -23,25 +23,25 @@ export interface NavItem {
 
 export const navigation: NavItem[] = [
   { label: "Início", href: "/" },
-  { label: "Comece Aqui", href: "/comece-aqui" },
-  { label: "Trilha de Estudos", href: "/trilha" },
-  { label: "Central de Estudos", href: "/central" },
-  { label: "Comunidade", href: "/comunidade" },
-  { label: "Ajuda", href: "/ajuda" },
+  { label: "Trilhas", href: "/trilha" },
+  { label: "Materiais", href: "/central" },
+  { label: "Reserva", href: "/reserva" },
+  { label: "Dúvidas", href: "/ajuda" },
 ];
 
 /**
  * Endereço público do site, usado nos metadados (Open Graph).
- * Defina NEXT_PUBLIC_SITE_URL na Vercel; em desenvolvimento usa localhost.
+ * Defina NEXT_PUBLIC_SITE_URL na Vercel; o endereço público é usado como padrão.
  */
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://ponto-de-vista-xi.vercel.app";
 
 /** Link da comunidade (definido em NEXT_PUBLIC_COMMUNITY_URL). */
 export const communityUrl = process.env.NEXT_PUBLIC_COMMUNITY_URL || "";
 
-/** E-mail de suporte (definido em NEXT_PUBLIC_SUPPORT_EMAIL). */
-export const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "";
+export const supportEmail = "profluis.pontodevista@gmail.com";
+export const questionLink = (topic: string) =>
+  `mailto:${supportEmail}?subject=${encodeURIComponent("Método do Ponto | " + topic)}&body=${encodeURIComponent("Olá, Prof. Luis! Minha dúvida é sobre " + topic + ".\n\nO que já tentei: \nMinha dúvida: ")}`;
 
 /**
  * Imagens institucionais. Os arquivos podem ainda não existir em /public —
@@ -50,7 +50,7 @@ export const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "";
 export const brandImages = {
   profLuis: {
     src: "/assets/equipe/prof-luis.jpg",
-    alt: "Prof. Luis, professor responsável pelo Ponto de Vista",
+    alt: "Prof. Luis, professor responsável pelo PontoGeo",
   },
   pacoExplorador: {
     src: "/assets/paco/paco-explorador.png",
