@@ -406,58 +406,58 @@
       "bncc": "EM13CHS103",
       "guide": "Iri",
       "goal": "Distinguir a alteração da rocha no local da remoção de partículas e testar uma hipótese sobre a espessura do solo.",
-      "text": "Por que o solo muda ao longo da mesma encosta?\n\nPaco e Iri examinam um corte de estrada. No granito, raízes alargam fissuras. Mais acima, parte dos feldspatos se transformou em minerais de argila. São duas pistas de intemperismo, a desagregação ou alteração do material no próprio local.\n\nA abertura de fraturas é um processo físico. A água participa de reações químicas que transformam minerais. Organismos podem atuar das duas maneiras. Uma raiz exerce pressão e também libera substâncias que favorecem reações.\n\nComo se forma um perfil?\n\nAo longo do tempo, entram resíduos de plantas, organismos decompõem matéria orgânica e a água desloca substâncias entre camadas. Esses processos podem diferenciar horizontes do solo. Clima, organismos, relevo, material de origem e tempo interagem na formação do perfil.\n\nNa encosta fictícia da Reserva, a equipe mediu 20 cm de solo sobre a rocha alterada no trecho íngreme e 60 cm no sopé. O material de origem é semelhante. Após a chuva, surgiram sulcos no alto e uma faixa de sedimentos no sopé. A erosão remove material e parte dele pode se depositar mais abaixo. A espessura sozinha permite saber há quanto tempo cada solo se desenvolve?\n\nCaderno de campo\nCompare as espessuras, diferencie intemperismo e erosão e proponha uma explicação para o contraste. Indique como testá-la.",
-      "key": "O perfil do sopé tem 40 cm a mais. O intemperismo altera a rocha no local. Os sulcos sugerem remoção de partículas pela enxurrada.",
+      "text": "Por que o solo muda ao longo da mesma encosta?\n\nPaco e Iri examinam um corte de estrada. No granito, raízes alargam fissuras. Mais acima, parte dos feldspatos se transformou em minerais de argila. São duas pistas de intemperismo, a desagregação ou alteração do material no próprio local.\n\nA abertura de fraturas é um processo físico. A água participa de reações químicas que transformam minerais. Organismos podem atuar das duas maneiras. Uma raiz exerce pressão e também libera substâncias que favorecem reações.\n\nComo se forma um perfil?\n\nA pedogênese (formação do solo) não se resume ao intemperismo. Ocorrem adições de matéria orgânica e mineral, perdas, transformações e deslocamentos de materiais dentro do perfil. Esses processos podem diferenciar horizontes. Clima, organismos, relevo, material de origem e tempo interagem; o material de origem também pode ser um sedimento transportado.\n\nNa encosta fictícia da Reserva, a equipe mediu 20 cm de solo sobre a rocha alterada no trecho íngreme e 60 cm no sopé. O substrato rochoso é semelhante; os solos podem conter material transportado. Após a chuva, surgiram sulcos no alto e uma faixa de sedimentos no sopé. A erosão envolve desprendimento e remoção de partículas; parte do material transportado pode se depositar mais abaixo. As observações sustentam hipóteses, não demonstram por si sós a história dos perfis. A espessura sozinha permite saber há quanto tempo cada solo se desenvolve?\n\nCaderno de campo\nCompare as espessuras, diferencie intemperismo e erosão e proponha uma explicação para o contraste. Indique como testá-la.",
+      "key": "O sopé tem 60 cm, 40 cm a mais que o trecho íngreme (20 cm): três vezes a espessura. O intemperismo desagrega ou altera material no local; a erosão desprende e remove partículas. Uma hipótese é que a enxurrada remove material do alto (sulcos) e deposita parte dele no sopé (faixa sedimentar), contribuindo para o contraste. A espessura isolada não demonstra idade nem taxa de formação do solo.",
       "questions": [
         {
-          "prompt": "Uma raiz abre uma fissura e os fragmentos ficam no local. Qual processo foi observado?",
+          "prompt": "Em um afloramento, a oscilação de temperatura provoca fissuras; depois, uma enxurrada retira os fragmentos. Qual interpretação distingue os eventos?",
           "options": [
-            "Deposição fluvial",
-            "Intemperismo físico",
-            "Transporte pela enxurrada"
+            "Erosão e depois sedimentação.",
+            "Intemperismo físico e depois erosão e transporte.",
+            "Dois episódios de intemperismo químico."
           ],
           "correct": 1,
-          "feedback": "A pressão fragmentou a rocha sem deslocar os fragmentos encosta abaixo."
+          "feedback": "A fissuração no local é alteração física. A retirada e o deslocamento envolvem erosão e transporte."
         },
         {
-          "prompt": "Qual observação indica transformação química?",
+          "prompt": "A água dissolve parte dos carbonatos de uma rocha calcária e alarga cavidades. Em outro ponto, blocos apenas se fraturam. O que distingue os processos?",
           "options": [
-            "Formação de argilominerais a partir de feldspato",
-            "Queda de blocos em um talude",
-            "Acúmulo de areia numa curva do rio"
+            "No primeiro há alteração química por dissolução; no segundo, desagregação física.",
+            "Nos dois há apenas alteração física, porque muda a forma da rocha.",
+            "Dissolução é deposição, enquanto fraturamento é transformação mineral."
           ],
           "correct": 0,
-          "feedback": "A reação produziu novos minerais. A fragmentação mecânica pode preservar a composição."
+          "feedback": "A dissolução remove constituintes por reação química; a fratura mecânica não exige transformação mineral."
         },
         {
-          "prompt": "Os perfis medem 20 cm e 60 cm. Que relação os dados permitem afirmar?",
+          "prompt": "Em outra encosta, os perfis têm 32 cm e 48 cm. Qual conclusão os dados isoladamente sustentam?",
           "options": [
-            "O solo do sopé é três vezes mais antigo.",
-            "A taxa de formação no sopé é três vezes maior.",
-            "O solo do sopé é três vezes mais espesso."
+            "O perfil de 48 cm é 50% mais antigo.",
+            "As taxas de formação estão na proporção 3 : 2.",
+            "O perfil de 48 cm é 50% mais espesso que o de 32 cm."
           ],
           "correct": 2,
-          "feedback": "60 ÷ 20 = 3. Para inferir idade ou taxa seriam necessárias outras evidências."
+          "feedback": "(48 − 32) ÷ 32 = 0,5. Idade e taxa dependem de outras evidências."
         },
         {
-          "prompt": "Qual registro ajuda a testar se há deposição atual no sopé?",
+          "prompt": "A hipótese é que um terraço recebe sedimentos vindos da encosta. Qual estratégia produz evidência mais diretamente relacionada a ela?",
           "options": [
-            "A cor do granito em uma única visita",
-            "A espessura de material novo sobre placas coletoras após cada chuva",
-            "A altitude da cidade mais próxima"
+            "Comparar uma fotografia do terraço com a cor da rocha.",
+            "Medir novas deposições no terraço e perdas a montante após várias chuvas.",
+            "Medir somente a espessura total do perfil, sem investigar a encosta."
           ],
           "correct": 1,
-          "feedback": "Coletores em pontos fixos registram a entrada de material ao longo do tempo."
+          "feedback": "Observações reiteradas e espacialmente conectadas permitem investigar transferência de material sem inferir causalidade exclusiva."
         },
         {
-          "prompt": "Duas encostas sobre granito têm solos diferentes. Qual investigação é mais útil?",
+          "prompt": "Duas áreas sobre arenito apresentam solos distintos. Qual investigação ajuda a avaliar o papel da cobertura vegetal?",
           "options": [
-            "Comparar declividade, cobertura vegetal e drenagem",
-            "Atribuir a diferença apenas à rocha",
-            "Estimar a idade pela cor superficial"
+            "Comparar parcelas de declividade, drenagem e substrato semelhantes, mas coberturas diferentes, com medições repetidas.",
+            "Comparar parcelas com coberturas, litologias e declividades diferentes e atribuir tudo à vegetação.",
+            "Comparar só profundidades e assumir que solos mais espessos sempre têm mais vegetação."
           ],
           "correct": 0,
-          "feedback": "O mesmo material de origem pode evoluir sob condições distintas de umidade, vegetação e relevo."
+          "feedback": "Controlar e registrar outros fatores reduz confusão entre vegetação e condições da paisagem."
         }
       ],
       "finalTask": ""
@@ -472,58 +472,58 @@
       "bncc": "EM13CHS103",
       "guide": "Iri",
       "goal": "Interpretar perdas de solo em parcelas experimentais e relacioná-las ao assoreamento.",
-      "text": "De onde veio a areia que apareceu no lago?\n\nNa Reserva, uma trilha foi aberta acima de um córrego. Durante uma chuva, o impacto das gotas desprendeu partículas. A água escoou pela superfície, removeu parte do solo e carregou grãos até o canal. Ao entrar no lago, a corrente perdeu velocidade e parte da areia se depositou. Partículas finas podem permanecer em suspensão por mais tempo.\n\nO acúmulo de sedimentos que reduz a profundidade ou a capacidade de um canal ou reservatório é chamado de assoreamento. As margens do próprio córrego também podem fornecer sedimentos. Para atribuir o depósito à trilha, precisamos investigar as fontes.\n\nExperimento simulado\n\nPaco comparou duas parcelas de 10 m² com solo, declividade e chuva semelhantes. Na saída da parcela exposta, o coletor reteve 800 g de sedimento seco. Na parcela com palhada, reteve 200 g. A palhada amortece o impacto das gotas e pode reduzir a velocidade do escoamento.\n\nUse a parcela exposta como referência. Para calcular a redução percentual, divida a diferença pela massa da parcela exposta e multiplique por 100.\n\nCaderno de campo\nCalcule a redução percentual com palhada, explique o caminho dos sedimentos até o lago e proponha uma medida para avaliar a origem do depósito.",
-      "key": "A massa caiu de 800 g para 200 g. A redução foi de 600 ÷ 800 × 100 = 75%. A enxurrada transporta partículas e a perda de velocidade favorece a deposição.",
+      "text": "De onde veio a areia que apareceu no lago?\n\nNa Reserva, uma trilha foi aberta acima de um córrego. Durante uma chuva, o impacto das gotas desprendeu partículas. A água escoou pela superfície, removeu parte do solo e carregou grãos até o canal. Ao entrar no lago, a corrente perdeu velocidade e parte da areia se depositou. Partículas finas podem permanecer em suspensão por mais tempo.\n\nO acúmulo de sedimentos que reduz a profundidade ou a capacidade de um canal ou reservatório é chamado de assoreamento. As margens do próprio córrego também podem fornecer sedimentos. Para atribuir o depósito à trilha, precisamos investigar as fontes.\n\nExperimento simulado\n\nPaco comparou duas parcelas de 10 m² com solo, declividade e chuva semelhantes. Na saída da parcela exposta, o coletor reteve 800 g de sedimento seco. Na parcela com palhada, reteve 200 g. A palhada amortece o impacto das gotas, dificulta o desprendimento de partículas e pode favorecer a infiltração e reduzir o escoamento superficial. A massa coletada representa o sedimento que chegou ao coletor, não toda a erosão ocorrida nem tudo o que chegaria ao lago.\n\nUse a parcela exposta como referência. Para calcular a redução percentual, divida a diferença pela massa da parcela exposta e multiplique por 100. Para comparar parcelas de áreas diferentes, calcule a massa por unidade de área. Um único ensaio não estabelece uma taxa anual nem um efeito universal: são úteis repetições sob condições comparáveis.\n\nCaderno de campo\nCalcule a redução percentual com palhada, explique o caminho dos sedimentos até o lago e proponha uma medida para avaliar a origem do depósito.",
+      "key": "A redução da massa coletada foi (800 − 200) ÷ 800 × 100 = 75%; restaram 25% da massa de referência. O impacto da chuva desprende partículas, a enxurrada remove e transporta parte delas ao córrego e, quando o fluxo perde capacidade de transporte no lago, parte da carga se deposita. A massa coletada não equivale a toda a erosão nem comprova quanto chegou ao lago.",
       "questions": [
         {
-          "prompt": "Qual é a perda medida por metro quadrado na parcela exposta de 10 m² com 800 g coletados?",
+          "prompt": "Em uma parcela de 15 m², o coletor reteve 450 g de sedimento seco. Qual massa por unidade de área foi medida?",
           "options": [
-            "8 g/m²",
-            "800 g/m²",
-            "80 g/m²"
+            "675 g/m²",
+            "45 g/m²",
+            "30 g/m²"
           ],
           "correct": 2,
-          "feedback": "Divida a massa pela área. Foram 800 g em 10 m²."
+          "feedback": "450 ÷ 15 = 30 g/m². A normalização permite comparar áreas diferentes."
         },
         {
-          "prompt": "Na parcela com palhada foram coletados 200 g contra 800 g na exposta. Qual fração da massa original restou?",
+          "prompt": "Em outro ensaio com parcelas equivalentes, coletaram-se 900 g sem cobertura e 360 g com cobertura. Qual foi a redução em relação à parcela exposta?",
           "options": [
-            "Um quarto",
-            "Três quartos",
-            "A metade"
+            "60%",
+            "40%",
+            "150%"
           ],
           "correct": 0,
-          "feedback": "200 ÷ 800 = 0,25. Restaram 25% e a redução foi de 75%."
+          "feedback": "A diferença é 540 g; 540 ÷ 900 × 100 = 60%. 40% é a fração remanescente."
         },
         {
-          "prompt": "Como a palhada pode reduzir a remoção de solo?",
+          "prompt": "Um grupo deseja avaliar se a cobertura reduz a exportação de sedimentos. Qual procedimento torna a conclusão mais robusta?",
           "options": [
-            "Aumentando o impacto das gotas",
-            "Protegendo a superfície do impacto direto da chuva",
-            "Impedindo a formação de minerais"
+            "Uma única parcela coberta, sem controle, durante uma chuva.",
+            "Repetir pares de parcelas expostas e cobertas, mantendo condições comparáveis.",
+            "Comparar uma área plana coberta com outra íngreme exposta, sem registrar diferenças."
           ],
           "correct": 1,
-          "feedback": "A cobertura intercepta gotas e dificulta o desprendimento de partículas."
+          "feedback": "Controles e repetições reduzem fatores de confusão e permitem avaliar a variabilidade do resultado."
         },
         {
-          "prompt": "O que favorece o depósito de areia na entrada de um lago?",
+          "prompt": "Em um reservatório, a areia se acumula perto da entrada do rio, enquanto parte da argila chega mais longe. Qual explicação é compatível?",
           "options": [
-            "A aceleração do fluxo",
-            "A dissolução completa dos grãos",
-            "A diminuição da velocidade da corrente"
+            "O tamanho das partículas não influencia o transporte; o depósito depende só da profundidade.",
+            "A argila sempre se deposita antes da areia porque tem partículas menores.",
+            "Ao perder capacidade de transporte, o fluxo tende a depositar grãos grossos; partículas finas podem continuar em suspensão."
           ],
           "correct": 2,
-          "feedback": "Ao perder capacidade de transporte, a corrente pode deixar parte da carga no fundo."
+          "feedback": "O fluxo e as propriedades das partículas influenciam transporte e deposição. A tendência não é uma regra absoluta."
         },
         {
-          "prompt": "O lago ficou mais raso depois da abertura da trilha. Que comparação fortalece a investigação?",
+          "prompt": "Um loteamento e uma margem erosiva ficam próximos de um córrego. Qual plano permite investigar a contribuição do loteamento ao assoreamento?",
           "options": [
-            "Medir apenas a largura da trilha",
-            "Comparar a carga transportada acima e abaixo da entrada da trilha em várias chuvas",
-            "Contar os visitantes em um domingo"
+            "Medir concentração e vazão a montante e a jusante da drenagem do loteamento em vários eventos, considerando outras fontes.",
+            "Medir a concentração uma vez a jusante, sem registrar vazão nem tributários.",
+            "Comparar somente a profundidade do reservatório com o número de casas."
           ],
-          "correct": 1,
-          "feedback": "A comparação espacial e temporal permite estimar contribuições adicionais e investigar outras fontes."
+          "correct": 0,
+          "feedback": "Medições em diferentes posições e eventos permitem estimar cargas e investigar fontes, sem atribuição precipitada."
         }
       ],
       "finalTask": ""
@@ -538,58 +538,58 @@
       "bncc": "EM13CHS106",
       "guide": "Iri",
       "goal": "Ler um perfil topográfico e distinguir substrato geológico, posição relativa e processos predominantes.",
-      "text": "Uma bacia sedimentar precisa ser uma área baixa?\n\nImagine duas leituras de uma paisagem. O mapa geológico informa quais rochas existem, como se distribuem e que estruturas formam. O mapa geomorfológico mostra formas da superfície e ajuda a interpretar os processos que as modelam.\n\nNos escudos cristalinos afloram rochas antigas, sobretudo ígneas e metamórficas. Em bacias sedimentares, sedimentos se acumularam ao longo do tempo geológico e podem ter formado rochas como o arenito. Soerguimentos e erosão posterior podem deixar essas camadas em posições elevadas. A Chapada do Araripe é um exemplo de relevo elevado sobre rochas sedimentares.\n\nComo ler o perfil da Reserva?\n\nNo perfil fictício, A tem topo amplo a 800 m, rochas sedimentares e vales entalhados. B está a 350 m, entre A e uma borda de 550 m. Em B predomina o desgaste. C é uma faixa plana a 120 m junto ao rio, onde as cheias deixam sedimentos recentes.\n\nNesta leitura, o planalto apresenta predomínio de desgaste sobre deposição. A depressão relativa é rebaixada em relação ao entorno e pode ficar acima do nível do mar. Na planície, como em setores do Pantanal, predomina a acumulação recente. Uma altitude isolada não resolve a classificação.\n\nCaderno de campo\nEsboce o perfil A–B–borda–C com as altitudes, classifique os três setores e explique como uma bacia sedimentar pode sustentar um planalto.",
-      "key": "A é planalto, B é depressão relativa e C é planície fluvial. Marque 800, 350, 550 e 120 m nessa ordem. B fica abaixo dos dois lados vizinhos e acima do nível do mar.",
+      "text": "Uma bacia sedimentar precisa ser uma área baixa?\n\nImagine duas leituras de uma paisagem. O mapa geológico informa quais rochas existem, como se distribuem e que estruturas formam. O mapa geomorfológico mostra formas da superfície e ajuda a interpretar os processos que as modelam.\n\nNos escudos cristalinos afloram rochas antigas, sobretudo ígneas e metamórficas. Bacias sedimentares são estruturas geológicas nas quais se acumularam sedimentos ao longo do tempo; parte deles se consolidou em rochas como o arenito. Soerguimento, entalhamento de vales e erosão diferencial podem produzir ou preservar superfícies elevadas. A Chapada do Araripe é um exemplo de relevo elevado sobre rochas sedimentares.\n\nComo ler o perfil da Reserva?\n\nNo perfil fictício, A tem topo amplo a 800 m, rochas sedimentares e vales entalhados. B está a 350 m, entre A e uma borda de 550 m. Em B predomina o desgaste. C é uma faixa plana a 120 m junto ao rio, onde as cheias deixam sedimentos recentes. As altitudes são referidas ao nível médio do mar; o perfil esquemático não fornece distâncias horizontais.\n\nNo modelo de classificação adotado, o planalto apresenta predomínio de denudação (desgaste e remoção) sobre acumulação. A depressão relativa é rebaixada em relação ao entorno e pode ficar acima do nível do mar. Na planície, como em setores do Pantanal, predomina a acumulação recente. Uma altitude isolada não resolve a classificação. Essas interpretações dizem respeito aos processos predominantes em determinada escala.\n\nCaderno de campo\nEsboce o perfil A–B–borda–C com as altitudes, classifique os três setores e explique como uma bacia sedimentar pode sustentar um planalto.",
+      "key": "Esboce A (800 m), B (350 m), borda (550 m) e C (120 m), nessa ordem. A é planalto pelo desgaste e entalhamento de vales; B é depressão relativa por estar abaixo do entorno e acima do nível do mar; C é planície fluvial pelas deposições recentes das cheias. Uma bacia sedimentar é uma estrutura do substrato, não uma classe de altitude: rochas sedimentares consolidadas podem sustentar superfícies elevadas após soerguimento, erosão diferencial e entalhamento da paisagem.",
       "questions": [
         {
-          "prompt": "Que informação é própria de um mapa geológico?",
+          "prompt": "Uma equipe tem um mapa com arenitos, granitos e falhas e outro com terraços, escarpas e superfícies de acumulação. Qual uso é mais adequado?",
           "options": [
-            "Distribuição de arenitos e granitos",
-            "Densidade de habitantes",
-            "Fluxo diário de veículos"
+            "O primeiro investiga substrato e estruturas; o segundo, formas e processos do relevo.",
+            "O primeiro determina automaticamente a forma do relevo; o segundo repete o primeiro.",
+            "O segundo fornece a idade de todas as rochas; o primeiro indica o uso agrícola."
           ],
           "correct": 0,
-          "feedback": "As unidades rochosas registram a composição e a história do substrato."
+          "feedback": "Geologia e geomorfologia respondem a questões diferentes e complementares. Litologia isolada não determina a forma."
         },
         {
-          "prompt": "B está a 350 m, entre terrenos de 800 e 550 m. Qual interpretação é compatível?",
+          "prompt": "Um compartimento a 420 m fica entre superfícies de 780 m e 640 m, com predomínio de denudação. Qual classificação é mais sustentada?",
           "options": [
-            "Depressão absoluta",
-            "Planície por estar abaixo de 500 m",
-            "Depressão relativa"
+            "Depressão absoluta devido ao predomínio da denudação.",
+            "Planície, porque a altitude é menor que a dos terrenos vizinhos.",
+            "Depressão relativa, pois é rebaixado em relação ao entorno e está acima do nível do mar."
           ],
           "correct": 2,
-          "feedback": "B é mais baixa que o entorno, mas seus 350 m estão acima do nível do mar."
+          "feedback": "A classificação decorre do rebaixamento relativo, não de um limite arbitrário de altitude."
         },
         {
-          "prompt": "Qual evidência sustenta a identificação de uma planície fluvial?",
+          "prompt": "Em uma várzea situada a 470 m, cheias recorrentes depositam sedimentos recentes. Qual evidência sustenta sua classificação como planície fluvial?",
           "options": [
-            "A presença de um topo plano isolado",
-            "Depósitos recentes de cheias em uma faixa plana junto ao canal",
-            "A presença de granito em profundidade"
+            "Estar abaixo de 500 m independentemente dos processos.",
+            "O predomínio de acumulação fluvial adjacente ao canal.",
+            "A eventual presença de rochas antigas sob os depósitos."
           ],
           "correct": 1,
-          "feedback": "As cheias depositam materiais que constroem a superfície da planície."
+          "feedback": "Planícies fluviais são associadas à acumulação. Não existe teto universal de altitude para essa classificação."
         },
         {
-          "prompt": "Como explicar um planalto sobre rochas sedimentares?",
+          "prompt": "Uma chapada tem arenitos consolidados e vales entalhados nas bordas. Como conciliar estrutura sedimentar e relevo elevado?",
           "options": [
-            "A sedimentação antiga foi seguida por processos como soerguimento e erosão.",
-            "O planalto exige rochas exclusivamente cristalinas.",
-            "A sedimentação ocorre apenas abaixo do nível atual do mar."
+            "Sedimentação antiga formou o substrato; a evolução posterior pode envolver soerguimento e erosão diferencial.",
+            "O relevo elevado comprova que os arenitos se formaram em altitude superior à atual.",
+            "A bacia não pode ser sedimentar porque não é uma planície."
           ],
           "correct": 0,
-          "feedback": "O ambiente que formou as rochas pode ser diferente daquele que hoje modela o relevo."
+          "feedback": "O ambiente da formação dos sedimentos difere dos processos que modelam a superfície atual."
         },
         {
-          "prompt": "Uma equipe encontrou uma superfície plana a 600 m. O que falta para interpretar a forma?",
+          "prompt": "Um croqui fornece apenas altitudes de 300 m, 600 m e 900 m, sem distâncias, litologia ou processos. Qual inferência é válida?",
           "options": [
-            "Somente o nome do município",
-            "Somente a latitude",
-            "A posição no entorno e indícios de erosão ou deposição"
+            "A superfície de 900 m é necessariamente mais íngreme que a de 300 m.",
+            "A superfície de 300 m é planície e a de 900 m é planalto.",
+            "É possível comparar altitudes, mas faltam distâncias para declividades e contexto e processos para classificar o relevo."
           ],
           "correct": 2,
-          "feedback": "Um topo de chapada e uma planície podem parecer planos. Compare as formas vizinhas e os processos."
+          "feedback": "Declividade depende de desnível e distância horizontal; classificação geomorfológica envolve contexto e processos."
         }
       ],
       "finalTask": "Esboce o perfil A–B–borda–C com as altitudes, classifique os três setores e explique como uma bacia sedimentar pode sustentar um planalto."
